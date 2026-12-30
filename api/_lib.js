@@ -47,14 +47,14 @@ const PROVIDERS = {
     baseUrl: (process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/+$/, ""),
     apiKey: process.env.GROQ_API_KEY || process.env.LLM_API_KEY || "",   // LLM_API_KEY = legacy Groq key
     model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+    backupModel: "openai/gpt-oss-20b",             // Groq counts limits per model, so this one has its own
   },
   gemini: {
     label: "Gemini",
     baseUrl: (process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai").replace(/\/+$/, ""),
     apiKey: process.env.GEMINI_API_KEY || "",
-    model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
-    // 2.5 models "think" by default and can exhaust the token budget mid-JSON; turn it off
-    extra: { reasoning_effort: "none" },
+    model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+    noPersonalData: process.env.GEMINI_PAID !== "1",   // set GEMINI_PAID=1 only once billing is on
   },
 };
 // Optionally LOCK to one provider: forces every call to it and hides the UI switch.
@@ -149,32 +149,60 @@ async function fetchVacancies(query, opts = {}) {
 }
 
 /* ---------- LLM helpers (OpenAI-compatible: Groq / OpenAI / Gemini / …) ---------- */
-async function callLLM(messages, { json = true, maxTokens = 700, temperature = 0.3, provider } = {}) {
-  const p = PROVIDERS[resolve(provider)];
-  if (!p || !p.apiKey) { const e = new Error(`${(p && p.label) || id} API key not set`); e.code = "NO_KEY"; throw e; }
-  const reqBody = { model: p.model, messages, temperature, max_tokens: maxTokens };
+// One request to one model. `tries` > 1 retries network blips and 503 "high demand".
+async function askModel(p, model, messages, { json, maxTokens, temperature }, tries) {
+  const reqBody = { model, messages, temperature, max_tokens: maxTokens };
   if (json) reqBody.response_format = { type: "json_object" };
-  // gpt-oss always reasons, and that spends output tokens: keep it short, hidden, and give it headroom
-  if (p.model.startsWith("openai/gpt-oss")) Object.assign(reqBody, { reasoning_effort: "low", include_reasoning: false, max_tokens: maxTokens + 600 });
-  if (p.extra) Object.assign(reqBody, p.extra);   // provider-specific tuning (e.g. Gemini thinking off)
+  // these models always reason, and that spends output tokens: keep it short and give it headroom
+  if (model.startsWith("openai/gpt-oss")) Object.assign(reqBody, { reasoning_effort: "low", include_reasoning: false, max_tokens: maxTokens + 600 });
+  else if (model.startsWith("gemini-2.5")) reqBody.reasoning_effort = "none";
+  else if (model.startsWith("gemini-")) Object.assign(reqBody, { reasoning_effort: "minimal", max_tokens: maxTokens + 600 });
   const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + p.apiKey };
-  // retry transient 503 (free-tier "high demand") and network blips
   let lastErr;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < tries; attempt++) {
     if (attempt) await new Promise(r => setTimeout(r, 400 * attempt));
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 8000);
-    let r;
     try {
-      r = await fetch(p.baseUrl + "/chat/completions", { method: "POST", headers, body: JSON.stringify(reqBody), signal: ctrl.signal });
-    } catch (e) { clearTimeout(t); lastErr = e; continue; }      // network/abort → retry
-    clearTimeout(t);
-    if (r.status === 503) { lastErr = new Error(`${p.label} 503 (busy)`); continue; }
-    if (!r.ok) { const txt = await r.text(); const e = new Error(`${p.label} ${r.status}: ${txt.slice(0, 240)}`); e.status = r.status; throw e; }
-    const data = await r.json();
-    return data.choices?.[0]?.message?.content || "{}";
+      const r = await fetch(p.baseUrl + "/chat/completions", { method: "POST", headers, body: JSON.stringify(reqBody), signal: ctrl.signal });
+      if (r.status === 503) { lastErr = new Error(`${p.label} 503 (busy)`); continue; }
+      if (!r.ok) { const txt = await r.text(); const e = new Error(`${p.label} ${r.status}: ${txt.slice(0, 240)}`); e.status = r.status; throw e; }
+      const data = await r.json();
+      const content = data.choices?.[0]?.message?.content || "{}";
+      if (json) JSON.parse(content);                               // cut-off JSON counts as a failure
+      return content;
+    } catch (e) { if (e.status) throw e; lastErr = e; }            // network/abort/bad JSON → retry
+    finally { clearTimeout(t); }
   }
-  throw (lastErr instanceof Error ? lastErr : new Error(`${p.label} unavailable`));
+  throw lastErr;
+}
+
+// Which models may answer, best first. personal = the messages contain résumé data.
+// Google's free plan forbids personal data and may use what it receives, so résumés never go there.
+function modelChain(provider, personal) {
+  const { groq, gemini } = PROVIDERS;
+  const first = PROVIDERS[resolve(provider)];
+  const chain = [[first, first.model], [groq, groq.model], [gemini, gemini.model], [groq, groq.backupModel]];
+  const seen = new Set();
+  return chain.filter(([p, model]) => p.apiKey && model && !(personal && p.noPersonalData) && !seen.has(model) && seen.add(model));
+}
+
+// personal defaults to true, so a new caller has to opt in to sending text to every provider
+async function callLLM(messages, { json = true, maxTokens = 700, temperature = 0.3, provider, personal = true, used } = {}) {
+  const chain = modelChain(provider, personal);
+  if (!chain.length) { const e = new Error("No LLM API key set for this request"); e.code = "NO_KEY"; throw e; }
+  let firstErr;
+  for (const [i, [p, model]] of chain.entries()) {
+    try {
+      const content = await askModel(p, model, messages, { json, maxTokens, temperature }, chain.length > 1 ? 1 : 3);
+      if (used) used.push(model);
+      return content;
+    } catch (e) {
+      firstErr = firstErr || e;
+      console.warn(`LLM ${model} failed (${e.status || e.name})${i < chain.length - 1 ? ", trying the next model" : ""}`);
+    }
+  }
+  throw firstErr;
 }
 
 async function aiParseResume(text, provider) {
@@ -227,7 +255,7 @@ async function aiTailor(resume, vacancy, provider) {
 /* ---------- LLM-optimized vacancy search ---------- */
 
 // 1) prompt → structured hh.kz search filters (keywords, city, remote, experience, salary…)
-async function aiSearchPlan(prompt, provider) {
+async function aiSearchPlan(prompt, provider, used) {
   const content = await callLLM([
     { role: "system", content: "You are a search-query engineer for HeadHunter (hh.kz). You turn a job seeker's natural-language request — conversational, multi-constraint, English or Russian — into precise hh.kz search filters. Reply with strict JSON only." },
     { role: "user", content:
@@ -256,12 +284,12 @@ JSON: {"text":"(data analyst OR analytics)","textSimple":"data analyst","city":"
 
 Request: """${String(prompt).slice(0, 900)}"""
 Rules: JSON only, no prose. Use "" / null / false when a field is not stated.` },
-  ], { maxTokens: 420, temperature: 0, provider });
+  ], { maxTokens: 420, temperature: 0, provider, personal: false, used });
   return JSON.parse(content);
 }
 
 // 2) rank fetched vacancies against the prompt using ALL metadata (city, remote, salary, seniority…)
-async function aiRankVacancies(prompt, items, provider) {
+async function aiRankVacancies(prompt, items, provider, used) {
   const compact = items.slice(0, 40).map((v, i) => ({
     i, title: v.name, company: v.company, city: v.area,
     schedule: v.schedule || "", experience: v.experience || "",
@@ -276,14 +304,19 @@ async function aiRankVacancies(prompt, items, provider) {
 Vacancies: ${JSON.stringify(compact)}
 
 Return JSON {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them. Never write a score, number of points or percentage of match in "reason".` },
-  ], { maxTokens: 1400, temperature: 0, provider });
+  ], { maxTokens: 1400, temperature: 0, provider, personal: false, used });
   const j = JSON.parse(content);
   return Array.isArray(j.ranked) ? j.ranked : [];
 }
 
 // 3) full pipeline: plan → fetch (filtered) → rank
+// phone numbers and e-mails have no place in a job search, so they never reach the AI
+const stripContacts = s => String(s).replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, " ").replace(/(?:\+7|\b[78])[\s(-]*7\d\d[\s)-]*\d{3}[\s-]*\d\d[\s-]*\d\d\b/g, " ");
+
 async function aiSearch(prompt, provider) {
-  const plan = await aiSearchPlan(prompt, provider);          // throws NO_KEY if no LLM → caller falls back
+  prompt = stripContacts(prompt);
+  const used = [];                                            // models that answered, for diagnostics
+  const plan = await aiSearchPlan(prompt, provider, used);          // throws NO_KEY if no LLM → caller falls back
   const area = cityToArea(plan.city);
   const advText = (plan.text || "").trim() || (plan.textSimple || "").trim() || prompt;
   const simpleText = (plan.textSimple || "").trim();
@@ -308,13 +341,13 @@ async function aiSearch(prompt, provider) {
   }
 
   let ranked = [];
-  try { ranked = await aiRankVacancies(prompt, items, provider); } catch (e) { /* keep hh order */ }
+  try { ranked = await aiRankVacancies(prompt, items, provider, used); } catch (e) { /* keep hh order */ }
 
   const out = ranked.length
     ? ranked.map(r => items[r.i] ? { ...items[r.i], _match: r.score, _reason: r.reason } : null).filter(Boolean)
     : items.map(v => ({ ...v }));
 
-  return { plan: { ...plan, area }, items: out.slice(0, 15) };
+  return { plan: { ...plan, area }, models: used, items: out.slice(0, 15) };
 }
 
 module.exports = {
