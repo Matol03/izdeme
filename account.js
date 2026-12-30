@@ -35,12 +35,12 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .acc-btns{display:flex;gap:8px;align-items:center}
   .acc-btn{padding:10px 16px;border:1px solid var(--stroke-strong);border-radius:11px;background:rgba(255,255,255,.04);color:var(--txt);font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.2;cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .acc-dlg .acc-btn{max-width:none;flex-shrink:0}
-  .acc-btn:hover{border-color:rgba(124,92,255,.55)}
-  .acc-btn.main{background:linear-gradient(100deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff}
+  .acc-btn:hover{border-color:rgba(125,180,255,.55)}
+  .acc-btn.main{background:var(--brand);border-color:transparent;color:#fff}
   .acc-btn.danger{color:var(--red)}
   .acc-btn:disabled{opacity:.6;cursor:wait}
   .acc-dlg{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--stroke-strong);border-radius:20px;background:var(--panel-solid);color:var(--txt);padding:26px}
-  .acc-dlg::backdrop{background:rgba(3,3,8,.72)}
+  .acc-dlg::backdrop{background:rgba(6,12,22,.72)}
   .acc-dlg h2{font-size:21px;font-family:inherit;font-weight:700}
   .acc-dlg h3{font-size:15px;font-family:inherit;font-weight:700;margin:26px 0 4px}
   .acc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
@@ -48,7 +48,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .acc-x:hover{color:var(--txt)}
   .acc-dlg form{display:flex;flex-direction:column;gap:14px}
   .acc-dlg label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
-  .acc-dlg input:not([type=checkbox]),.acc-dlg select{padding:12px 13px;border:1px solid var(--stroke-strong);border-radius:10px;background:#0b0b15;color:var(--txt);font:inherit;font-size:16px;width:100%}
+  .acc-dlg input:not([type=checkbox]),.acc-dlg select{padding:12px 13px;border:1px solid var(--stroke-strong);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit;font-size:16px;width:100%}
   .acc-dlg :focus-visible,.acc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .acc-dlg label.acc-check{flex-direction:row;align-items:flex-start;gap:10px;line-height:1.5}
   .acc-check input{margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:var(--brand)}
@@ -60,14 +60,14 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .acc-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
   .acc-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--stroke);margin-bottom:18px}
   .acc-tab{padding:10px 12px;border:none;border-bottom:2px solid transparent;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
-  .acc-tab[aria-selected=true]{color:var(--txt);border-color:var(--brand)}
+  .acc-tab[aria-selected=true]{color:var(--txt);border-color:var(--accent)}
   .acc-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--stroke)}
   .acc-item>div:first-child{min-width:0;overflow-wrap:anywhere}
   .acc-item b{font-size:14.5px;font-weight:600}
   .acc-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
   .acc-side{display:flex;gap:8px;align-items:center;flex-shrink:0}
   .acc-dlg .acc-side select{width:auto;font-size:13px;padding:8px}
-  .acc-save.on{color:var(--accent);border-color:rgba(124,92,255,.6)}
+  .acc-save.on{color:var(--accent);border-color:rgba(125,180,255,.6)}
   @media(max-width:560px){.acc-dlg{padding:20px 16px}.acc-user{flex-direction:column;align-items:stretch}.acc-btn{padding:10px 12px}}
   @media(max-width:360px){#accountMount .acc-btns{gap:6px}#accountMount .acc-btn{padding:10px 9px;font-size:13px}}
 </style>`);

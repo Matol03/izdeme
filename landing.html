@@ -27,8 +27,8 @@
     --side:clamp(20px,10vw,200px);
     --page:#0f1a2b; --card:#1a2a43; --ink:#eaf1fb; --soft:#a6b7cf; --line:#2c4060; --track:#2c4060;
     --blue:#2768dc; --blue-dark:#1f5bc6; --focus:#8fc0ff;
-    --t-blue:#1d4079; --t-green:#17474f; --t-lilac:#2b3870; --t-sand:#2d4560;
-    --d-blue:#c2dbff; --d-green:#a5e3e6; --d-lilac:#ccd3ff; --d-sand:#cfe0f3;
+    --t-blue:#1d4079; --t-green:#17474f; --t-main:#2559b5; --t-sand:#2d4560;
+    --d-blue:#c2dbff; --d-green:#a5e3e6; --d-main:#e3eeff; --d-sand:#cfe0f3;
   }
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
@@ -83,7 +83,7 @@
   .job header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
   .job header p{font-size:15px;margin-top:5px}
   .job .pay{white-space:nowrap;color:var(--ink);font-weight:600;font-size:17px}
-  .ring{--p:78;--c:#6fb0ff;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0)}
+  .ring{--p:78;--c:#7db4ff;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0)}
   .ring span{text-align:center;color:var(--soft);font-size:13px;line-height:1.1}
   .ring b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
   .job h4{font-size:16px;margin:20px 0 10px}
@@ -216,7 +216,7 @@
   <p class="lead">Не нужно подбирать ключевые слова и расставлять галочки. IzdeMe сам переведёт фразу в точные фильтры поиска.</p></div>
   <p class="phrase">
     <i>Хочу</i>
-    <span style="--b:var(--t-lilac);--c:var(--d-lilac)">удалённо<small>График: удалённая работа</small></span>
+    <span style="--b:var(--t-main);--c:var(--d-main)">удалённо<small>График: удалённая работа</small></span>
     <i>работать</i>
     <span style="--b:var(--t-green);--c:var(--d-green)">дизайнером,<small>Должность: дизайнер</small></span>
     <span style="--b:var(--t-sand);--c:var(--d-sand)">от 500 тысяч,<small>Зарплата: от 500 000 ₸</small></span>
@@ -233,7 +233,7 @@
   <div class="head"><h2>Видно, почему вакансия вам подходит</h2>
   <p class="lead">У каждой вакансии есть оценка по шкале от 0 до 10. Она складывается из трёх частей, и каждую видно в карточке.</p></div>
   <div class="weights">
-    <div style="--b:var(--t-lilac);--c:var(--d-lilac)"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
+    <div style="--b:var(--t-main);--c:var(--d-main)"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
     <div style="--b:var(--t-blue);--c:var(--d-blue)"><strong>30%</strong><h3>Опыт</h3><p>Проекты, стаж и знакомая вам отрасль.</p></div>
     <div style="--b:var(--t-green);--c:var(--d-green)"><strong>30%</strong><h3>Личные качества</h3><p>Общение, работа в команде, ответственность.</p></div>
   </div>
@@ -308,8 +308,8 @@
     const p=Math.max(35,Math.min(99,Math.round((h*.4+x*.3+s*.3)*100)));
     $("pct").textContent=score10(p);
     $("ring").style.setProperty("--p",p);
-    $("ring").style.setProperty("--c",p>=85?"#58c4c4":p>=68?"#6fb0ff":"#cf5a45");
-    $("bars").innerHTML=[["Навыки",h,"#93a4f5"],["Опыт",x,"#6fb0ff"],["Качества",s,"#58c4c4"]]
+    $("ring").style.setProperty("--c",p>=85?"#58c4c4":p>=68?"#7db4ff":"#cf5a45");
+    $("bars").innerHTML=[["Навыки",h,"#4f8ff0"],["Опыт",x,"#a3ccff"],["Качества",s,"#58c4c4"]]
       .map(([n,v,c])=>`<div><span>${n}</span><i style="--w:${Math.round(v*100)};--c:${c}"></i><b>${score10(Math.round(v*100))}</b></div>`).join("");
     const gap=Object.entries({...hard,...soft}).filter(e=>!e[1]).map(e=>e[0]);
     $("tip").textContent=gap.length

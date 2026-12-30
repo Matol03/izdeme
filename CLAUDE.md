@@ -107,6 +107,8 @@ appear when `/api/account/me` returns `enabled: true`.
 - LLM prompts ask for Russian prose but English keys. The soft-skill and domain key lists in
   `aiParseResume` (both backends) must match `SOFT_SKILLS` and `DOMAINS`.
 - JavaScript's `\b` does not work next to Cyrillic letters; use `(?![а-яё])` or `\p{L}` with the `u` flag.
+- Colours: the app (`:root` in `index.html`, also used by `account.js`) and `landing.html` share the logo's blues.
+  The score bars and rings use the same colours on both pages and in `og.png`, so change them together.
 - Font: Onest for all text. The logo is a drawn SVG (`.logo-word` in `index.html` and `landing.html`), not type;
   the short “im” sign is in `favicon.svg` and in the inline favicon of `index.html`. `og.png` shows the logo too.
 
