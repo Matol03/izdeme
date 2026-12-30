@@ -300,7 +300,7 @@ Matched terms are `<mark>`-highlighted, with copy-to-clipboard.
 > and pushing to `master` deploys. Everything has a fallback so the app never dead-ends.
 
 - **LLM is provider-agnostic** (any OpenAI-compatible endpoint). Ships with **Groq**
-  (`openai/gpt-oss-120b`) and **Gemini** (`gemini-2.5-flash`); a UI switch appears
+  (`openai/gpt-oss-120b`) and **Gemini** (`gemini-3.5-flash-lite`); a UI switch appears
   when ≥2 are keyed, and `LLM_LOCK` pins one (currently Groq). Transient `503`s are
   retried; on failure the app falls back to local heuristics.
 - **Dual backend kept in sync:** `server.js` (local) mirrors `api/_lib.js` + `api/*.js`
