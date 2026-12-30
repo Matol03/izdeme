@@ -193,7 +193,7 @@ function cleanVacancy(v) {
     name: str(v.name, 300), company: str(v.company, 300), area: str(v.area, 100),
     url: /^https:\/\//i.test(url) ? url : "",
     experience: str(v.experience, 100), schedule: str(v.schedule, 100),
-    salary: Array.isArray(v.salary) ? [Number(v.salary[0]) || null, Number(v.salary[1]) || null, str(v.salary[2], 5)] : null,
+    salary: Array.isArray(v.salary) ? [Number(v.salary[0]) || null, Number(v.salary[1]) || null, str(v.salary[2], 5), str(v.salary[3], 20)] : null,
     score: Math.max(0, Math.min(100, Math.round(Number(v.score) || 0))),
   };
   const id = (out.url.match(/\/vacancy\/(\d+)/) || [])[1];

@@ -76,6 +76,13 @@ function providerStatus() {
 }
 
 const clean = s => (s || "").replace(/<\/?highlighttext>/g, "");
+// hh moved pay to salary_range and remote/on-site to work_format; the old fields now arrive empty.
+// salary = [from, to, currency, MONTH|SHIFT|HOUR|FLY_IN_FLY_OUT|SERVICE]
+function hhSalary(v) {
+  const s = v.salary_range || v.salary;
+  return s ? [s.from, s.to, s.currency, s.mode?.id || "MONTH"] : null;
+}
+const hhSchedule = v => (v.work_format || []).map(f => f.name).join(", ") || v.schedule?.name || null;
 
 /* read a JSON body whether Vercel pre-parsed it or handed us a raw string */
 function body(req) {
@@ -94,11 +101,14 @@ async function fetchVacancies(query, opts = {}) {
   url.searchParams.set("order_by", orderBy || "relevance");         // relevance|salary_desc|salary_asc|publication_time
   url.searchParams.set("per_page", String(perPage));
   url.searchParams.set("page", String(page));
-  if (schedule) url.searchParams.set("schedule", schedule);         // e.g. "remote"
+  if (schedule === "remote") url.searchParams.set("work_format", "REMOTE");   // hh replaced schedule=remote
   if (experience) url.searchParams.set("experience", experience);   // noExperience|between1And3|between3And6|moreThan6
-  if (employment) url.searchParams.set("employment", employment);   // full|part|project
-  if (salary) url.searchParams.set("salary", String(salary));       // min monthly salary
-  if (salary || onlyWithSalary) url.searchParams.set("only_with_salary", "true");
+  if (["full", "part", "project"].includes(employment)) url.searchParams.set("employment_form", employment.toUpperCase());
+  if (salary) {                                                     // desired monthly salary, in tenge
+    url.searchParams.set("salary", String(salary));
+    url.searchParams.set("currency", "KZT");                        // without it hh reads the number as roubles
+  }
+  if (salary || onlyWithSalary) url.searchParams.set("label", "with_salary");
 
   const doFetch = async (tok) => {
     const headers = { "User-Agent": HH_USER_AGENT, "Accept": "application/json" };
@@ -127,12 +137,12 @@ async function fetchVacancies(query, opts = {}) {
     name: v.name,
     company: v.employer?.name || "Компания",
     area: v.area?.name || "—",
-    salary: v.salary ? [v.salary.from, v.salary.to, v.salary.currency] : null,
+    salary: hhSalary(v),
     requirements: clean(v.snippet?.requirement),
     responsibilities: clean(v.snippet?.responsibility),
     description: clean(`${v.snippet?.requirement || ""} ${v.snippet?.responsibility || ""}`).trim(),
     url: v.alternate_url,
-    schedule: v.schedule?.name || null,
+    schedule: hhSchedule(v),
     experience: v.experience?.name || null,
   }));
   return { found: data.found, items };
@@ -255,7 +265,7 @@ async function aiRankVacancies(prompt, items, provider) {
   const compact = items.slice(0, 40).map((v, i) => ({
     i, title: v.name, company: v.company, city: v.area,
     schedule: v.schedule || "", experience: v.experience || "",
-    salary: v.salary ? `${v.salary[0] || ""}-${v.salary[1] || ""} ${v.salary[2] || ""}`.trim() : "n/a",
+    salary: v.salary ? `${v.salary[0] || ""}-${v.salary[1] || ""} ${v.salary[2] || ""} per ${v.salary[3] || "MONTH"}` : "n/a",
     req: (v.requirements || "").slice(0, 130),
   }));
   const content = await callLLM([
