@@ -835,7 +835,9 @@ async function aiTailorPatch(idx){
   const item=CURRENT.vacancies[idx];
   try{
     const r=await fetch("/api/ai/tailor",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({resume:{skills:RESUME.skills,soft:RESUME.soft,domains:RESUME.domains,projects:RESUME.projects,years:RESUME.years,education:RESUME.education},vacancy:item,provider:SELECTED_PROVIDER})});
+      body:JSON.stringify({resume:{skills:RESUME.skills,
+        inRussian:[...RESUME.skills,...RESUME.soft,...RESUME.domains].map(cap).filter(w=>/[а-яё]/i.test(w)),   // the server checks the text against these words
+        soft:RESUME.soft,domains:RESUME.domains,projects:RESUME.projects,years:RESUME.years,education:RESUME.education},vacancy:item,provider:SELECTED_PROVIDER})});
     if(!r.ok) return;
     const j=await r.json();
     if(CURRENT.vacancies[idx]!==item) return; // user moved on
