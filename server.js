@@ -102,7 +102,19 @@ function providerStatus() {
 }
 
 const MIME = { ".html":"text/html; charset=utf-8", ".js":"text/javascript", ".css":"text/css",
-  ".svg":"image/svg+xml", ".json":"application/json", ".ico":"image/x-icon", ".png":"image/png" };
+  ".svg":"image/svg+xml", ".json":"application/json", ".ico":"image/x-icon", ".png":"image/png",
+  ".txt":"text/plain; charset=utf-8", ".xml":"application/xml" };
+
+/* Pages and public files. Vercel runs this server and ships only files it sees
+   opened by literal name, so keep each path.join directly inside fs.readFile. */
+const PAGES = {
+  "/": { ext: ".html", read: cb => fs.readFile(path.join(__dirname, "landing.html"), cb) },
+  "/app": { ext: ".html", read: cb => fs.readFile(path.join(__dirname, "index.html"), cb) },
+  "/favicon.svg": { ext: ".svg", read: cb => fs.readFile(path.join(__dirname, "favicon.svg"), cb) },
+  "/og.png": { ext: ".png", read: cb => fs.readFile(path.join(__dirname, "og.png"), cb) },
+  "/robots.txt": { ext: ".txt", read: cb => fs.readFile(path.join(__dirname, "robots.txt"), cb) },
+  "/sitemap.xml": { ext: ".xml", read: cb => fs.readFile(path.join(__dirname, "sitemap.xml"), cb) },
+};
 
 /* strip hh <highlighttext> markup */
 const clean = s => (s || "").replace(/<\/?highlighttext>/g, "");
@@ -424,12 +436,13 @@ const server = http.createServer(async (req, res) => {
   // --- static files ---
   let p = decodeURIComponent(u.pathname);
   if (/\/\./.test(p)) return send(res, 404, "not found", "text/plain");   // never serve .env or .git
-  if (p === "/" || p === "") p = "/index.html";
+  if (p.length > 1) p = p.replace(/\/$/, "");
+  const page = Object.hasOwn(PAGES, p) ? PAGES[p] : null;
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT)) return send(res, 403, "forbidden", "text/plain");
-  fs.readFile(file, (err, data) => {
+  (page ? page.read : cb => fs.readFile(file, cb))((err, data) => {
     if (err) return send(res, 404, "not found", "text/plain");
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
+    res.writeHead(200, { "Content-Type": MIME[page ? page.ext : path.extname(file)] || "application/octet-stream" });
     res.end(data);
   });
 });
