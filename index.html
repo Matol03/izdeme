@@ -998,7 +998,7 @@ function card(item, idx){
     </div>
     <div class="salary">${fmtSalary(item.salary)}</div>
     ${vmeta?`<div class="vac-meta">${vmeta}</div>`:""}
-    ${item._reason?`<div class="match-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/></svg><span>${String(item._reason).replace(/</g,"&lt;")}${typeof item._match==="number"?` · <b>совпадение ${score10(item._match)} из 10</b>`:""}</span></div>`:""}
+    ${item._reason||typeof item._match==="number"?`<div class="match-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/></svg><span>${[item._reason?escHtml(item._reason):"",typeof item._match==="number"?`<b>совпадение ${score10(item._match)} из 10</b>`:""].filter(Boolean).join(" · ")}</span></div>`:""}
     <div class="breakdown">
       ${bar("Навыки","40%",bd.hard,"hard")}
       ${bar("Опыт","30%",bd.exp,"exp")}
@@ -1024,16 +1024,15 @@ function card(item, idx){
 function renderResume(idx){
   const item=CURRENT.vacancies[idx], a=item._a, ex=item._ex;
   const mk=w=>`<mark>${w}</mark>`;
-  const matched=ex.matches.length?ex.matches:(RESUME?RESUME.skills.slice(0,3):[]);
-  const gap=ex.gaps[0];
+  const list=a=>a.map(w=>mk(escHtml(cap(w)))).join(", ");
+  // only facts from the resume: people copy this text to employers
   // skills are listed after a colon so that their names never need Russian case endings
-  let txt=`Специалист, ориентированный на результат. Сильные стороны: ${matched.slice(0,2).map(cap).map(mk).join(", ")||"аналитика"}. `;
-  txt+=`Практический опыт по направлению «${mk(escHtml(item.name))}»`;
-  if(RESUME&&RESUME.domains[0]) txt+=` (сфера: ${mk(cap(RESUME.domains[0]))})`;
-  txt+=` соответствует требованиям компании ${mk(escHtml(item.company))}. `;
-  if(matched.length>2) txt+=`Также применяю в работе: ${matched.slice(2,4).map(cap).map(mk).join(", ")}. `;
-  if(gap) txt+=`Сейчас развиваю навык: ${mk(cap(gap))}, чтобы полностью соответствовать роли. `;
-  txt+=`Отличаюсь структурным мышлением, быстрой работой и ясной коммуникацией.`;
+  const skills=[...new Set([...ex.matches,...RESUME.skills])].slice(0,4), soft=RESUME.soft.slice(0,2), y=RESUME.years;
+  let txt=`Интересует вакансия «${mk(escHtml(item.name))}» в компании ${mk(escHtml(item.company))}. `;
+  if(skills.length) txt+=`Ключевые навыки: ${list(skills)}. `;
+  if(y>=1) txt+=`Опыт работы: ${y} ${plural(y,"год","года","лет")}. `;
+  if(RESUME.domains[0]) txt+=`Знакомая сфера: ${list(RESUME.domains.slice(0,1))}. `;
+  if(soft.length) txt+=`Сильные качества: ${list(soft)}.`;
   const mount=document.getElementById("patchMount-"+idx);
   if(!mount) return;
   mount.innerHTML=`

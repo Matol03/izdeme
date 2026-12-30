@@ -280,6 +280,50 @@ ${String(text).slice(0, 9000)}
   return JSON.parse(content);
 }
 
+/* ---------- checks on AI text: models break prompt rules now and then ---------- */
+// Latin words and numbers, lowercase: "SQL-запросы, 1С и C++ за 2 года." → sql, 1c, c++, 2
+const terms = s => (String(s ?? "").toLowerCase().replace(/1с(?![а-яё])/g, "1c").match(/[a-z0-9][a-z0-9+#.]*/g) || [])
+  .map(t => t.replace(/\.+$/, "").replace(/^(\d+)\+$/, "$1"));
+
+// The ranking model sees only the start of a vacancy, so "нет SQL" is a guess and may contradict the card.
+// Keeps what stands before such a claim; an unclear phrase is dropped whole rather than turned into its opposite.
+function cleanReason(reason) {
+  const kept = [];
+  for (const part of String(reason ?? "").split(/,?\s+(?:но|хотя)\s+|[,;.]\s+|(?<!\d)\s+[—–-]\s+/i)) {
+    const no = part.match(/(?<!\p{L})(?:нет|без|не|отсутств\p{L}*|недоста\p{L}*)(?!\p{L})/iu);
+    const known = /зарплат|оклад|удал[её]н|офис|гибрид|город|график|без опыта(?: работы)?$|опыт(?: работы)? не (?:нуж|треб|обяз|важ)/i.test(part) && !/[a-z]/i.test(part);
+    if (no && !known) return no.index === 0 ? kept.join(", ") : "";
+    if (part.trim()) kept.push(part.trim());
+  }
+  return String(reason ?? "");
+}
+
+const GENDERED = /(?<!\p{L})(?:готова?|уверена?|заинтересована?|мотивирована?|нацелена?|ориентирована?|способ(?:ен|на)|должн?[ае]н?|рада?|\p{L}+(?:ывал|ивал|овал)а?(?:с[ья])?|(?:работал|создал|создавал|делал|сделал|писал|написал|строил|построил|внедрил|внедрял|настроил|запустил|готовил|подготовил|собрал|собирал|улучшил|увеличил|сократил|снизил|повысил|получил|изучил|изучал|освоил|обучил|обучал|выполнял|выполнил|применял|управлял|занимал|окончил|закончил|проводил|в[её]л|пров[её]л|помогал)а?(?:с[ья])?|вела|провела|помог(?:ла)?|достиг(?:ла)?)(?!\p{L})/iu;
+const LEARNING = /(?<!\p{L})(?:осво(?:ить|ю|ени)|осваива|изуч(?:ить|аю|ени)|развива|развить|учусь|научиться|обучаюсь|расшир|совершенств)/iu;
+
+// Drops every sentence of the tailored text that states what the resume does not: a tool, a number,
+// one of the vacancy's gaps, plans to learn. Also drops wording that reveals a guessed gender.
+function cleanSummary(summary, gaps, resume, vacancy) {
+  const own = JSON.stringify(resume).toLowerCase();
+  const inResume = new Set(terms(own));
+  const missing = (Array.isArray(gaps) ? gaps : []).map(String);
+  const missingTerms = new Set(missing.flatMap(terms).filter(t => !inResume.has(t)));
+  const allowed = new Set([...inResume, "it", ...terms(vacancy.company).filter(t => !missingTerms.has(t))]);
+  const role = String(vacancy.name || "").split("(")[0];
+  const roles = [role, ...role.split(/[/|]/)].map(s => s.trim()).filter(s => /\s/.test(s));
+  // word stems, so that a gap is found in any Russian case; words such as "опыт" say nothing by themselves
+  const gapStems = missing.map(g => (g.toLowerCase().match(/[а-яё]{4,}/g) || [])
+    .filter(w => !/^(?:опыт|работ|знани|навык|владени|умени|понимани|уров|уверенн|года|лет)/.test(w))
+    .map(w => w.slice(0, Math.max(4, w.length - 3)))).filter(st => st.length && !st.every(w => own.includes(w)));
+  return String(summary ?? "").split(/(?<=[.!?])\s+/).filter(sentence => {
+    let s = sentence;
+    for (const r of roles) s = s.split(r).join(" ");
+    const low = s.toLowerCase(), learning = low.match(LEARNING);
+    return s.trim() && !GENDERED.test(s) && !(learning && !own.includes(learning[0]))
+      && terms(s).every(t => allowed.has(t)) && !gapStems.some(st => st.every(w => low.includes(w)));
+  }).join(" ").trim();
+}
+
 // Resume + vacancy → tailored summary + explainability (spec 2.3 / 2.4)
 async function aiTailor(resume, vacancy, provider) {
   const content = await callLLM([
@@ -289,13 +333,15 @@ async function aiTailor(resume, vacancy, provider) {
       "matches (array of skills the candidate already has that the job needs), " +
       "gaps (array of important skills the job needs but the candidate lacks), " +
       "suggestions (array of 2-3 concrete, specific actions to improve fit), " +
-      "summary (a 2-3 sentence tailored resume summary for THIS role, weaving in the candidate's real skills and the job's keywords). " +
-      "Write every value in natural, grammatical Russian, whatever language the input is in. In the summary use the first person and avoid gendered word forms. " +
+      "summary (a 2-3 sentence tailored resume summary for THIS role, built only from facts in the resume, starting with those the job needs most). " +
+      "In the summary never mention a skill, tool, language, duty or number that is absent from the resume, not even as something the candidate is learning, plans to learn or is ready to learn: those belong in gaps and suggestions. " +
+      "Write every value in natural, grammatical Russian, whatever language the input is in. The candidate's gender is unknown, so in the summary use nouns and present-tense verbs of the first person («Опыт в аналитике: 3 года. Работаю с SQL, строю отчёты»), never past-tense verbs («создал», «работала») or short adjectives («готов», «уверена»). " +
       "Keep technology, product and company names in their original spelling (Python, Power BI).\n\n" +
       "Resume: " + JSON.stringify(resume).slice(0, 2500) + "\n\nVacancy: " +
       JSON.stringify({ name: vacancy.name, company: vacancy.company, requirements: vacancy.requirements, responsibilities: vacancy.responsibilities }).slice(0, 2500) },
   ], { maxTokens: 800, provider });
-  return JSON.parse(content);
+  const out = JSON.parse(content);
+  return { ...out, summary: cleanSummary(out.summary, out.gaps, resume, vacancy) };   // "" → the page keeps its own text
 }
 
 /* ---------- LLM-optimized vacancy search ---------- */
@@ -332,11 +378,17 @@ Rules: JSON only, no prose. Use "" / null / false when a field is not stated.` }
   return JSON.parse(content);
 }
 async function aiRankVacancies(prompt, items, provider, used) {
+  // "req" is cut to save tokens; "also" tells the model which words of the request stand in the part it cannot see
+  const asked = [...new Set(terms(prompt))].filter(t => /[a-z]/.test(t));
+  const also = v => {
+    const shown = terms(`${v.name} ${(v.requirements || "").slice(0, 130)}`), all = terms(`${v.requirements} ${v.responsibilities}`);
+    return asked.filter(t => all.includes(t) && !shown.includes(t)).join(" ") || undefined;
+  };
   const compact = items.slice(0, 40).map((v, i) => ({
     i, title: v.name, company: v.company, city: v.area,
     schedule: v.schedule || "", experience: v.experience || "",
     salary: v.salary ? `${v.salary[0] || ""}-${v.salary[1] || ""} ${v.salary[2] || ""} per ${v.salary[3] || "MONTH"}` : "n/a",
-    req: (v.requirements || "").slice(0, 130),
+    req: (v.requirements || "").slice(0, 130), also: also(v),
   }));
   const content = await callLLM([
     { role: "system", content: "You are a vacancy-matching engine. Score how well each vacancy matches the seeker's request, weighing ALL metadata: role/skills, city, remote vs on-site (schedule), seniority/experience, and salary. Reply with strict JSON only." },
@@ -345,7 +397,7 @@ async function aiRankVacancies(prompt, items, provider, used) {
 
 Vacancies: ${JSON.stringify(compact)}
 
-Return a JSON object (not a bare array) {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them. Never write a score, number of points or percentage of match in "reason".` },
+Return a JSON object (not a bare array) {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them. Never write a score, number of points or percentage of match in "reason". "req" is only the beginning of the requirements and "also" lists more words found in the vacancy, so "reason" must name what matches and never say that a skill is missing or not mentioned.` },
   ], { maxTokens: 1400, temperature: 0, provider, personal: false, used });
   const j = JSON.parse(content);
   // some models return the bare list, or put it under another key
@@ -384,7 +436,7 @@ async function aiSearch(prompt, provider) {
   let ranked = [];
   try { ranked = await aiRankVacancies(prompt, items, provider, used); } catch (e) { /* keep hh order */ }
   const out = ranked.length
-    ? ranked.map(r => items[r.i] ? { ...items[r.i], _match: r.score, _reason: r.reason } : null).filter(Boolean)
+    ? ranked.map(r => items[r.i] ? { ...items[r.i], _match: r.score, _reason: cleanReason(r.reason) } : null).filter(Boolean)
     : items.map(v => ({ ...v }));
   return { plan: { ...plan, area }, models: used, items: out.slice(0, 15) };
 }
