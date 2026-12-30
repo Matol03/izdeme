@@ -100,7 +100,7 @@ a residential IP when it expires). `HH_AREA=40` / `HH_HOST=hh.kz` = Kazakhstan; 
 Secrets are **Vercel env vars** (not bundled; `.vercelignore` excludes the local-only
 `.env`, which `server.js` loads via a hand-rolled loader — no `dotenv`):
 `HH_ACCESS_TOKEN`, `HH_CLIENT_ID/SECRET`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `LLM_LOCK`.
-Providers are OpenAI-compatible; Groq (`llama-3.3-70b-versatile`) and Gemini
+Providers are OpenAI-compatible; Groq (`openai/gpt-oss-120b`) and Gemini
 (`gemini-2.5-flash`, sent with `reasoning_effort:"none"` so JSON isn't truncated) ship
 configured. A UI model switch appears when ≥2 keys are set; `LLM_LOCK=groq` currently pins
 one. The favicon is an inline data-URI in `<head>` (Vercel didn't serve a static
