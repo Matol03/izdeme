@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ИИ устроит вас на работу мечты | IzdeMe</title>
+<title>ИИ найдёт вам работу мечты | IzdeMe</title>
 <meta name="description" content="Опишите работу обычными словами. IzdeMe подберёт вакансии в Казахстане, покажет, насколько вам подходит каждая, и подскажет, что поправить в резюме. Бесплатно." />
 <link rel="canonical" href="https://izdeme.space/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ru_KZ" />
 <meta property="og:site_name" content="IzdeMe" />
 <meta property="og:url" content="https://izdeme.space/" />
-<meta property="og:title" content="ИИ устроит вас на работу мечты" />
+<meta property="og:title" content="ИИ найдёт вам работу мечты" />
 <meta property="og:description" content="IzdeMe подберёт вакансии в Казахстане и покажет, насколько вам подходит каждая. Бесплатно." />
 <meta property="og:image" content="https://izdeme.space/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#17181b" />
+<meta name="theme-color" content="#0f1a2b" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,10 +26,10 @@
   :root{
     color-scheme:dark;
     --side:clamp(20px,10vw,200px);
-    --page:#17181b; --card:#212226; --ink:#ececef; --soft:#a9aab3; --line:#34353b; --track:#36373e;
-    --blue:#5057e6; --blue-dark:#6067f0; --focus:#9aa0ff;
-    --t-blue:#252d49; --t-green:#1f382b; --t-lilac:#312b4a; --t-sand:#3c311f;
-    --d-blue:#bccaff; --d-green:#a6dcbd; --d-lilac:#cfc2f5; --d-sand:#ebcb90;
+    --page:#0f1a2b; --card:#1a2a43; --ink:#eaf1fb; --soft:#a6b7cf; --line:#2c4060; --track:#2c4060;
+    --blue:#2768dc; --blue-dark:#1f5bc6; --focus:#8fc0ff;
+    --t-blue:#1d4079; --t-green:#17474f; --t-lilac:#2b3870; --t-sand:#2d4560;
+    --d-blue:#c2dbff; --d-green:#a5e3e6; --d-lilac:#ccd3ff; --d-sand:#cfe0f3;
   }
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
@@ -44,7 +44,7 @@
   :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   [hidden]{display:none!important}
   .band{padding:clamp(56px,7vw,96px) var(--side)}
-  .white{background:#1d1e21}
+  .white{background:#142136}
   .in{max-width:1120px;margin:0 auto}
   .lead{font-size:18px;max-width:54ch;margin-top:18px}
   .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,3.4vw,44px)}
@@ -53,7 +53,7 @@
   .btn.main{background:var(--blue);color:#fff}
   .btn.main:hover{background:var(--blue-dark)}
   .btn.plain{background:var(--card);color:var(--ink)}
-  .btn.plain:hover{background:#2b2c31}
+  .btn.plain:hover{background:#223552}
 
   /* header */
   .top{position:sticky;top:0;z-index:10;padding:12px calc(var(--side) - 12px) 0}
@@ -71,24 +71,24 @@
   .ask:focus-within{border-color:var(--focus);outline:2px solid var(--focus)}
   .ask .btn{flex:1 0 auto}
   .ask input{flex:999 1 230px;border:0;outline:0;background:none;color:var(--ink);padding:12px 14px}
-  .ask input::placeholder{color:#a0a1ab;opacity:1}
+  .ask input::placeholder{color:#9fb1ca;opacity:1}
   .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .try button{min-height:44px;padding:8px 15px;border:0;border-radius:12px;background:#2a2b30;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
-  .try button:hover{background:#35363d}
+  .try button{min-height:44px;padding:8px 15px;border:0;border-radius:12px;background:#1f3150;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
+  .try button:hover{background:#294066}
   .free{margin-top:18px;font-size:15px}
 
   /* working score card on its tinted stage */
-  .stage{background:linear-gradient(160deg,#262c48,#322b4b);border-radius:24px;padding:clamp(16px,3.4vw,48px)}
+  .stage{background:linear-gradient(160deg,#1b3b70,#25508c);border-radius:24px;padding:clamp(16px,3.4vw,48px)}
   .job{background:var(--card);border-radius:18px;padding:clamp(18px,2.2vw,28px);box-shadow:0 14px 34px -18px #000a}
   .job header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
   .job header p{font-size:15px;margin-top:5px}
   .job .pay{white-space:nowrap;color:var(--ink);font-weight:600;font-size:17px}
-  .ring{--p:78;--c:#e0a43a;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0)}
+  .ring{--p:78;--c:#6fb0ff;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0)}
   .ring span{text-align:center;color:var(--soft);font-size:13px;line-height:1.1}
   .ring b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
   .job h4{font-size:16px;margin:20px 0 10px}
   .skills{display:flex;flex-wrap:wrap;gap:8px}
-  .skills button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px dashed #6f707b;background:none;color:var(--soft);font-size:15px;cursor:pointer}
+  .skills button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px dashed #5f789c;background:none;color:var(--soft);font-size:15px;cursor:pointer}
   .skills button::before{content:"+";font-weight:600}
   .skills button[aria-pressed=true]{border:1px solid transparent;background:var(--t-green);color:var(--d-green)}
   .skills button[aria-pressed=true]::before{content:"✓"}
@@ -103,7 +103,7 @@
   .phrase{background:var(--page);border-radius:20px;padding:clamp(20px,2.4vw,32px);font-size:clamp(22px,1.8vw,25px);font-weight:600;letter-spacing:-.03em;line-height:1.15;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 10px;color:var(--ink)}
   .phrase span{background:var(--b);color:var(--c);border-radius:14px;padding:10px 14px 12px}
   .phrase small{display:block;margin-top:7px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.3}
-  .phrase i{font-style:normal;color:#9596a0;padding:10px 4px}
+  .phrase i{font-style:normal;color:#8fa3c0;padding:10px 4px}
   .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px)}
   .steps p{margin-top:8px}
 
@@ -115,11 +115,11 @@
   .fix{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:12px;background:var(--card);border-radius:20px;padding:12px 12px 12px clamp(20px,3.4vw,48px)}
   .fix h2{font-size:clamp(26px,2.8vw,34px)}
   .fix .lead{font-size:17px}
-  .paper{background:linear-gradient(160deg,#3a3121,#41321f);border-radius:14px;padding:clamp(16px,3.4vw,48px)}
+  .paper{background:linear-gradient(160deg,#1c4560,#235a78);border-radius:14px;padding:clamp(16px,3.4vw,48px)}
   .cv{background:var(--card);border-radius:12px;padding:clamp(20px,2.4vw,32px)}
   .cv h3{font-size:18px;margin-bottom:8px}
   .cv p{font-size:16px}
-  .cv .old{color:#9a9ba5;text-decoration:line-through;text-decoration-color:#6f707b}
+  .cv .old{color:#95a8c4;text-decoration:line-through;text-decoration-color:#5f789c}
   .cv .new{color:var(--ink);font-size:18px;margin-top:16px}
   .cv mark{background:var(--t-green);color:var(--d-green);padding:1px 5px;border-radius:5px}
   .cv small{display:block;font-size:14px;color:var(--soft);margin-top:18px}
@@ -164,7 +164,7 @@
 
 <div class="top"><div class="in">
   <a class="brand" href="/" aria-label="IzdeMe, на главную">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8d93ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="#8d93ff" stroke="none"/><path d="m2 12 10 5 10-5" opacity=".8"/><path d="m2 17 10 5 10-5" opacity=".5"/></svg>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7db4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="#7db4ff" stroke="none"/><path d="m2 12 10 5 10-5" opacity=".8"/><path d="m2 17 10 5 10-5" opacity=".5"/></svg>
     IzdeMe
   </a>
   <nav aria-label="Разделы">
@@ -179,7 +179,7 @@
 <main>
 <section class="hero band"><div class="in">
   <div>
-    <h1>ИИ устроит вас на работу мечты</h1>
+    <h1>ИИ найдёт вам работу мечты</h1>
     <p class="lead">IzdeMe подберёт вакансии в Казахстане, покажет, насколько вам подходит каждая, и подскажет, что поправить в резюме.</p>
     <form class="ask" id="ask" action="/app" method="get">
       <input id="q" name="q" type="text" maxlength="300" autocomplete="off" enterkeyhint="search" aria-label="Какую работу вы ищете?" placeholder="Какую работу вы ищете?" />
@@ -309,8 +309,8 @@
     const p=Math.max(35,Math.min(99,Math.round((h*.4+x*.3+s*.3)*100)));
     $("pct").textContent=score10(p);
     $("ring").style.setProperty("--p",p);
-    $("ring").style.setProperty("--c",p>=85?"#5cb98a":p>=68?"#e0a43a":"#cf5a45");
-    $("bars").innerHTML=[["Навыки",h,"#a08de0"],["Опыт",x,"#7d9ae6"],["Качества",s,"#5cb98a"]]
+    $("ring").style.setProperty("--c",p>=85?"#58c4c4":p>=68?"#6fb0ff":"#cf5a45");
+    $("bars").innerHTML=[["Навыки",h,"#93a4f5"],["Опыт",x,"#6fb0ff"],["Качества",s,"#58c4c4"]]
       .map(([n,v,c])=>`<div><span>${n}</span><i style="--w:${Math.round(v*100)};--c:${c}"></i><b>${score10(Math.round(v*100))}</b></div>`).join("");
     const gap=Object.entries({...hard,...soft}).filter(e=>!e[1]).map(e=>e[0]);
     $("tip").textContent=gap.length
