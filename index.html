@@ -292,6 +292,7 @@
       </svg>
       <div class="brand-name">Izde<b>Me</b></div>
     </div>
+    <div id="accountMount"></div>
   </div>
 </header>
 
@@ -865,6 +866,7 @@ async function onFile(file){
       const ai=await aiParseResume(text);
       if(ai){ RESUME={...RESUME,...ai}; renderProfile(); }
     }
+    document.dispatchEvent(new Event("izdeme:resume"));   // account.js saves it for signed-in users
     if(CURRENT.query) runMatch();
   }catch(e){
     dz.querySelector(".dz-txt b").textContent="Couldn't read that PDF — try another, or use the sample.";
@@ -1026,6 +1028,7 @@ async function runMatch(){
   document.getElementById("grid").innerHTML=top.map(card).join("");
   document.getElementById("countLbl").textContent=`Top ${top.length} matches`;
 
+  document.dispatchEvent(new Event("izdeme:search"));   // account.js adds save buttons and history
   renderResume(0);
   btn.disabled=false;
   btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Run Match';
@@ -1059,6 +1062,8 @@ function resetApp(){document.getElementById("results").classList.remove("show");
 })();
 function useChip(el){document.getElementById("prompt").value=el.getAttribute("data-q")||el.textContent.trim();runMatch();}
 </script>
+<!-- sign-in, profile, saved vacancies, admin -->
+<script src="/account.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>

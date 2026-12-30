@@ -15,6 +15,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const Account = require("./api/_account");   // shared with production, not mirrored
 
 /* ---------- minimal .env loader (no dotenv dependency) ---------- */
 function loadEnv() {
@@ -104,15 +105,15 @@ const MIME = { ".html":"text/html; charset=utf-8", ".js":"text/javascript", ".cs
   ".svg":"image/svg+xml", ".json":"application/json", ".ico":"image/x-icon", ".png":"image/png",
   ".txt":"text/plain; charset=utf-8", ".xml":"application/xml" };
 
-/* Pages and public files. Vercel runs this server and bundles only the files it
-   can trace, so each path here must stay a literal path.join(__dirname, "…"). */
+/* Pages and public files. Vercel runs this server and ships only files it sees
+   opened by literal name, so keep each path.join directly inside fs.readFile. */
 const PAGES = {
-  "/": path.join(__dirname, "landing.html"),
-  "/app": path.join(__dirname, "index.html"),
-  "/favicon.svg": path.join(__dirname, "favicon.svg"),
-  "/og.png": path.join(__dirname, "og.png"),
-  "/robots.txt": path.join(__dirname, "robots.txt"),
-  "/sitemap.xml": path.join(__dirname, "sitemap.xml"),
+  "/": { ext: ".html", read: cb => fs.readFile(path.join(__dirname, "landing.html"), cb) },
+  "/app": { ext: ".html", read: cb => fs.readFile(path.join(__dirname, "index.html"), cb) },
+  "/favicon.svg": { ext: ".svg", read: cb => fs.readFile(path.join(__dirname, "favicon.svg"), cb) },
+  "/og.png": { ext: ".png", read: cb => fs.readFile(path.join(__dirname, "og.png"), cb) },
+  "/robots.txt": { ext: ".txt", read: cb => fs.readFile(path.join(__dirname, "robots.txt"), cb) },
+  "/sitemap.xml": { ext: ".xml", read: cb => fs.readFile(path.join(__dirname, "sitemap.xml"), cb) },
 };
 
 /* strip hh <highlighttext> markup */
@@ -414,14 +415,32 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // --- API: accounts, roles, saved data (logic in api/_account.js) ---
+  if (u.pathname.startsWith("/api/account/")) {
+    let body = {};
+    if (req.method === "POST") { try { body = await readJson(req); } catch { return send(res, 400, { error: "bad JSON" }); } }
+    const out = await Account.handle({ action: u.pathname.slice("/api/account/".length), method: req.method,
+      headers: req.headers, body, ip: (process.env.VERCEL && req.headers["x-real-ip"]) || req.socket.remoteAddress });
+    res.writeHead(out.status, { "Content-Type": "application/json", "Cache-Control": "no-store", ...(out.setCookie ? { "Set-Cookie": out.setCookie } : {}) });
+    return res.end(JSON.stringify(out.body));
+  }
+
+  // Vercel runs this file in production and ships only files it sees opened by literal name.
+  if (u.pathname === "/account.js") {
+    return fs.readFile(path.join(__dirname, "account.js"), (err, data) =>
+      err ? send(res, 404, "not found", "text/plain") : send(res, 200, data.toString("utf8"), "text/javascript; charset=utf-8"));
+  }
+
   // --- static files ---
   let p = decodeURIComponent(u.pathname);
+  if (/\/\./.test(p)) return send(res, 404, "not found", "text/plain");   // never serve .env or .git
   if (p.length > 1) p = p.replace(/\/$/, "");
-  const file = PAGES[p] || path.join(ROOT, p);
+  const page = Object.hasOwn(PAGES, p) ? PAGES[p] : null;
+  const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT)) return send(res, 403, "forbidden", "text/plain");
-  fs.readFile(file, (err, data) => {
+  (page ? page.read : cb => fs.readFile(file, cb))((err, data) => {
     if (err) return send(res, 404, "not found", "text/plain");
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
+    res.writeHead(200, { "Content-Type": MIME[page ? page.ext : path.extname(file)] || "application/octet-stream" });
     res.end(data);
   });
 });
