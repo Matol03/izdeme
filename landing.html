@@ -97,7 +97,6 @@
   .bars i{display:block;height:8px;border-radius:4px;background:linear-gradient(var(--c),var(--c)) 0/calc(var(--w)*1%) 100% no-repeat var(--track)}
   .bars b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
   .tip{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;min-height:62px}
-  .note{margin-top:14px;font-size:14px}
 
   /* prompt to filters */
   .phrase{background:var(--page);border-radius:20px;padding:clamp(20px,2.4vw,32px);font-size:clamp(22px,1.8vw,25px);font-weight:600;letter-spacing:-.03em;line-height:1.15;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 10px;color:var(--ink)}
@@ -139,7 +138,10 @@
   .end h2{max-width:13em}
   .end .btn{min-height:56px;padding:14px 30px;font-size:18px;border-radius:16px}
   footer{padding:0 var(--side) 36px;color:var(--soft);font-size:15px}
-  footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+  footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+  footer address{display:flex;flex-wrap:wrap;gap:12px 28px;font-style:normal}
+  footer a{color:inherit;text-underline-offset:3px}
+  footer a:hover{color:var(--ink)}
 
   @media(max-width:900px){
     .top nav{display:none}
@@ -207,7 +209,6 @@
       <div class="bars" id="bars"></div>
       <p class="tip" id="tip"></p>
     </article></div>
-    <p class="note">Вакансия для примера. Оценка считается по той же формуле, что и в сервисе.</p>
   </div>
 </div></section>
 
@@ -274,7 +275,12 @@
 
 <footer><div class="in">
   <span>IzdeMe, поиск работы в Казахстане</span>
-  <span>Независимый сервис. Не связан с hh.kz.</span>
+  <address>
+    <a href="tel:+77782276581">+7-778-227-6581</a>
+    <a href="mailto:murat.askarov@nu.edu.kz">murat.askarov@nu.edu.kz</a>
+    <a href="https://www.linkedin.com/in/murat-askarov-65919a232" target="_blank" rel="noopener">LinkedIn</a>
+    <span>Астана, Казахстан</span>
+  </address>
 </div></footer>
 
 <script>
