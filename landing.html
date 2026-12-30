@@ -196,9 +196,9 @@
     <div class="stage"><article class="job" aria-label="Пример оценки вакансии">
       <header>
         <div>
-          <h3>Маркетолог-аналитик</h3>
-          <p>Астана, опыт 1–3 года</p>
-          <p class="pay">400 000–600 000 ₸</p>
+          <h3>Full stack разработчик</h3>
+          <p>Астана, <span style="white-space:nowrap">опыт 1–3 года</span></p>
+          <p class="pay">500 000–900 000 ₸</p>
         </div>
         <div class="ring" id="ring"><span aria-live="polite" aria-atomic="true"><b id="pct">7,8</b> из 10</span></div>
       </header>
@@ -244,8 +244,8 @@
     </div>
     <div class="paper"><div class="cv">
       <h3>О себе</h3>
-      <p class="old">Ответственный специалист, быстро учусь, ищу интересную работу в маркетинге.</p>
-      <p class="new">Маркетолог с двумя годами опыта. Веду <mark>SEO</mark>, считаю результат кампаний в <mark>Google Analytics</mark> и готовлю отчёты в <mark>Excel</mark>.</p>
+      <p class="old">Ответственный специалист, быстро учусь, ищу интересную работу в IT.</p>
+      <p class="new">Full stack разработчик с двумя годами опыта. Пишу интерфейсы на <mark>React</mark>, серверную часть на <mark>Node.js</mark> и работаю с базами данных <mark>PostgreSQL</mark>.</p>
       <small>Пример. Цветом отмечено то, что просит работодатель.</small>
     </div></div>
   </div>
@@ -298,7 +298,7 @@
 
   /* Example card. Same formula as scoreVacancy() in index.html, for a
      candidate with the right seniority (1) and industry (1). */
-  const hard={"SEO":1,"Google Analytics":1,"Excel":1,"CRM":0}, soft={"Общение":1,"Презентации":0};
+  const hard={"React":1,"Node.js":1,"PostgreSQL":1,"Docker":0}, soft={"Общение":1,"Инициатива":0};
   const share=o=>{const v=Object.values(o);return v.reduce((a,b)=>a+b,0)/v.length;};
   const btn=(k,on)=>`<button type="button" data-k="${k}" aria-pressed="${!!on}">${k}</button>`;
   $("skills").innerHTML=Object.entries({...hard,...soft}).map(([k,on])=>btn(k,on)).join("");
