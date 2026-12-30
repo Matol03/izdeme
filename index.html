@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IzdeMe</title>
+<title>Найди работу мечты | IzdeMe</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%234d8dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 7 L7 11.5 L16 16 L25 11.5 Z' fill='%23ffffff'/%3E%3Cpath d='M7 16 L16 20.5 L25 16' opacity='.85'/%3E%3Cpath d='M7 20.5 L16 25 L25 20.5' opacity='.6'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#06060c; --panel:rgba(20,20,34,.66); --panel-solid:#12121f;
@@ -23,13 +23,15 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-family:'Onest',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)}
   .bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   .bg-glow::before,.bg-glow::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);opacity:.45}
   .bg-glow::before{width:520px;height:520px;background:radial-gradient(circle,#5b3df0,transparent 70%);top:-200px;left:50%;transform:translateX(-50%)}
   .bg-glow::after{width:440px;height:440px;background:radial-gradient(circle,#2d6bff,transparent 70%);top:120px;right:-160px;opacity:.3}
-  h1,h2,h3,.brand-name{font-family:'Sora',sans-serif}
+  /* Onest has Cyrillic letters; Sora does not, so it is only for the Latin wordmark */
+  h1,h2,h3{font-family:'Onest',sans-serif}
+  .brand-name{font-family:'Sora',sans-serif}
   .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px}
 
   header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(6,6,12,.85),rgba(6,6,12,.35))}
@@ -60,7 +62,7 @@
   .search-box svg.lead{color:var(--muted);flex-shrink:0}
   #prompt{flex:1;background:transparent;border:none;outline:none;color:var(--txt);font-size:16px;font-family:inherit;padding:14px 0}
   #prompt::placeholder{color:var(--muted-2)}
-  .btn-run{display:flex;align-items:center;gap:9px;padding:14px 24px;border:none;border-radius:999px;background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#fff;font-family:'Sora';font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;transition:.15s}
+  .btn-run{display:flex;align-items:center;gap:9px;padding:14px 24px;border:none;border-radius:999px;background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#fff;font-family:'Onest';font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;transition:.15s}
   .btn-run:hover{transform:translateY(-1px);filter:brightness(1.08)}
   .btn-run:disabled{opacity:.7;cursor:wait}
   .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
@@ -70,7 +72,7 @@
   /* model switch */
   .ai-switch{display:none;align-items:center;gap:6px;justify-content:center;margin:18px auto 0;padding:5px;border:1px solid var(--stroke);border-radius:999px;background:var(--panel);width:max-content}
   .ai-switch .sw-label{font-size:12px;color:var(--muted-2);padding:0 8px 0 6px}
-  .ai-switch .sw-btn{padding:7px 16px;border:none;border-radius:999px;background:transparent;color:var(--muted);font-family:'Sora';font-weight:600;font-size:13px;cursor:pointer;transition:.18s}
+  .ai-switch .sw-btn{padding:7px 16px;border:none;border-radius:999px;background:transparent;color:var(--muted);font-family:'Onest';font-weight:600;font-size:13px;cursor:pointer;transition:.18s}
   .ai-switch .sw-btn:hover{color:var(--txt)}
   .ai-switch .sw-btn.active{background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 4px 14px -6px var(--brand)}
 
@@ -83,7 +85,7 @@
   .dz-txt b{font-size:14.5px;font-weight:600}
   .dz-txt span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
   .dz-actions{display:flex;gap:9px;flex-shrink:0}
-  .mini-btn{padding:9px 14px;border:1px solid var(--stroke-strong);border-radius:10px;background:rgba(255,255,255,.04);color:var(--txt);font-family:'Sora';font-weight:600;font-size:12.5px;cursor:pointer;transition:.18s;white-space:nowrap}
+  .mini-btn{padding:9px 14px;border:1px solid var(--stroke-strong);border-radius:10px;background:rgba(255,255,255,.04);color:var(--txt);font-family:'Onest';font-weight:600;font-size:12.5px;cursor:pointer;transition:.18s;white-space:nowrap}
   .mini-btn:hover{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.45)}
 
   /* parsed profile */
@@ -131,21 +133,21 @@
   .card h3{font-size:16.5px;font-weight:700;line-height:1.3;padding-right:30px}
   .company{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-top:7px}
   .company .logo{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#2a2a44,#1a1a2e);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0}
-  .fit-ring{--p:0;width:60px;height:60px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:conic-gradient(var(--ring-col) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
+  .fit-ring{--p:0;width:60px;height:60px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;align-content:center;background:conic-gradient(var(--ring-col) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
   .fit-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--panel-solid)}
-  .fit-ring .num{position:relative;font-family:'Sora';font-weight:700;font-size:16px;line-height:1}
-  .fit-ring .lbl{position:relative;font-size:8px;color:var(--muted);letter-spacing:.08em;margin-top:1px}
+  .fit-ring .num{position:relative;font-family:'Onest';font-weight:700;font-size:16px;line-height:1}
+  .fit-ring .lbl{position:relative;font-size:7.5px;color:var(--muted);letter-spacing:0;margin-top:1px}
 
   /* 40/30/30 breakdown */
   .breakdown{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
-  .bd-row{display:grid;grid-template-columns:74px 1fr 34px;align-items:center;gap:10px;font-size:11.5px}
+  .bd-row{display:grid;grid-template-columns:98px 1fr 34px;align-items:center;gap:10px;font-size:11.5px}
   .bd-row .bk{color:var(--muted);font-weight:500}
   .bd-row .bk small{color:var(--muted-2)}
   .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
   .bar i{display:block;height:100%;border-radius:4px;transition:width .6s ease}
   .bd-row .pc{text-align:right;color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
 
-  .salary{font-family:'Sora';font-size:13.5px;font-weight:600;color:var(--txt)}
+  .salary{font-family:'Onest';font-size:13.5px;font-weight:600;color:var(--txt)}
   .salary span{color:var(--muted);font-weight:400;font-size:12px}
   .vac-meta{display:flex;gap:8px;flex-wrap:wrap}
   .vmeta{font-size:11px;color:var(--muted-2);border:1px solid var(--stroke);border-radius:6px;padding:3px 8px}
@@ -165,7 +167,7 @@
   .sug-list li::before{content:"→";color:var(--accent);flex-shrink:0}
 
   .card-actions{display:flex;gap:10px;margin-top:2px}
-  .btn-ghost{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border:1px solid var(--stroke-strong);border-radius:11px;background:rgba(255,255,255,.03);color:var(--txt);font-family:'Sora';font-weight:600;font-size:13px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn-ghost{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border:1px solid var(--stroke-strong);border-radius:11px;background:rgba(255,255,255,.03);color:var(--txt);font-family:'Onest';font-weight:600;font-size:13px;cursor:pointer;transition:.18s;text-decoration:none}
   .btn-ghost:hover{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.45)}
   .btn-ghost.primary{background:linear-gradient(100deg,rgba(124,92,255,.22),rgba(77,141,255,.22));border-color:rgba(124,92,255,.45)}
 
@@ -185,7 +187,7 @@
   .resume-text mark{background:rgba(124,92,255,.16);color:#cbb6ff;border-bottom:1.5px solid rgba(124,92,255,.6);border-radius:3px;padding:0 3px;font-weight:600;text-decoration:none}
   .patch-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px}
   .patch-foot .hint{font-size:12.5px;color:var(--muted-2);max-width:58%}
-  .btn-copy{display:flex;align-items:center;gap:9px;padding:11px 18px;border:1px solid var(--stroke-strong);border-radius:11px;background:rgba(255,255,255,.04);color:var(--txt);font-family:'Sora';font-weight:600;font-size:13.5px;cursor:pointer;transition:.18s}
+  .btn-copy{display:flex;align-items:center;gap:9px;padding:11px 18px;border:1px solid var(--stroke-strong);border-radius:11px;background:rgba(255,255,255,.04);color:var(--txt);font-family:'Onest';font-weight:600;font-size:13.5px;cursor:pointer;transition:.18s}
   .btn-copy:hover{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.45)}
   .btn-copy.done{color:var(--green);border-color:rgba(39,211,154,.4);background:var(--green-bg)}
 
@@ -234,7 +236,7 @@
 
   /* recommendation chips = glass icon-buttons */
   .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;font-family:'Onest',sans-serif;
     background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
     backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
     border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);transition:transform .2s,color .2s,border-color .2s,box-shadow .2s}
@@ -298,22 +300,22 @@
 
 <main class="wrap">
   <section class="hero" id="hero">
-    <div class="badge"><span class="dot"></span> Semantic search · HeadHunter · Groq LLM</div>
-    <h1>Describe your dream <span class="grad">job.</span></h1>
+    <div class="badge"><span class="dot"></span> Умный поиск · HeadHunter · ИИ Groq</div>
+    <h1>Найди работу <span class="grad">мечты</span></h1>
 
     <div class="steps">
-      <div class="step" id="step1"><span class="n">1</span> <b>Upload</b> resume</div>
-      <div class="step" id="step2"><span class="n">2</span> <b>Describe</b> the role</div>
-      <div class="step" id="step3"><span class="n">3</span> <b>Match</b> &amp; tailor</div>
+      <div class="step" id="step1"><span class="n">1</span> <b>Загрузите</b> резюме</div>
+      <div class="step" id="step2"><span class="n">2</span> <b>Опишите</b> работу</div>
+      <div class="step" id="step3"><span class="n">3</span> <b>Сравните</b> вакансии</div>
     </div>
 
     <div class="search-shell">
       <div class="search-box">
         <svg class="lead" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="prompt" placeholder="Describe your dream job…" autocomplete="off" />
+        <input id="prompt" placeholder="Например: аналитик данных в Алматы" autocomplete="off" />
         <button class="btn-run" id="runBtn" onclick="runMatch()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Run Match
+          Подобрать
         </button>
       </div>
       <div class="chips" id="chips"></div>
@@ -327,10 +329,10 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L8 8m4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </div>
         <div class="dz-txt">
-          <b>Drop your resume here, or click to upload</b>
+          <b>Перетащите резюме в PDF сюда или нажмите, чтобы выбрать файл</b>
         </div>
         <!-- <div class="dz-actions">
-          <button class="mini-btn" onclick="event.stopPropagation();loadSampleResume()">Use sample</button>
+          <button class="mini-btn" onclick="event.stopPropagation();loadSampleResume()">Взять пример</button>
         </div> -->
         <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden onchange="onFile(this.files[0])" />
       </div>
@@ -341,7 +343,7 @@
 
   <section id="results">
     <div class="res-head">
-      <h2 id="countLbl">Top matches</h2>
+      <h2 id="countLbl">Лучшие вакансии</h2>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -366,15 +368,15 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudf
 
 /* recommendation chips: {q: query, label, icon paths (24-viewBox)} */
 const RECS = [
-  {q:"Remote job", label:"Remote job", icon:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/>'},
-  {q:"Offline job", label:"Offline job", icon:'<path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 7h2M8 11h2M8 15h2"/>'},
-  {q:"Data-driven management", label:"Data-driven management", icon:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/>'},
+  {q:"Удалённая работа", label:"Удалённая работа", icon:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/>'},
+  {q:"Работа в офисе", label:"Работа в офисе", icon:'<path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 7h2M8 11h2M8 15h2"/>'},
+  {q:"Управление на основе данных", label:"Управление на основе данных", icon:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/>'},
   {q:"Python", label:"Python", icon:'<path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/>'},
-  {q:"Machine learning", label:"Machine learning", icon:'<path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'},
-  {q:"Frontend developer", label:"Frontend", icon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>'},
-  {q:"Product manager", label:"Product manager", icon:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-4.5 1.5L9 15l4.5-1.5z"/>'},
-  {q:"UX / UI design", label:"Design", icon:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'},
-  {q:"Fintech", label:"Fintech", icon:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 15h4"/>'},
+  {q:"Машинное обучение", label:"Машинное обучение", icon:'<path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'},
+  {q:"Frontend-разработчик", label:"Frontend-разработка", icon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>'},
+  {q:"Продакт-менеджер", label:"Продакт-менеджер", icon:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-4.5 1.5L9 15l4.5-1.5z"/>'},
+  {q:"UX/UI-дизайнер", label:"Дизайн", icon:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'},
+  {q:"Финтех", label:"Финтех", icon:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 15h4"/>'},
 ];
 
 /* ---- lexicons ---- */
@@ -396,7 +398,8 @@ const SOFT_SKILLS = ["communication","leadership","teamwork","collaboration","pr
 const DOMAINS = ["fintech","ecology","climate","sustainability","banking","e-commerce","healthcare","edtech",
   "marketing","saas","b2b","gaming","logistics","cybersecurity","telecom","insurance","retail","energy"];
 const EDU_KEYS = ["university","institute","college","bachelor","master","msc","bsc","phd","b.sc","m.sc",
-  "nazarbayev","kbtu","diploma","degree","faculty","computer science","data science"];
+  "nazarbayev","kbtu","diploma","degree","faculty","computer science","data science",
+  "университет","институт","колледж","академия","бакалавр","магистр","диплом","факультет","высшее образование"];
 const SKILL_ALIASES = {"js":"javascript","ts":"typescript","reactjs":"react","react.js":"react",
   "nodejs":"node.js","postgres":"postgresql","psql":"postgresql","k8s":"kubernetes","sklearn":"scikit-learn",
   "scikit":"scikit-learn","tf":"tensorflow","powerbi":"power bi","power-bi":"power bi","restful":"rest",
@@ -413,60 +416,110 @@ const ACR = {sql:"SQL",aws:"AWS",gcp:"GCP",api:"API",rest:"REST",nlp:"NLP",cv:"C
   graphql:"GraphQL",github:"GitHub",opencv:"OpenCV","next.js":"Next.js",html:"HTML",css:"CSS",
   llm:"LLM",devops:"DevOps",jwt:"JWT",oauth:"OAuth",grpc:"gRPC",tdd:"TDD","a/b testing":"A/B Testing",
   bigquery:"BigQuery",openai:"OpenAI","data visualization":"Data Visualization"};
-function cap(w){const k=(w||"").toLowerCase();if(ACR[k])return ACR[k];
+/* ---- Russian layer ----
+   Skills, domains, languages and seniority keep their English keys internally (scoring compares keys).
+   RU_LABEL is what the user sees; RU_FORMS are the word stems that recognise a key in Russian text. */
+const RU_LABEL = {
+  "machine learning":"Машинное обучение","deep learning":"Глубокое обучение","computer vision":"Компьютерное зрение",
+  "data analysis":"Анализ данных","statistics":"Статистика","cloud":"Облачные технологии","microservices":"Микросервисы",
+  "unit testing":"Модульное тестирование","data visualization":"Визуализация данных","a/b testing":"A/B-тестирование",
+  "communication":"Коммуникация","leadership":"Лидерство","teamwork":"Командная работа","collaboration":"Сотрудничество",
+  "problem-solving":"Решение задач","problem solving":"Решение задач","stakeholder":"Работа со стейкхолдерами",
+  "cross-functional":"Кросс-функциональное взаимодействие","adaptability":"Адаптивность","mentoring":"Наставничество",
+  "presentation":"Презентации","analytical":"Аналитическое мышление","creativity":"Креативность","time management":"Тайм-менеджмент",
+  "ownership":"Инициативность","critical thinking":"Критическое мышление","negotiation":"Переговоры","research":"Исследования",
+  "attention to detail":"Внимание к деталям","decision making":"Принятие решений","organization":"Организованность",
+  "planning":"Планирование","public speaking":"Публичные выступления","fast learner":"Быстрая обучаемость",
+  "self-motivated":"Самостоятельность","flexibility":"Гибкость","empathy":"Эмпатия","multitasking":"Многозадачность",
+  "resourcefulness":"Находчивость","accountability":"Ответственность",
+  "fintech":"Финтех","ecology":"Экология","climate":"Климат","sustainability":"Устойчивое развитие","banking":"Банковское дело",
+  "e-commerce":"Электронная коммерция","healthcare":"Здравоохранение","edtech":"Образовательные технологии","marketing":"Маркетинг",
+  "gaming":"Игровая индустрия","logistics":"Логистика","cybersecurity":"Кибербезопасность","telecom":"Телеком",
+  "insurance":"Страхование","retail":"Розничная торговля","energy":"Энергетика",
+  "english":"Английский","russian":"Русский","kazakh":"Казахский","turkish":"Турецкий","german":"Немецкий","french":"Французский",
+  "spanish":"Испанский","chinese":"Китайский","mandarin":"Китайский","arabic":"Арабский","korean":"Корейский","japanese":"Японский","italian":"Итальянский",
+  "intern":"Стажёр","junior":"Начальный уровень","middle":"Средний уровень","senior":"Старший уровень","lead":"Ведущий специалист",
+};
+const RU_FORMS = {
+  "machine learning":"машинн[а-я]+ обучени","deep learning":"глубок[а-я]+ обучени","computer vision":"компьютерн[а-я]+ зрени",
+  "nlp":"обработк[а-я]+ естественн[а-я]+ язык","data analysis":"анализ[а-я]* данных","data science":"наук[а-я]+ о данных",
+  "statistics":"статистик","cloud":"облачн","microservices":"микросервис","unit testing":"юнит-?тест|модульн[а-я]+ тест",
+  "data visualization":"визуализаци[а-я]+ данных","a/b testing":"[аa]/[bб][- ]тест",
+  "communication":"коммуник|общительн|навык[а-я]* общения","leadership":"лидерск|лидерств","teamwork":"командн[а-я]+ работ|работ[а-я]+ в команде",
+  "collaboration":"сотрудничеств|взаимодействи","problem-solving":"решени[а-я]+ (?:[а-я]+ )?(?:задач|проблем)",
+  "agile":"эджайл|аджайл","scrum":"скрам","stakeholder":"стейкхолдер|заинтересованн[а-я]+ сторон","cross-functional":"кросс-?функциональн",
+  "adaptability":"адаптивност","mentoring":"наставничеств|менторств","presentation":"презентаци","analytical":"аналитическ",
+  "creativity":"креативн|творческ","time management":"тайм-?менеджмент|управлени[а-я]+ временем","ownership":"инициативн",
+  "critical thinking":"критическ[а-я]+ мышлени","negotiation":"переговор","research":"исследовани|исследовательск",
+  "attention to detail":"внимани[а-я]+ к деталям|внимательност","decision making":"приняти[а-я]+ решений|принимать решения",
+  "organization":"организованност|организаторск","planning":"планировани","public speaking":"публичн[а-я]+ выступлени",
+  "fast learner":"быстро обуча|обучаемост","self-motivated":"самостоятельност|самомотиваци","flexibility":"гибкост","empathy":"эмпати",
+  "multitasking":"многозадачност","resourcefulness":"находчивост","accountability":"(?<!зон[аы] )ответственност",
+  "fintech":"финтех","ecology":"эколог","climate":"климат","sustainability":"устойчив[а-я]+ развити","banking":"банковск|банкинг",
+  "e-commerce":"электронн[а-я]+ коммерци|интернет-магазин","healthcare":"здравоохранени|медицин","edtech":"эдтех|образовательн[а-я]+ технологи",
+  "marketing":"маркетинг","gaming":"геймдев|игров[а-я]+ индустри","logistics":"логистик","cybersecurity":"кибербезопасност|информационн[а-я]+ безопасност",
+  "telecom":"телеком","insurance":"страхов","retail":"ритейл|розничн","energy":"энергетик|энергетическ",
+  "english":"английск","russian":"русск","kazakh":"казахск","turkish":"турецк","german":"немецк","french":"французск",
+  "spanish":"испанск","chinese":"китайск","arabic":"арабск","korean":"корейск","japanese":"японск","italian":"итальянск",
+};
+const yo=s=>String(s||"").toLowerCase().replace(/ё/g,"е");
+function plural(n,one,few,many){const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?many:b===1?one:b>1&&b<5?few:many;}
+function cap(w){const k=(w||"").toLowerCase();if(ACR[k]&&!RU_LABEL[k])return ACR[k];if(RU_LABEL[k])return RU_LABEL[k];
+  if(/[а-яё]/i.test(k)) return w.charAt(0).toUpperCase()+w.slice(1);   // Russian: sentence case
   return (w||"").split(/(\s+|\/|-)/).map(x=>ACR[x.toLowerCase()]||(x.charAt(0).toUpperCase()+x.slice(1))).join("");}
 
-function tokenize(s){return (s||"").toLowerCase().replace(/[^a-z0-9+#.\s/-]/g," ").split(/\s+/).filter(Boolean);}
+function tokenize(s){return (s||"").toLowerCase().replace(/[^a-zа-яё0-9+#.\s/-]/g," ").split(/\s+/).filter(Boolean);}
 function matchLexicon(text,lex){
-  const t=" "+(text||"").toLowerCase()+" ";const out=new Set();
-  for(const sk of lex){const re=new RegExp("(^|[^a-z0-9])"+sk.replace(/[.+*]/g,'\\$&')+"([^a-z0-9]|$)");if(re.test(t))out.add(sk);}
+  const t=" "+yo(text)+" ";const out=new Set();
+  for(const sk of lex){const re=new RegExp("(^|[^a-z0-9])"+sk.replace(/[.+*]/g,'\\$&')+"([^a-z0-9]|$)");
+    if(re.test(t)||(RU_FORMS[sk]&&new RegExp("(^|[^а-я])(?:"+RU_FORMS[sk]+")").test(t)))out.add(sk);}
   return [...out];
 }
 
 /* ---- curated fallback (KZ roles, hh.kz-style) ---- */
 const FALLBACK_POOL = [
-  {name:"Data Analyst",company:"GreenTech Solutions",area:"Almaty",salary:[450000,650000,"KZT"],experience:"1–3 years",schedule:"Full day",
-   requirements:"Python, SQL, statistics. Build dashboards, run climate impact analysis on energy data.",
-   responsibilities:"Cross-functional analytics with sustainability teams; communication and stakeholder reporting."},
-  {name:"Backend Developer (Python)",company:"FinFlow",area:"Astana",salary:[700000,1100000,"KZT"],experience:"3–6 years",schedule:"Full day",
-   requirements:"Python, Django, PostgreSQL, Docker, REST, microservices on AWS, CI/CD.",
-   responsibilities:"Design fintech services; agile delivery, ownership, code review and teamwork."},
-  {name:"Machine Learning Engineer",company:"Visionary AI",area:"Remote",salary:[900000,1500000,"KZT"],experience:"3–6 years",schedule:"Remote",
-   requirements:"Python, PyTorch, deep learning, computer vision, Docker, NumPy.",
-   responsibilities:"Train & deploy vision models; research, analytical thinking, cross-functional collaboration."},
-  {name:"Frontend Engineer (React)",company:"Pixel Forge",area:"Almaty",salary:[600000,950000,"KZT"],experience:"1–3 years",schedule:"Full day",
-   requirements:"JavaScript, TypeScript, React, GraphQL, Git, design systems.",
-   responsibilities:"Build SaaS UI; collaboration with design, communication, ownership."},
-  {name:"Data Scientist",company:"Kasaba Analytics",area:"Astana",salary:[800000,1300000,"KZT"],experience:"3–6 years",schedule:"Full day",
-   requirements:"Python, machine learning, SQL, statistics, Spark, scikit-learn.",
-   responsibilities:"End-to-end ML, A/B testing, analytical rigor, stakeholder communication."},
-  {name:"Product Manager",company:"Bereke Digital",area:"Almaty",salary:[850000,1400000,"KZT"],experience:"3–6 years",schedule:"Full day",
-   requirements:"Product, roadmap, agile, analytics, Jira. Fintech / banking domain.",
-   responsibilities:"Drive roadmap; stakeholder alignment, leadership, cross-functional communication."},
-  {name:"DevOps Engineer",company:"CloudPeak",area:"Remote",salary:[900000,1400000,"KZT"],experience:"3–6 years",schedule:"Remote",
-   requirements:"Docker, Kubernetes, AWS, CI/CD, Linux, infrastructure as code.",
-   responsibilities:"Run clusters, reliability engineering, ownership, teamwork."},
-  {name:"Marketing Analyst",company:"BrightReach",area:"Almaty",salary:[400000,600000,"KZT"],experience:"1–3 years",schedule:"Full day",
-   requirements:"SEO, Google Analytics, Excel, CRM, B2B SaaS marketing.",
-   responsibilities:"Campaign analytics, content, cross-functional communication, presentation."},
-  {name:"Mobile Developer (Flutter)",company:"Tap Labs",area:"Astana",salary:[650000,1000000,"KZT"],experience:"1–3 years",schedule:"Full day",
-   requirements:"Flutter, Dart, REST, Git, mobile architecture.",
-   responsibilities:"Ship cross-platform app; ownership, teamwork, problem-solving."},
-  {name:"QA Automation Engineer",company:"TestForge",area:"Remote",salary:[550000,850000,"KZT"],experience:"1–3 years",schedule:"Remote",
-   requirements:"Selenium, Cypress, Python, automation, API testing.",
-   responsibilities:"Build test suites, CI integration, analytical, attention to detail."},
-  {name:"Full-Stack Engineer (Node + React)",company:"Stacklore",area:"Almaty",salary:[750000,1200000,"KZT"],experience:"3–6 years",schedule:"Full day",
+  {name:"Аналитик данных",company:"GreenTech Solutions",area:"Алматы",salary:[450000,650000,"KZT"],experience:"От 1 года до 3 лет",schedule:"Полный день",
+   requirements:"Python, SQL, статистика. Построение дашбордов, анализ влияния на климат по данным энергетики.",
+   responsibilities:"Кросс-функциональная аналитика с командами устойчивого развития; коммуникация и отчёты для стейкхолдеров."},
+  {name:"Backend-разработчик (Python)",company:"FinFlow",area:"Астана",salary:[700000,1100000,"KZT"],experience:"От 3 до 6 лет",schedule:"Полный день",
+   requirements:"Python, Django, PostgreSQL, Docker, REST, микросервисы на AWS, CI/CD.",
+   responsibilities:"Проектирование финтех-сервисов; работа по Agile, инициативность, код-ревью и командная работа."},
+  {name:"Инженер по машинному обучению",company:"Visionary AI",area:"Удалённо",salary:[900000,1500000,"KZT"],experience:"От 3 до 6 лет",schedule:"Удалённая работа",
+   requirements:"Python, PyTorch, глубокое обучение, компьютерное зрение, Docker, NumPy.",
+   responsibilities:"Обучение и внедрение моделей зрения; исследования, аналитическое мышление, кросс-функциональное сотрудничество."},
+  {name:"Frontend-разработчик (React)",company:"Pixel Forge",area:"Алматы",salary:[600000,950000,"KZT"],experience:"От 1 года до 3 лет",schedule:"Полный день",
+   requirements:"JavaScript, TypeScript, React, GraphQL, Git, дизайн-системы.",
+   responsibilities:"Разработка интерфейсов SaaS; сотрудничество с дизайнерами, коммуникация, инициативность."},
+  {name:"Специалист по Data Science",company:"Kasaba Analytics",area:"Астана",salary:[800000,1300000,"KZT"],experience:"От 3 до 6 лет",schedule:"Полный день",
+   requirements:"Python, машинное обучение, SQL, статистика, Spark, scikit-learn.",
+   responsibilities:"Полный цикл ML, A/B-тестирование, аналитический подход, коммуникация со стейкхолдерами."},
+  {name:"Продакт-менеджер",company:"Bereke Digital",area:"Алматы",salary:[850000,1400000,"KZT"],experience:"От 3 до 6 лет",schedule:"Полный день",
+   requirements:"Продукт, дорожная карта, Agile, аналитика, Jira. Сфера: финтех, банковские услуги.",
+   responsibilities:"Развитие дорожной карты; согласование со стейкхолдерами, лидерство, кросс-функциональная коммуникация."},
+  {name:"DevOps-инженер",company:"CloudPeak",area:"Удалённо",salary:[900000,1400000,"KZT"],experience:"От 3 до 6 лет",schedule:"Удалённая работа",
+   requirements:"Docker, Kubernetes, AWS, CI/CD, Linux, инфраструктура как код.",
+   responsibilities:"Поддержка кластеров, надёжность систем, инициативность, командная работа."},
+  {name:"Маркетинговый аналитик",company:"BrightReach",area:"Алматы",salary:[400000,600000,"KZT"],experience:"От 1 года до 3 лет",schedule:"Полный день",
+   requirements:"SEO, Google Analytics, Excel, CRM, маркетинг B2B SaaS.",
+   responsibilities:"Аналитика кампаний, контент, кросс-функциональная коммуникация, презентации."},
+  {name:"Мобильный разработчик (Flutter)",company:"Tap Labs",area:"Астана",salary:[650000,1000000,"KZT"],experience:"От 1 года до 3 лет",schedule:"Полный день",
+   requirements:"Flutter, Dart, REST, Git, архитектура мобильных приложений.",
+   responsibilities:"Выпуск кроссплатформенного приложения; инициативность, командная работа, решение задач."},
+  {name:"Инженер по автоматизации тестирования (QA)",company:"TestForge",area:"Удалённо",salary:[550000,850000,"KZT"],experience:"От 1 года до 3 лет",schedule:"Удалённая работа",
+   requirements:"Selenium, Cypress, Python, автоматизация, тестирование API.",
+   responsibilities:"Создание наборов тестов, интеграция с CI, аналитический подход, внимание к деталям."},
+  {name:"Full-stack-разработчик (Node + React)",company:"Stacklore",area:"Алматы",salary:[750000,1200000,"KZT"],experience:"От 3 до 6 лет",schedule:"Полный день",
    requirements:"Node.js, React, TypeScript, PostgreSQL, REST, Docker.",
-   responsibilities:"Own features end-to-end; collaboration, communication, agile."},
-  {name:"Business / Data Analyst",company:"NurMetrics",area:"Astana",salary:[500000,750000,"KZT"],experience:"1–3 years",schedule:"Full day",
-   requirements:"SQL, Excel, Power BI, statistics, data analysis.",
-   responsibilities:"Translate questions into queries; stakeholder reporting, communication."},
-  {name:"NLP Engineer",company:"LinguaCore",area:"Remote",salary:[950000,1600000,"KZT"],experience:"3–6 years",schedule:"Remote",
-   requirements:"Python, NLP, PyTorch, machine learning, API deployment.",
-   responsibilities:"Build NLP/LLM pipelines; research, analytical, cross-functional."},
-  {name:"UX/UI Designer",company:"Form & Function",area:"Almaty",salary:[500000,800000,"KZT"],experience:"1–3 years",schedule:"Full day",
-   requirements:"Figma, UI, UX, prototyping, user research.",
-   responsibilities:"Design product flows; collaboration with product, communication, creativity."},
+   responsibilities:"Разработка функций от идеи до запуска; сотрудничество, коммуникация, Agile."},
+  {name:"Бизнес-аналитик / аналитик данных",company:"NurMetrics",area:"Астана",salary:[500000,750000,"KZT"],experience:"От 1 года до 3 лет",schedule:"Полный день",
+   requirements:"SQL, Excel, Power BI, статистика, анализ данных.",
+   responsibilities:"Перевод бизнес-вопросов в запросы; отчёты для стейкхолдеров, коммуникация."},
+  {name:"NLP-инженер",company:"LinguaCore",area:"Удалённо",salary:[950000,1600000,"KZT"],experience:"От 3 до 6 лет",schedule:"Удалённая работа",
+   requirements:"Python, NLP, PyTorch, машинное обучение, развёртывание API.",
+   responsibilities:"Создание пайплайнов NLP/LLM; исследования, аналитический подход, кросс-функциональная работа."},
+  {name:"UX/UI-дизайнер",company:"Form & Function",area:"Алматы",salary:[500000,800000,"KZT"],experience:"От 1 года до 3 лет",schedule:"Полный день",
+   requirements:"Figma, UI, UX, прототипирование, исследования пользователей.",
+   responsibilities:"Проектирование сценариев продукта; сотрудничество с продуктовой командой, коммуникация, креативность."},
 ];
 
 /* ---------- resume parsing (PDF text → structured JSON) ---------- */
@@ -509,16 +562,17 @@ function expandAliases(text){
 // and honour an explicit "N years" statement — take whichever is larger.
 function computeYears(text){
   const now=new Date().getFullYear();
-  const isEdu=l=>/\b(university|institute|college|bachelor|master|bsc|msc|ph\.?d|diploma|degree|faculty|gpa|школа|gymnasium|lyceum)\b/i.test(l);
+  const isEdu=l=>/\b(university|institute|college|bachelor|master|bsc|msc|ph\.?d|diploma|degree|faculty|gpa|gymnasium|lyceum)\b|университет|институт|колледж|академия|бакалавр|магистр|факультет|школа|гимназия|лицей/i.test(l);
   let explicit=0; const intervals=[];
   for(const line of text.split(/\n/)){
     if(isEdu(line)) continue;                         // a degree's dates are not work experience
-    const e=line.match(/(\d{1,2})\s*\+?\s*(?:years|yrs|year|год|года|лет)\b/i);
+    const e=line.match(/(\d{1,2})\s*\+?\s*(?:years|yrs|year)\b/i)
+      || (/опыт|стаж/i.test(line) && line.match(/(\d{1,2})\s*\+?\s*(?:года|год|лет)(?![а-яё])/i));   // "25 лет" alone is an age
     if(e) explicit=Math.max(explicit,parseInt(e[1]));
     // start year — separator — (optional month word) end year / present
-    const re=/((?:19|20)\d{2})\s*(?:[-–—]|to)\s*(?:[a-zа-яё.]+\s+)?(present|current|now|настоящее|(?:19|20)\d{2})/gi; let m;
+    const re=/((?:19|20)\d{2})\s*(?:[-–—]|to|по)\s*(?:[a-zа-яё.]+\s+)?(present|current|now|настоящее|наст\.|н\.\s?в\.|сейчас|(?:19|20)\d{2})/gi; let m;
     while((m=re.exec(line))){
-      const s=parseInt(m[1]); const end=/present|current|now|настоящее/i.test(m[2])?now:parseInt(m[2]);
+      const s=parseInt(m[1]); const end=!/^\d/.test(m[2])?now:parseInt(m[2]);
       if(end>=s && end-s<=45) intervals.push([s,end]);
     }
   }
@@ -540,7 +594,7 @@ function extractIdentity(lines){
     if(!name && l.length<=42 && !/[@\d]/.test(l) &&
        /^[A-ZА-ЯЁ][\p{L}.'-]+(?:\s+[A-ZА-ЯЁ][\p{L}.'-]+){1,3}$/u.test(l)){ name=l; continue; }
     if(!title && l.length<=70 &&
-       /(developer|engineer|analyst|manager|designer|scientist|intern|specialist|consultant|lead|architect|student|administrator|marketer|researcher|recruiter|accountant|teacher|qa|devops)/i.test(l)){
+       /(developer|engineer|analyst|manager|designer|scientist|intern|specialist|consultant|lead|architect|student|administrator|marketer|researcher|recruiter|accountant|teacher|qa|devops|разработчик|программист|инженер|аналитик|менеджер|дизайнер|специалист|консультант|руководитель|архитектор|студент|администратор|маркетолог|исследователь|рекрутер|бухгалтер|учитель|преподаватель|юрист|экономист|стажёр|стажер|тестировщик)/i.test(l)){
       title=l.split(/\s*[|•·–—]\s*/)[0].trim();
       if(name) break;
     }
@@ -562,21 +616,21 @@ function parseResume(text){
     if(l && l.length<=140 && EDU_KEYS.some(k=>l.toLowerCase().includes(k)) && !educationList.includes(l)) educationList.push(l);
     if(educationList.length>=3) break;
   }
-  let education=(educationList.find(l=>/university|institute|college|nazarbayev|kbtu|sdu|aitu/i.test(l))||educationList[0]||"Not detected").slice(0,120);
+  let education=(educationList.find(l=>/university|institute|college|nazarbayev|kbtu|sdu|aitu|университет|институт|колледж|академия/i.test(l))||educationList[0]||"Не указано").slice(0,120);
 
   // certifications
   const certifications=[];
   for(const l of lines){
-    if(/\b(certified|certificate|certification|nanodegree|coursera|udacity)\b/i.test(l) && l.length<100){
+    if(/\b(certified|certificate|certification|nanodegree|coursera|udacity)\b|сертификат|повышение квалификации/i.test(l) && l.length<100){
       const c=l.replace(/^[•\-\*•\s]+/,"").trim(); if(c && !certifications.includes(c)) certifications.push(c);
     }
     if(certifications.length>=3) break;
   }
 
   // projects / experience — section-aware, action-verb or bulleted lines
-  const verbs=/\b(built|build|developed|develop|created|create|designed|design|implemented|implement|led|deployed|deploy|analyzed|analyze|automated|automate|trained|train|engineered|optimized|optimize|launched|launch|managed|manage|architected|improved|improve|delivered|deliver|integrated|integrate)\b/i;
-  const HEAD=/^(projects?|experience|work experience|professional experience|employment|selected projects|key projects)\b/i;
-  const OTHER=/^(education|skills|technical skills|summary|objective|contact|certifications?|languages?|awards?|interests?|references?|profile)\b/i;
+  const verbs=/\b(built|build|developed|develop|created|create|designed|design|implemented|implement|led|deployed|deploy|analyzed|analyze|automated|automate|trained|train|engineered|optimized|optimize|launched|launch|managed|manage|architected|improved|improve|delivered|deliver|integrated|integrate)\b|(?:^|[^а-яё])(?:разработал|создал|спроектировал|внедрил|реализовал|руководил|управлял|запустил|автоматизировал|оптимизировал|проанализировал|улучшил|обучил|построил|настроил|интегрировал)/i;
+  const HEAD=/^(projects?|experience|work experience|professional experience|employment|selected projects|key projects)\b|^(проекты|опыт работы|опыт|ключевые проекты)(?![а-яё])/i;
+  const OTHER=/^(education|skills|technical skills|summary|objective|contact|certifications?|languages?|awards?|interests?|references?|profile)\b|^(образование|навыки|ключевые навыки|о себе|обо мне|цель|контакты|сертификаты|языки|знание языков|награды|интересы|рекомендации|дополнительная информация)(?![а-яё])/i;
   const bulletRe=/^[•\-\*•▪●–—]/;
   const tidy=l=>l.replace(/^[•\-\*•▪●–—\s]+/,"").replace(/\s+/g," ").trim();
   const projects=[]; const seen=new Set();
@@ -590,13 +644,13 @@ function parseResume(text){
     if(projects.length>=4) break;
   }
   if(!projects.length){
-    if(domains[0]&&skills[0]) projects.push(`${cap(skills[0])} project in ${cap(domains[0])}`);
-    if(skills[1]) projects.push(`${cap(skills[1])} / ${cap(skills[2]||"data")} work`);
+    if(domains[0]&&skills[0]) projects.push(`Проект: ${cap(skills[0])}, сфера: ${cap(domains[0])}`);
+    if(skills[1]) projects.push(`Работа с технологиями: ${skills.slice(1,3).map(cap).join(", ")}`);
   }
 
   const ttl=(title||"").toLowerCase();
-  const seniority = /senior|lead|principal|head/.test(ttl) ? "senior"
-                  : /junior|intern|trainee|student/.test(ttl) ? "junior"
+  const seniority = /senior|lead|principal|head|старш|ведущ|руководител/.test(ttl) ? "senior"
+                  : /junior|intern|trainee|student|младш|стаж[её]р|студент/.test(ttl) ? "junior"
                   : years>=6?"senior":years>=3?"middle":years>=1?"junior":"";
   return { name, title, skills, soft, domains, projects, experience:[], education,
     educationList, languages, certifications, seniority, years };
@@ -661,10 +715,10 @@ function buildExplain(resume, v, a){
   const matches = a.matches.slice(0,6);
   const gaps = a.gaps.slice(0,5);
   const suggestions = [];
-  for(const g of gaps.slice(0,3)) suggestions.push(`Add <b>${cap(g)}</b> — required here but missing from your resume.`);
-  if(a.breakdown.exp < 60 && resume.years<3) suggestions.push(`Highlight a hands-on project to lift your experience score (${a.breakdown.exp}%).`);
-  if(a.softGaps.length && a.breakdown.soft<70) suggestions.push(`Mention <b>${cap(a.softGaps[0])}</b> to strengthen soft-skill fit.`);
-  if(!suggestions.length) suggestions.push(`Strong match — emphasise <b>${cap(matches[0]||resume.skills[0]||"your core skill")}</b> in your summary and apply.`);
+  for(const g of gaps.slice(0,3)) suggestions.push(`Добавьте <b>${cap(g)}</b>: это требуется в вакансии, но не указано в вашем резюме.`);
+  if(a.breakdown.exp < 60 && resume.years<3) suggestions.push(`Расскажите о практическом проекте, чтобы повысить оценку опыта (сейчас ${a.breakdown.exp}%).`);
+  if(a.softGaps.length && a.breakdown.soft<70) suggestions.push(`Укажите в резюме: <b>${cap(a.softGaps[0])}</b>. Это усилит оценку личных качеств.`);
+  if(!suggestions.length) suggestions.push(`Отличное совпадение. Сделайте акцент на главном: <b>${cap(matches[0]||resume.skills[0]||"ваш ключевой навык")}</b>, и откликайтесь.`);
   return { matches, gaps, suggestions: suggestions.slice(0,3) };
 }
 
@@ -688,7 +742,7 @@ async function fetchVacancies(query){
     const r=await fetch(u,{signal:ctrl.signal,headers:{Accept:"application/json"}}); clearTimeout(t);
     if(r.ok){ const j=await r.json(); if(j.items&&j.items.length){
       return {source:"hh.kz · direct", items:j.items.map(v=>({
-        name:v.name, company:v.employer?.name||"Company", area:v.area?.name||"—",
+        name:v.name, company:v.employer?.name||"Компания", area:v.area?.name||"—",
         salary:v.salary?[v.salary.from,v.salary.to,v.salary.currency]:null, url:v.alternate_url,
         experience:v.experience?.name||null, schedule:v.schedule?.name||null,
         requirements:(v.snippet?.requirement||"").replace(/<\/?highlighttext>/g,""),
@@ -697,23 +751,23 @@ async function fetchVacancies(query){
     }}
   }catch(e){}
   // tier 3: curated fallback
-  return {items:FALLBACK_POOL.map(x=>({...x})), source:"curated demo set"};
+  return {items:FALLBACK_POOL.map(x=>({...x})), source:"демо-подборка"};
 }
 
 /* ---------- formatting ---------- */
 function fmtSalary(s){
-  if(!s) return '<span>Salary undisclosed</span>';
+  if(!s) return '<span>Зарплата не указана</span>';
   const [from,to,cur]=s; const c=(cur||"KZT").replace("KZT","₸").replace("RUR","₽").replace("USD","$").replace("EUR","€");
-  const f=n=>n?Number(n).toLocaleString("en-US"):null;
-  if(from&&to) return `${f(from)}–${f(to)} <span>${c}/mo</span>`;
-  if(from) return `from ${f(from)} <span>${c}/mo</span>`;
-  if(to) return `up to ${f(to)} <span>${c}/mo</span>`;
-  return '<span>Salary undisclosed</span>';
+  const f=n=>n?Number(n).toLocaleString("ru-RU"):null;
+  if(from&&to) return `${f(from)}–${f(to)} <span>${c}/мес.</span>`;
+  if(from) return `от ${f(from)} <span>${c}/мес.</span>`;
+  if(to) return `до ${f(to)} <span>${c}/мес.</span>`;
+  return '<span>Зарплата не указана</span>';
 }
 
 /* ---------- state ---------- */
 let RESUME=null, CURRENT={vacancies:[],source:null,query:""};
-let AI_ENABLED=false, AI_MODEL="", AI_PROVIDER="AI";
+let AI_ENABLED=false, AI_MODEL="", AI_PROVIDER="ИИ";
 let SELECTED_PROVIDER="", PROVIDERS_LIST=[], LAST_RESUME_TEXT="", LOCKED="";
 
 /* ---------- LLM-backed enhancers (fall back to local heuristics) ---------- */
@@ -726,11 +780,11 @@ async function aiParseResume(text){
     const low=a=>(Array.isArray(a)?a:[]).map(s=>String(s).toLowerCase());
     const arr=a=>Array.isArray(a)?a:[];
     // education may be an array of {degree,institution,year} or a string
-    let education="Not detected", educationList=[];
+    let education="Не указано", educationList=[];
     if(Array.isArray(R.education)&&R.education.length){
       educationList=R.education;
       const e=R.education[0];
-      education=[e.degree,e.institution].filter(Boolean).join(", ")+(e.year?` (${e.year})`:"")||"Not detected";
+      education=[e.degree,e.institution].filter(Boolean).join(", ")+(e.year?` (${e.year})`:"")||"Не указано";
     }else if(typeof R.education==="string"&&R.education) education=R.education;
     // experience may be objects; flatten to readable strings for the project list too
     const experience=arr(R.experience);
@@ -749,7 +803,7 @@ function markKeywords(text,words){
   const uniq=[...new Set(words.map(w=>cap(w)).filter(Boolean))].sort((a,b)=>b.length-a.length);
   let out=String(text);
   for(const w of uniq){
-    const re=new RegExp("(?![^<]*>)\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","gi");
+    const re=new RegExp("(?![^<]*>)(?<![\\p{L}\\d])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\p{L}\\d])","giu");
     out=out.replace(re,"<mark>$1</mark>");
   }
   return out;
@@ -774,17 +828,17 @@ function renderProviderSwitch(){
   const enabled=PROVIDERS_LIST.filter(p=>p.enabled);
   if(LOCKED || enabled.length<2){ wrap.style.display="none"; return; }   // locked or nothing to switch between
   wrap.style.display="inline-flex";
-  wrap.innerHTML='<span class="sw-label">AI model</span>'+enabled.map(p=>
+  wrap.innerHTML='<span class="sw-label">Модель ИИ</span>'+enabled.map(p=>
     `<button class="sw-btn${p.id===SELECTED_PROVIDER?" active":""}" data-id="${p.id}" onclick="switchProvider('${p.id}')">${p.label}</button>`
   ).join("");
 }
 function updateAiLabels(){
   const info=PROVIDERS_LIST.find(p=>p.id===SELECTED_PROVIDER);
-  AI_PROVIDER=info?info.label:"AI"; AI_MODEL=info?info.model:"";
+  AI_PROVIDER=info?info.label:"ИИ"; AI_MODEL=info?info.model:"";
   const badge=document.querySelector(".badge");
-  if(badge&&AI_ENABLED) badge.innerHTML='<span class="dot"></span> Semantic search · HeadHunter · '+AI_PROVIDER+' LLM';
+  if(badge&&AI_ENABLED) badge.innerHTML='<span class="dot"></span> Умный поиск · HeadHunter · ИИ '+AI_PROVIDER;
   const sub=document.querySelector("#dropzone .dz-txt span");
-  if(sub&&AI_ENABLED) sub.textContent="PDF — parsed by "+AI_PROVIDER+" into skills, projects & education for an accurate Fit Score";
+  if(sub&&AI_ENABLED) sub.textContent="PDF. "+AI_PROVIDER+" выделит навыки, проекты и образование для точной оценки соответствия";
   document.querySelectorAll("#aiSwitch .sw-btn").forEach(b=>b.classList.toggle("active",b.dataset.id===SELECTED_PROVIDER));
 }
 async function switchProvider(id){
@@ -808,12 +862,12 @@ function renderProfile(){
   const trunc=(s,n)=>s.length>n?esc(s.slice(0,n))+"…":esc(s);
   const json=JSON.stringify({
     name:RESUME.name||undefined, title:RESUME.title||undefined,
-    skills:RESUME.skills, soft:RESUME.soft,
+    skills:RESUME.skills, soft:RESUME.soft.map(cap),
     experience:(RESUME.experience&&RESUME.experience.length)?RESUME.experience:undefined,
     projects:RESUME.projects,
     education:(RESUME.educationList&&RESUME.educationList.length)?RESUME.educationList:RESUME.education,
-    domains:RESUME.domains, languages:RESUME.languages||[], certifications:RESUME.certifications||[],
-    seniority:RESUME.seniority||"", years:RESUME.years
+    domains:RESUME.domains.map(cap), languages:RESUME.languages||[], certifications:RESUME.certifications||[],
+    seniority:cap(RESUME.seniority||""), years:RESUME.years
   },null,2);
 
   let extra="";
@@ -823,29 +877,29 @@ function renderProfile(){
       const dates=(e.start||e.end)?` (${[e.start,e.end].filter(Boolean).join("–")})`:"";
       return esc(head+dates);
     }).filter(Boolean);
-    extra+=`<div class="pg-block"><div class="lbl">Experience</div><div class="vals"><span class="v">${items.join("<br>")||"—"}</span></div></div>`;
+    extra+=`<div class="pg-block"><div class="lbl">Опыт</div><div class="vals"><span class="v">${items.join("<br>")||"—"}</span></div></div>`;
   }
   if(RESUME.languages&&RESUME.languages.length)
-    extra+=`<div class="pg-block"><div class="lbl">Languages</div><div class="vals">${chips(RESUME.languages,"")}</div></div>`;
+    extra+=`<div class="pg-block"><div class="lbl">Языки</div><div class="vals">${chips(RESUME.languages,"")}</div></div>`;
   if(RESUME.certifications&&RESUME.certifications.length)
-    extra+=`<div class="pg-block"><div class="lbl">Certifications</div><div class="vals"><span class="v">${RESUME.certifications.map(c=>esc(c)).join(" · ")}</span></div></div>`;
+    extra+=`<div class="pg-block"><div class="lbl">Сертификаты</div><div class="vals"><span class="v">${RESUME.certifications.map(c=>esc(c)).join(" · ")}</span></div></div>`;
 
   p.innerHTML=`
     <div class="profile-head">
       <div class="l">
         <div class="ok-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m20 6-11 11-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h4>Resume parsed${RESUME.name?` — ${esc(RESUME.name)}`:""}</h4><p>${RESUME.skills.length} hard · ${RESUME.soft.length} soft · ${RESUME.years||"–"} yrs${RESUME.seniority?` · ${cap(RESUME.seniority)}`:""}</p></div>
+        <div><h4>Резюме обработано${RESUME.name?`: ${esc(RESUME.name)}`:""}</h4><p>Навыки: ${RESUME.skills.length} · личные качества: ${RESUME.soft.length} · опыт: ${RESUME.years?`${RESUME.years} ${plural(RESUME.years,"год","года","лет")}`:"не указан"}${RESUME.seniority?` · ${cap(RESUME.seniority)}`:""}</p></div>
       </div>
-      <button class="mini-btn" onclick="document.getElementById('fileInput').click()">Replace</button>
+      <button class="mini-btn" onclick="document.getElementById('fileInput').click()">Заменить</button>
     </div>
     <div class="profile-grid">
-      <div class="pg-block"><div class="lbl">Hard skills</div><div class="vals">${chips(RESUME.skills,"hard")}</div></div>
-      <div class="pg-block"><div class="lbl">Soft skills</div><div class="vals">${chips(RESUME.soft,"soft")}</div></div>
-      <div class="pg-block"><div class="lbl">Education</div><div class="vals"><span class="v">${esc(RESUME.education)}</span></div></div>
-      <div class="pg-block"><div class="lbl">Projects</div><div class="vals"><span class="v">${RESUME.projects.length?RESUME.projects.slice(0,2).map(x=>trunc(x,72)).join("<br>"):"—"}</span></div></div>
+      <div class="pg-block"><div class="lbl">Профессиональные навыки</div><div class="vals">${chips(RESUME.skills,"hard")}</div></div>
+      <div class="pg-block"><div class="lbl">Личные качества</div><div class="vals">${chips(RESUME.soft,"soft")}</div></div>
+      <div class="pg-block"><div class="lbl">Образование</div><div class="vals"><span class="v">${esc(RESUME.education)}</span></div></div>
+      <div class="pg-block"><div class="lbl">Проекты</div><div class="vals"><span class="v">${RESUME.projects.length?RESUME.projects.slice(0,2).map(x=>trunc(x,72)).join("<br>"):"—"}</span></div></div>
       ${extra}
     </div>
-    <button class="json-toggle" style="margin-top:12px" onclick="document.getElementById('pjson').classList.toggle('show')">⟨ ⟩ view parsed JSON</button>
+    <button class="json-toggle" style="margin-top:12px" onclick="document.getElementById('pjson').classList.toggle('show')">⟨ ⟩ показать данные в JSON</button>
     <pre class="json" id="pjson">${esc(json)}</pre>`;
   p.classList.add("show");
   document.getElementById("step1")?.classList.add("done");
@@ -853,37 +907,37 @@ function renderProfile(){
 
 async function onFile(file){
   if(!file) return;
-  if(!window.pdfjsLib){ alert("PDF engine still loading — try again in a moment."); return; }
+  if(!window.pdfjsLib){ alert("Модуль чтения PDF ещё загружается. Попробуйте через несколько секунд."); return; }
   const dz=document.getElementById("dropzone");
-  dz.querySelector(".dz-txt b").textContent="Parsing "+file.name+"…";
+  dz.querySelector(".dz-txt b").textContent="Читаем файл "+file.name+"…";
   try{
     const text=await extractPdfText(file);
     LAST_RESUME_TEXT=text;             // cache for re-parse on model switch
     RESUME=parseResume(text);          // local baseline (instant)
     renderProfile();
     if(AI_ENABLED){                    // enrich with the configured LLM
-      dz.querySelector(".dz-txt b").textContent="Enhancing with "+AI_PROVIDER+"…";
+      dz.querySelector(".dz-txt b").textContent="Уточняем данные с помощью "+AI_PROVIDER+"…";
       const ai=await aiParseResume(text);
       if(ai){ RESUME={...RESUME,...ai}; renderProfile(); }
     }
     document.dispatchEvent(new Event("izdeme:resume"));   // account.js saves it for signed-in users
     if(CURRENT.query) runMatch();
   }catch(e){
-    dz.querySelector(".dz-txt b").textContent="Couldn't read that PDF — try another, or use the sample.";
+    dz.querySelector(".dz-txt b").textContent="Не удалось прочитать этот PDF. Попробуйте другой файл.";
     console.error(e);
   }
 }
 
 function loadSampleResume(){
-  const sample=`Murat Askarov — Computer Science student, Nazarbayev University (BSc).
-  Skills: Python, SQL, Pandas, NumPy, scikit-learn, data analysis, statistics, Git, Docker.
-  Soft skills: communication, teamwork, analytical, problem-solving.
-  Projects: Built a climate data analysis pipeline in Python; developed a SQL dashboard for energy metrics;
-  trained a scikit-learn model for forecasting. Domains: ecology, sustainability, data science. 2 years experience.`;
+  const sample=`Мурат Аскаров, студент по специальности Computer Science, Назарбаев Университет (бакалавр).
+  Навыки: Python, SQL, Pandas, NumPy, scikit-learn, анализ данных, статистика, Git, Docker.
+  Личные качества: коммуникация, командная работа, аналитическое мышление, решение задач.
+  Проекты: создал пайплайн анализа климатических данных на Python; разработал SQL-дашборд по показателям энергетики;
+  обучил модель scikit-learn для прогнозирования. Сферы: экология, устойчивое развитие, data science. Опыт 2 года.`;
   LAST_RESUME_TEXT=sample;            // cache for re-parse on model switch
   RESUME=parseResume(sample);
   renderProfile();
-  if(!document.getElementById("prompt").value) document.getElementById("prompt").value="Python and ecology";
+  if(!document.getElementById("prompt").value) document.getElementById("prompt").value="Python и экология";
   if(AI_ENABLED) aiParseResume(sample).then(ai=>{ if(ai){RESUME={...RESUME,...ai}; renderProfile();} });
   if(CURRENT.query||document.getElementById("results").classList.contains("show")) runMatch();
 }
@@ -899,9 +953,9 @@ function card(item, idx){
   const bd=a.breakdown;
   const bar=(lbl,w,pct,k)=>`<div class="bd-row"><span class="bk">${lbl} <small>${w}</small></span><div class="bar"><i style="width:${pct}%;background:${barCol(k)}"></i></div><span class="pc">${pct}</span></div>`;
   const vmeta=[item.experience,item.schedule,item.area].filter(Boolean).map(x=>`<span class="vmeta">${x}</span>`).join("");
-  const matchTags=ex.matches.length?ex.matches.map(s=>`<span class="ex-tag m">${cap(s)}</span>`).join(""):'<span class="ex-tag">transferable skills</span>';
-  const gapTags=ex.gaps.length?ex.gaps.map(s=>`<span class="ex-tag g">${cap(s)}</span>`).join(""):'<span class="ex-tag m">no critical gaps</span>';
-  const sug=ex.suggestions.map(s=>`<li>${s}</li>`).join("");
+  const matchTags=ex.matches.length?ex.matches.map(s=>`<span class="ex-tag m">${cap(s)}</span>`).join(""):'<span class="ex-tag">смежные навыки</span>';
+  const gapTags=ex.gaps.length?ex.gaps.map(s=>`<span class="ex-tag g">${cap(s)}</span>`).join(""):'<span class="ex-tag m">критичных пробелов нет</span>';
+  const sug=ex.suggestions.map(s=>`<li><span>${s}</span></li>`).join("");
   return `
   <div class="card ${top?'top':''}" style="animation-delay:${idx*50}ms">
     <span class="rank">#${idx+1}</span>
@@ -911,28 +965,28 @@ function card(item, idx){
         <div class="company"><span class="logo">${initials}</span>${item.company} · ${item.area}</div>
       </div>
       <div class="fit-ring" style="--p:${a.score};--ring-col:${ringCol(a.score)}">
-        <span class="num" style="color:${ringHex(a.score)}">${a.score}%</span><span class="lbl">FIT</span>
+        <span class="num" style="color:${ringHex(a.score)}">${a.score}%</span><span class="lbl">подходит</span>
       </div>
     </div>
     <div class="salary">${fmtSalary(item.salary)}</div>
     ${vmeta?`<div class="vac-meta">${vmeta}</div>`:""}
-    ${item._reason?`<div class="match-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/></svg><span>${String(item._reason).replace(/</g,"&lt;")}${typeof item._match==="number"?` · <b>${item._match}% match</b>`:""}</span></div>`:""}
+    ${item._reason?`<div class="match-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/></svg><span>${String(item._reason).replace(/</g,"&lt;")}${typeof item._match==="number"?` · <b>совпадение ${item._match}%</b>`:""}</span></div>`:""}
     <div class="breakdown">
-      ${bar("Hard","40%",bd.hard,"hard")}
-      ${bar("Experience","30%",bd.exp,"exp")}
-      ${bar("Soft","30%",bd.soft,"soft")}
+      ${bar("Навыки","40%",bd.hard,"hard")}
+      ${bar("Опыт","30%",bd.exp,"exp")}
+      ${bar("Качества","30%",bd.soft,"soft")}
     </div>
     <div class="explain">
-      <div class="ex-block match"><div class="ex-h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m20 6-11 11-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Matches</div><div class="ex-tags">${matchTags}</div></div>
-      <div class="ex-block gap"><div class="ex-h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>Gaps</div><div class="ex-tags">${gapTags}</div></div>
-      <div class="ex-block sug"><div class="ex-h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.6.6-1 1.3-1 2.5H9c0-1.2-.4-1.9-1-2.5A6 6 0 0 1 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Suggestions</div><ul class="sug-list">${sug}</ul></div>
+      <div class="ex-block match"><div class="ex-h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m20 6-11 11-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Совпадения</div><div class="ex-tags">${matchTags}</div></div>
+      <div class="ex-block gap"><div class="ex-h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>Чего не хватает</div><div class="ex-tags">${gapTags}</div></div>
+      <div class="ex-block sug"><div class="ex-h"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.6.6-1 1.3-1 2.5H9c0-1.2-.4-1.9-1-2.5A6 6 0 0 1 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Рекомендации</div><ul class="sug-list">${sug}</ul></div>
     </div>
     <div class="card-actions">
       <button class="btn-ghost primary" onclick="selectRole(${idx})">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9.94 14.06 4 20m0 0h4m-4 0v-4M14.06 9.94 20 4m0 0h-4m4 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Tailor Resume
+        Адаптировать резюме
       </button>
-      ${item.url?`<a class="btn-ghost" href="${item.url}" target="_blank" rel="noopener" title="Open on hh.kz" style="flex:0 0 auto;padding:11px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}
+      ${item.url?`<a class="btn-ghost" href="${item.url}" target="_blank" rel="noopener" title="Открыть на hh.kz" style="flex:0 0 auto;padding:11px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}
     </div>
     <div class="patch-mount" id="patchMount-${idx}"></div>
   </div>`;
@@ -942,29 +996,29 @@ function card(item, idx){
 function renderResume(idx){
   const item=CURRENT.vacancies[idx], a=item._a, ex=item._ex;
   const mk=w=>`<mark>${w}</mark>`;
-  const matched=ex.matches.length?ex.matches:(RESUME?RESUME.skills.slice(0,3):["data"]);
+  const matched=ex.matches.length?ex.matches:(RESUME?RESUME.skills.slice(0,3):[]);
   const gap=ex.gaps[0];
-  let txt=`Results-driven candidate with proven strength in ${matched.slice(0,2).map(cap).map(mk).join(" and ")||"core analytics"}. `;
-  txt+=`Hands-on experience delivering ${mk(item.name.toLowerCase())}-aligned work`;
-  if(RESUME&&RESUME.domains[0]) txt+=` in ${mk(cap(RESUME.domains[0]))}`;
-  txt+=` that maps directly to ${mk(item.company)}'s requirements`;
-  if(matched.length>2) txt+=`, applying ${matched.slice(2,4).map(cap).map(mk).join(" and ")}`;
-  txt+=`. `;
-  if(gap) txt+=`Currently building ${mk(cap(gap))} to fully close the role's gap. `;
-  txt+=`Brings structured logic, fast iteration and clear communication.`;
+  // skills are listed after a colon so that their names never need Russian case endings
+  let txt=`Специалист, ориентированный на результат. Сильные стороны: ${matched.slice(0,2).map(cap).map(mk).join(", ")||"аналитика"}. `;
+  txt+=`Практический опыт по направлению «${mk(item.name)}»`;
+  if(RESUME&&RESUME.domains[0]) txt+=` (сфера: ${mk(cap(RESUME.domains[0]))})`;
+  txt+=` соответствует требованиям компании ${mk(item.company)}. `;
+  if(matched.length>2) txt+=`Также применяю в работе: ${matched.slice(2,4).map(cap).map(mk).join(", ")}. `;
+  if(gap) txt+=`Сейчас развиваю навык: ${mk(cap(gap))}, чтобы полностью соответствовать роли. `;
+  txt+=`Отличаюсь структурным мышлением, быстрой работой и ясной коммуникацией.`;
   const mount=document.getElementById("patchMount-"+idx);
   if(!mount) return;
   mount.innerHTML=`
   <div class="patch">
     <div class="patch-head">
       <div class="patch-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div style="flex:1"><h3>AI Resume Patch</h3><p>Tailored summary for <b>${item.name}</b> @ ${item.company}</p></div>
-      <button class="patch-close" title="Close" onclick="closeResume(${idx})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div style="flex:1"><h3>Резюме под вакансию</h3><p>Описание для вакансии <b>${item.name}</b>, ${item.company}</p></div>
+      <button class="patch-close" title="Закрыть" onclick="closeResume(${idx})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
     <div class="patch-body">
       <div class="resume-text" id="resumeText-${idx}">${txt}</div>
       <div class="patch-foot" style="justify-content:flex-end">
-        <button class="btn-copy" id="copyBtn-${idx}" onclick="copyResume(${idx})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="2"/></svg> Copy to Clipboard</button>
+        <button class="btn-copy" id="copyBtn-${idx}" onclick="copyResume(${idx})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="2"/></svg> Скопировать</button>
       </div>
     </div>
   </div>`;
@@ -984,8 +1038,8 @@ function closeResume(idx){
 function copyResume(idx){
   const t=document.getElementById("resumeText-"+idx).innerText;
   navigator.clipboard.writeText(t).then(()=>{const b=document.getElementById("copyBtn-"+idx);b.classList.add("done");
-    b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m20 6-11 11-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied!';
-    setTimeout(()=>{b.classList.remove("done");b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="2"/></svg> Copy to Clipboard';},1900);
+    b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m20 6-11 11-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Скопировано';
+    setTimeout(()=>{b.classList.remove("done");b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="2"/></svg> Скопировать';},1900);
   }).catch(()=>{});
 }
 
@@ -1001,19 +1055,20 @@ async function runMatch(){
 
   const btn=document.getElementById("runBtn");
   btn.disabled=true;
-  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="animation:spin 1s linear infinite"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Matching…';
+  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="animation:spin 1s linear infinite"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Подбираем…';
   const res=document.getElementById("results"); res.classList.add("show");
   document.getElementById("grid").innerHTML='<div class="skel-grid">'+Array(6).fill('<div class="skel"></div>').join("")+'</div>';
 
   const {items,source}=await fetchVacancies(query);
 
   // semantic-ish relevance to the query (keeps only roles related to the prompt)
-  const qWords=tokenize(query).filter(w=>w.length>2);
+  const qWords=tokenize(yo(query)).filter(w=>w.length>2)
+    .map(w=>/^[а-я]{6,}$/.test(w)?w.slice(0,-2):w);   // drop Russian case endings
   const qSkills=matchLexicon(query,HARD_SKILLS.concat(DOMAINS));
   items.forEach(it=>{
     it._a=scoreVacancy(RESUME,it);
-    const blob=(it.name+" "+(it.requirements||"")+" "+(it.responsibilities||"")).toLowerCase();
-    let rel=0; qWords.forEach(w=>{if(blob.includes(w))rel++;}); qSkills.forEach(s=>{if(blob.includes(s))rel+=2;});
+    const blob=yo(it.name+" "+(it.requirements||"")+" "+(it.responsibilities||""));
+    let rel=0; qWords.forEach(w=>{if(blob.includes(w))rel++;}); qSkills.forEach(s=>{if(blob.includes(s)||it._a.vp.hard.includes(s)||it._a.vp.domains.includes(s))rel+=2;});
     it._rel=rel;
     it._ex=buildExplain(RESUME,it,it._a);
   });
@@ -1026,12 +1081,12 @@ async function runMatch(){
   document.getElementById("step3")?.classList.add("done");
 
   document.getElementById("grid").innerHTML=top.map(card).join("");
-  document.getElementById("countLbl").textContent=`Top ${top.length} matches`;
+  document.getElementById("countLbl").textContent=`Лучшие вакансии: ${top.length}`;
 
   document.dispatchEvent(new Event("izdeme:search"));   // account.js adds save buttons and history
   renderResume(0);
   btn.disabled=false;
-  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Run Match';
+  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Подобрать';
   res.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
