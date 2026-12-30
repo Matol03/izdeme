@@ -69,6 +69,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .acc-dlg .acc-side select{width:auto;font-size:13px;padding:8px}
   .acc-save.on{color:var(--accent);border-color:rgba(124,92,255,.6)}
   @media(max-width:560px){.acc-dlg{padding:20px 16px}.acc-user{flex-direction:column;align-items:stretch}.acc-btn{padding:10px 12px}}
+  @media(max-width:360px){#accountMount .acc-btns{gap:6px}#accountMount .acc-btn{padding:10px 9px;font-size:13px}}
 </style>`);
 
 const dlg = document.createElement("dialog");
