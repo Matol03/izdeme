@@ -286,7 +286,8 @@ Every card decodes the score into plain language (spec requirement):
 > otherwise from a template — with matched words highlighted and a copy button.
 
 For the selected role, IzdeMe writes a **2–3 sentence summary** that weaves in the
-matched skills and the role's keywords and signals movement on the top gap:
+matched skills. It states only what the résumé says: `cleanSummary` drops sentences with
+other tools, numbers or gaps, and gaps are shown separately on the card:
 - **LLM path** (`/api/ai/tailor`) when a key is set — highest quality.
 - **Local template** otherwise — deterministic, keyword-highlighted.
 Matched terms are `<mark>`-highlighted, with copy-to-clipboard.

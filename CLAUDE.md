@@ -18,8 +18,8 @@ vercel --prod         # production deploy (or just `git push origin master` — 
 - **Local dev needs an `.env`** (gitignored; copy from `.env.example`). AI features need a
   free `GROQ_API_KEY`; without any LLM key the app still runs on local heuristics. Run
   `npm install` only if you use accounts (`pg` is the one runtime dependency, loaded lazily).
-- **Only accounts have tests** (`TEST_DATABASE_URL=postgres://... npm test`, scratch database: it is
-  wiped). There is no linter. Verify other changes by running `node server.js` and
+- **Tests:** `npm test` checks the AI text filters; accounts are tested too when
+  `TEST_DATABASE_URL=postgres://...` is set (scratch database: it is wiped). There is no linter. Verify other changes by running `node server.js` and
   exercising the flow in a browser (upload a résumé or click "Try the sample", run a
   search). The backend endpoints (`/api/search`, `/api/ai/*`) can be probed with `curl`.
 - `git push origin master` deploys to production — treat the default branch as a deploy trigger.
@@ -155,6 +155,11 @@ one. The favicon is an inline data-URI in `<head>` (Vercel didn't serve a static
 personal data and Google may use the content. `callLLM` assumes `personal: true`; pass
 `personal: false` only when the messages hold no résumé data. `GEMINI_PAID=1` lifts this once billing is on.
 `/api/search` returns `models`, the ones that answered.
+
+**AI text is checked in code**, because models break prompt rules: `cleanReason` removes "skill X is missing"
+from card comments (the ranking model sees only 130 characters of a vacancy), and `cleanSummary` drops
+sentences with facts absent from the résumé or with guessed gender. When nothing is left, the page keeps its
+own text from `renderResume`, which must also state only résumé facts.
 
 For the full algorithm, formulas, and data flow, see **`ARCHITECTURE.md`**; user-facing
 setup and hh/LLM config tables are in **`README.md`**.
