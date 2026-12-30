@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#5638e0" />
+<meta name="theme-color" content="#f5f5f7" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,150 +24,145 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=Sora:wght@700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    color-scheme:dark;
-    --violet:#5638e0; --violet-deep:#4326c4; --ink:#0d0a1f; --ink-2:#181332; --ink-3:#2a2350;
-    --paper:#f4f2ff; --text-dark:#17122e; --muted-dark:#5a5478;
-    --lilac:#cfc5ff; --green:#27d39a; --amber:#ffb44d; --blue:#6aa2ff;
+    color-scheme:light;
+    --page:#f5f5f7; --card:#fff; --ink:#1d1d1f; --soft:#5f5f66; --line:#e3e3e8;
+    --blue:#4249ea; --blue-dark:#343bcb;
+    --t-blue:#e6ecfd; --t-green:#e3f3e9; --t-lilac:#ece7fa; --t-sand:#faefd9;
+    --d-blue:#26449c; --d-green:#1c6640; --d-lilac:#533a94; --d-sand:#7d4e07;
   }
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-  body{font:400 17px/1.55 Onest,system-ui,sans-serif;background:var(--ink);color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+  body{font:400 17px/1.5 Onest,system-ui,sans-serif;background:var(--page);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-weight:750}
-  h2{font-size:clamp(30px,4.4vw,50px)}
-  h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+  h1,h2,h3,h4{font-weight:600;text-wrap:balance}
+  h1{font-size:clamp(40px,5vw,62px);line-height:1.04;letter-spacing:-.04em}
+  h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.035em}
+  h3{font-size:21px;line-height:1.25;letter-spacing:-.02em}
+  p{color:var(--soft)}
   button,input{font:inherit}
-  :focus-visible{outline:3px solid var(--green);outline-offset:3px}
-  .band{padding:clamp(64px,8vw,112px) max(5vw,18px)}
-  .in{max-width:1200px;margin:0 auto}
-  .lead{font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin-top:18px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;border-radius:12px;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap}
-  .btn.main{background:var(--green);color:#06291d}
-  .btn.main:hover{background:#4be3b1}
-  .btn.white{background:#fff;color:var(--text-dark)}
-  .btn.white:hover{background:var(--paper)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  [hidden]{display:none!important}
+  .band{padding:clamp(56px,7vw,96px) max(4vw,16px)}
+  .white{background:var(--card)}
+  .in{max-width:1220px;margin:0 auto}
+  .lead{font-size:18px;max-width:54ch;margin-top:18px}
+  .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,3.4vw,44px)}
+  .head .lead{margin:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 24px;border:0;border-radius:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .btn.main{background:var(--blue);color:#fff}
+  .btn.main:hover{background:var(--blue-dark)}
+  .btn.plain{background:var(--card);color:var(--ink)}
+  .btn.plain:hover{background:#fafafc}
 
   /* header */
-  .top{position:sticky;top:0;z-index:10;background:var(--violet);padding:0 max(5vw,18px)}
-  .top .in{display:flex;align-items:center;gap:28px;height:72px}
-  .brand{display:flex;align-items:center;gap:10px;font:700 21px Sora,Onest,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-  .top nav{display:flex;gap:26px}
-  .top nav a,.login{font-size:16px;text-decoration:none;padding:10px 0}
-  .top nav a:hover,.login:hover{text-decoration:underline;text-underline-offset:5px}
-  .top .btn{min-height:44px;padding:8px 18px;font-size:16px}
-  [hidden]{display:none!important}
+  .top{position:sticky;top:0;z-index:10;padding:12px max(1.6vw,10px) 0}
+  .top .in{display:flex;align-items:center;gap:20px;max-width:1320px;padding:9px 10px 9px 20px;background:var(--card);border-radius:16px;box-shadow:0 4px 18px #1d1d1f12}
+  .brand{display:flex;align-items:center;gap:9px;font:700 20px Sora,Onest,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+  .top nav{display:flex;gap:4px;margin-right:auto}
+  .top nav a,.login{font-size:15px;font-weight:500;text-decoration:none;padding:10px 13px;border-radius:12px}
+  .top nav a:hover,.login:hover{background:var(--page)}
+  .top .btn{min-height:44px;padding:8px 18px;font-size:15px;border-radius:12px}
 
   /* first screen */
-  .hero{background:linear-gradient(180deg,var(--violet),var(--violet-deep));padding-top:clamp(32px,5vw,72px);overflow:hidden}
-  .hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,76px);align-items:center}
-  h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02}
-  .hero .lead{color:#ebe6ff}
-  .ask{display:flex;gap:8px;margin-top:30px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 22px 44px -22px #16084f}
-  .ask:focus-within{outline:3px solid var(--green);outline-offset:3px}
-  .ask input{flex:1;border:0;outline:0;background:none;color:var(--text-dark);padding:12px 14px;font-size:17px}
-  .ask input::placeholder{color:#6b6589;opacity:1}
-  .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .try button{min-height:44px;padding:8px 15px;border:1px solid #9a87f5;border-radius:12px;background:none;color:#fff;font-size:15px;text-align:left;cursor:pointer}
-  .try button:hover{background:#ffffff1f}
-  .free{margin-top:18px;font-size:15px;color:#ebe6ff}
+  .hero{padding-top:clamp(28px,3.6vw,52px)}
+  .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,68px);align-items:center}
+  .ask{display:flex;gap:8px;margin-top:30px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+  .ask:focus-within{border-color:var(--blue);outline:2px solid var(--blue)}
+  .ask input{flex:1;border:0;outline:0;background:none;color:var(--ink);padding:12px 14px}
+  .ask input::placeholder{color:#6e6e73;opacity:1}
+  .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .try button{min-height:44px;padding:8px 15px;border:0;border-radius:12px;background:#e9e9ee;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
+  .try button:hover{background:#dfdfe6}
+  .free{margin-top:18px;font-size:15px}
 
-  /* working score card */
-  .stack{position:relative}
-  .stack::before,.stack::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--ink-3);transform:rotate(5deg) translate(16px,8px);opacity:.55}
-  .stack::after{transform:rotate(2.2deg) translate(8px,4px);opacity:1;background:#211a45}
-  .job{position:relative;z-index:1;background:var(--ink);border-radius:26px;padding:clamp(20px,2.4vw,30px);box-shadow:0 34px 60px -30px #0b0330}
+  /* working score card on its tinted stage */
+  .stage{background:linear-gradient(160deg,#dfe6fc,#ebe5fa);border-radius:24px;padding:clamp(16px,3.4vw,48px)}
+  .job{background:var(--card);border-radius:18px;padding:clamp(18px,2.2vw,28px);box-shadow:0 14px 34px -18px #26449c55}
   .job header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-  .job header p{color:#b9b3d6;font-size:15px;margin-top:6px}
-  .job .pay{white-space:nowrap;color:#fff;font-weight:650;font-size:17px}
-  .ring{--p:78;--c:var(--amber);flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--ink) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--ink-3) 0)}
-  .ring span{text-align:center;color:#b9b3d6;font-size:13px;line-height:1.1}
-  .ring b{display:block;font-size:28px;font-weight:750;color:var(--c);font-variant-numeric:tabular-nums}
-  .job h4{font-size:16px;font-weight:600;margin:20px 0 10px}
+  .job header p{font-size:15px;margin-top:5px}
+  .job .pay{white-space:nowrap;color:var(--ink);font-weight:600;font-size:17px}
+  .ring{--p:78;--c:#e0a43a;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),#ececf0 0)}
+  .ring span{text-align:center;color:var(--soft);font-size:13px;line-height:1.1}
+  .ring b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .job h4{font-size:16px;margin:20px 0 10px}
   .skills{display:flex;flex-wrap:wrap;gap:8px}
-  .skills button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px dashed var(--amber);background:none;color:#ffd59a;font-size:15px;cursor:pointer}
-  .skills button::before{content:"+";font-weight:700}
-  .skills button[aria-pressed=true]{border:1px solid #1d8f6a;background:#0f3a30;color:#a5f3d5}
+  .skills button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px dashed #a3a3ad;background:none;color:var(--soft);font-size:15px;cursor:pointer}
+  .skills button::before{content:"+";font-weight:600}
+  .skills button[aria-pressed=true]{border:1px solid transparent;background:var(--t-green);color:var(--d-green)}
   .skills button[aria-pressed=true]::before{content:"✓"}
   .bars{margin-top:20px;display:grid;gap:9px;font-size:15px}
-  .bars div{display:grid;grid-template-columns:112px minmax(0,1fr) 34px;gap:12px;align-items:center}
-  .bars i{display:block;height:8px;border-radius:4px;background:linear-gradient(var(--c),var(--c)) 0/calc(var(--w)*1%) 100% no-repeat var(--ink-3)}
+  .bars div{display:grid;grid-template-columns:86px minmax(0,1fr) 34px;gap:12px;align-items:center}
+  .bars i{display:block;height:8px;border-radius:4px;background:linear-gradient(var(--c),var(--c)) 0/calc(var(--w)*1%) 100% no-repeat #ececf0}
   .bars b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-  .tip{margin-top:18px;padding-top:16px;border-top:1px solid var(--ink-3);font-size:15px;color:#d8d3ee;min-height:64px}
-  .note{position:relative;z-index:1;margin-top:26px;font-size:14px;color:#dcd5ff}
+  .tip{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;min-height:62px}
+  .note{margin-top:14px;font-size:14px}
 
   /* prompt to filters */
-  .phrase{margin-top:clamp(36px,5vw,60px);font-size:clamp(25px,4.1vw,50px);font-weight:650;letter-spacing:-.02em;line-height:1.15;display:flex;flex-wrap:wrap;gap:26px .32em}
-  .phrase span{display:inline-block;border-bottom:4px solid var(--c);padding-bottom:6px}
-  .phrase small{display:block;margin-top:10px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.3;color:var(--c)}
-  .phrase i{font-style:normal;color:#9d96bf}
-  .dark .lead{color:#c9c3e2}
+  .phrase{background:var(--page);border-radius:20px;padding:clamp(22px,3.6vw,48px);font-size:clamp(22px,2.3vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.15;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 10px;color:var(--ink)}
+  .phrase span{background:var(--b);color:var(--c);border-radius:14px;padding:10px 16px 12px}
+  .phrase small{display:block;margin-top:7px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.3}
+  .phrase i{font-style:normal;color:#76767e;padding:10px 4px}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px)}
+  .steps p{margin-top:8px}
 
   /* what each vacancy gets */
-  .light{background:var(--paper);color:var(--text-dark);color-scheme:light}
-  .light .lead,.light p{color:var(--muted-dark)}
-  .weights{display:grid;grid-template-columns:4fr 3fr 3fr;gap:6px;margin-top:clamp(32px,4vw,52px)}
-  .weights div{padding:22px clamp(14px,2vw,26px) 24px;color:#fff;background:var(--c)}
-  .weights div:first-child{border-radius:20px 0 0 20px}.weights div:last-child{border-radius:0 20px 20px 0}
-  .weights strong{display:block;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.04em;font-weight:750;margin-bottom:26px}
+  .weights{display:grid;grid-template-columns:4fr 3fr 3fr;gap:12px}
+  .weights div{border-radius:18px;padding:24px clamp(18px,2.2vw,30px) 26px;background:var(--b);color:var(--c)}
+  .weights strong{display:block;font-size:clamp(44px,5.6vw,72px);line-height:1;letter-spacing:-.045em;font-weight:600;margin-bottom:26px}
   .weights p{color:inherit;font-size:16px;margin-top:6px}
-  .fix{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,104px)}
-  .fix h2{font-size:clamp(28px,3.4vw,40px)}
-  .cv{position:relative;background:#fff;border-radius:6px;padding:clamp(22px,3vw,38px);box-shadow:0 30px 60px -34px #2b1a80}
+  .fix{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:12px;background:var(--card);border-radius:20px;padding:12px 12px 12px clamp(20px,3.4vw,48px)}
+  .fix h2{font-size:clamp(26px,2.8vw,34px)}
+  .fix .lead{font-size:17px}
+  .paper{background:linear-gradient(160deg,#fbf1de,#f8e9d6);border-radius:14px;padding:clamp(16px,3.4vw,48px)}
+  .cv{background:var(--card);border-radius:12px;padding:clamp(20px,2.4vw,32px)}
   .cv h3{font-size:18px;margin-bottom:8px}
   .cv p{font-size:16px}
-  .cv .old{color:#6d6788;text-decoration:line-through;text-decoration-color:#b3adcb}
-  .cv .new{color:var(--text-dark);font-size:18px;margin-top:16px}
-  .cv mark{background:#d8f7ea;color:#0b4a35;padding:1px 4px;border-radius:4px}
-  .cv small{display:block;font-size:14px;color:var(--muted-dark);margin-top:18px}
-
-  /* steps */
-  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,52px)}
-  .steps li{border-top:4px solid var(--violet);padding-top:20px}
-  .steps p{color:#c9c3e2;margin-top:10px}
+  .cv .old{color:#6e6e73;text-decoration:line-through;text-decoration-color:#b5b5bd}
+  .cv .new{color:var(--ink);font-size:18px;margin-top:16px}
+  .cv mark{background:var(--t-green);color:var(--d-green);padding:1px 5px;border-radius:5px}
+  .cv small{display:block;font-size:14px;color:var(--soft);margin-top:18px}
 
   /* questions */
-  .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
-  details{border-bottom:1px solid #d0c9ee}
-  details:first-child{border-top:1px solid #d0c9ee}
-  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:19px 0;font-size:19px;font-weight:600}
+  .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+  details{background:var(--page);border-radius:14px}
+  details+details{margin-top:8px}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;font-size:18px;font-weight:600;letter-spacing:-.01em;border-radius:14px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:26px;line-height:1;color:var(--violet)}
-  details[open] summary::after{content:"−"}
-  details p{padding:0 40px 22px 0;max-width:64ch}
+  summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  details[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+  details p{padding:0 22px 20px;max-width:66ch}
 
-  .end{background:var(--violet)}
-  .end .in{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-  .acts{display:flex;flex-wrap:wrap;gap:12px}
-  .end h2{max-width:15em}
-  .end .btn{min-height:58px;padding:14px 32px;font-size:18px}
-  footer{padding:32px max(5vw,18px) 40px;color:#b9b3d6;font-size:15px}
-  footer .in{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+  .end .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;background:var(--t-blue);border-radius:24px;padding:clamp(28px,4.6vw,64px)}
+  .acts{display:flex;flex-wrap:wrap;gap:10px}
+  .end h2{max-width:13em}
+  .end .btn{min-height:56px;padding:14px 30px;font-size:18px;border-radius:16px}
+  footer{padding:0 max(4vw,16px) 36px;color:var(--soft);font-size:15px}
+  footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 
   @media(max-width:900px){
     .top nav{display:none}
-    .hero .in,.fix,.faq{grid-template-columns:minmax(0,1fr)}
-    .stack{margin-right:14px}
+    .hero .in,.fix,.faq,.head{grid-template-columns:minmax(0,1fr)}
+    .fix{padding:24px 12px 12px}
+    .fix>div:first-child{padding:0 10px}
   }
   @media(max-width:640px){
-    .top .in{gap:16px;height:64px}
+    .top .in{gap:12px;padding-left:14px}
     .ask{flex-direction:column}
     .ring{width:78px;height:78px}.ring b{font-size:23px}
     .job .pay{font-size:15px}
-    .steps{grid-template-columns:minmax(0,1fr)}
-    .weights{grid-template-columns:minmax(0,1fr)}
-    .weights div{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;padding:20px 18px}
-    .weights div strong{grid-row:1/3;margin:0;font-size:42px}
-    .weights div:first-child{border-radius:18px 18px 0 0}.weights div:last-child{border-radius:0 0 18px 18px}
+    .steps,.weights{grid-template-columns:minmax(0,1fr)}
+    .weights{gap:8px}
+    .weights div{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;padding:20px 18px}
+    .weights div strong{grid-row:1/3;margin:0;font-size:40px}
     .acts,.end .btn{width:100%}
   }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <div class="top"><div class="in">
   <a class="brand" href="/" aria-label="IzdeMe, на главную">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="#fff" stroke="none"/><path d="m2 12 10 5 10-5" opacity=".8"/><path d="m2 17 10 5 10-5" opacity=".5"/></svg>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4249ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="#4249ea" stroke="none"/><path d="m2 12 10 5 10-5" opacity=".8"/><path d="m2 17 10 5 10-5" opacity=".5"/></svg>
     IzdeMe
   </a>
   <nav aria-label="Разделы">
@@ -176,7 +171,7 @@
     <a href="#faq">Вопросы</a>
   </nav>
   <a class="login" id="login" href="/app#login" hidden>Войти</a>
-  <a class="btn white" href="/app">Найти работу</a>
+  <a class="btn main" href="/app">Найти работу</a>
 </div></div>
 
 <main>
@@ -197,7 +192,7 @@
   </div>
 
   <div>
-    <div class="stack"><article class="job" aria-label="Пример оценки вакансии">
+    <div class="stage"><article class="job" aria-label="Пример оценки вакансии">
       <header>
         <div>
           <h3>Маркетолог-аналитик</h3>
@@ -215,47 +210,47 @@
   </div>
 </div></section>
 
-<section class="band dark" id="how"><div class="in">
-  <h2>Пишите так, как сказали бы другу</h2>
-  <p class="lead">Не нужно подбирать ключевые слова и расставлять галочки. IzdeMe сам переведёт фразу в точные фильтры поиска.</p>
+<section class="band white" id="how"><div class="in">
+  <div class="head"><h2>Пишите так, как сказали бы другу</h2>
+  <p class="lead">Не нужно подбирать ключевые слова и расставлять галочки. IzdeMe сам переведёт фразу в точные фильтры поиска.</p></div>
   <p class="phrase">
     <i>Хочу</i>
-    <span style="--c:var(--lilac)">удалённо<small>График: удалённая работа</small></span>
+    <span style="--b:var(--t-lilac);--c:var(--d-lilac)">удалённо<small>График: удалённая работа</small></span>
     <i>работать</i>
-    <span style="--c:var(--green)">дизайнером,<small>Должность: дизайнер</small></span>
-    <span style="--c:var(--amber)">от 500 тысяч,<small>Зарплата: от 500 000 ₸</small></span>
-    <span style="--c:var(--blue)">опыт два года<small>Опыт: 1–3 года</small></span>
+    <span style="--b:var(--t-green);--c:var(--d-green)">дизайнером,<small>Должность: дизайнер</small></span>
+    <span style="--b:var(--t-sand);--c:var(--d-sand)">от 500 тысяч,<small>Зарплата: от 500 000 ₸</small></span>
+    <span style="--b:var(--t-blue);--c:var(--d-blue)">опыт два года<small>Опыт: 1–3 года</small></span>
   </p>
-  <ol class="steps" style="margin-top:clamp(64px,8vw,104px)">
+  <ol class="steps">
     <li><h3>Опишите работу</h3><p>Должность, город, зарплата, график: всё, что для вас важно, одной фразой.</p></li>
     <li><h3>Добавьте резюме в PDF</h3><p>IzdeMe найдёт в нём навыки, опыт и образование. Без резюме поиск тоже работает, но оценка будет грубее.</p></li>
     <li><h3>Откликайтесь на лучшее</h3><p>Выберите вакансии с лучшей оценкой и перейдите к оригиналу, чтобы отправить отклик.</p></li>
   </ol>
 </div></section>
 
-<section class="band light" id="score"><div class="in">
-  <h2>Видно, почему вакансия вам подходит</h2>
-  <p class="lead">У каждой вакансии есть оценка по шкале от 0 до 10. Она складывается из трёх частей, и каждую видно в карточке.</p>
+<section class="band" id="score"><div class="in">
+  <div class="head"><h2>Видно, почему вакансия вам подходит</h2>
+  <p class="lead">У каждой вакансии есть оценка по шкале от 0 до 10. Она складывается из трёх частей, и каждую видно в карточке.</p></div>
   <div class="weights">
-    <div style="--c:#5638e0"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
-    <div style="--c:#1f5fc9"><strong>30%</strong><h3>Опыт</h3><p>Проекты, стаж и знакомая вам отрасль.</p></div>
-    <div style="--c:#0c7656"><strong>30%</strong><h3>Личные качества</h3><p>Общение, работа в команде, ответственность.</p></div>
+    <div style="--b:var(--t-lilac);--c:var(--d-lilac)"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
+    <div style="--b:var(--t-blue);--c:var(--d-blue)"><strong>30%</strong><h3>Опыт</h3><p>Проекты, стаж и знакомая вам отрасль.</p></div>
+    <div style="--b:var(--t-green);--c:var(--d-green)"><strong>30%</strong><h3>Личные качества</h3><p>Общение, работа в команде, ответственность.</p></div>
   </div>
   <div class="fix">
     <div>
       <h2>Резюме под конкретную вакансию</h2>
       <p class="lead">IzdeMe покажет, каких навыков не хватает, и перепишет блок «О себе» под требования работодателя. Останется скопировать текст и проверить его.</p>
     </div>
-    <div class="cv">
+    <div class="paper"><div class="cv">
       <h3>О себе</h3>
       <p class="old">Ответственный специалист, быстро учусь, ищу интересную работу в маркетинге.</p>
       <p class="new">Маркетолог с двумя годами опыта. Веду <mark>SEO</mark>, считаю результат кампаний в <mark>Google Analytics</mark> и готовлю отчёты в <mark>Excel</mark>.</p>
       <small>Пример. Цветом отмечено то, что просит работодатель.</small>
-    </div>
+    </div></div>
   </div>
 </div></section>
 
-<section class="band light" id="faq" style="padding-top:0"><div class="in faq">
+<section class="band white" id="faq"><div class="in faq">
   <h2>Частые вопросы</h2>
   <div>
     <details open><summary>Это правда бесплатно?</summary><p>Да. Поиск, оценка вакансий и подсказки по резюме сейчас бесплатны.</p></details>
@@ -270,7 +265,7 @@
   <h2>Какую работу вы хотите найти?</h2>
   <div class="acts">
     <a class="btn main" href="/app">Начать поиск</a>
-    <a class="btn white" id="signup" href="/app#signup" hidden>Создать аккаунт</a>
+    <a class="btn plain" id="signup" href="/app#signup" hidden>Создать аккаунт</a>
   </div>
 </div></section>
 </main>
@@ -311,8 +306,8 @@
     const p=Math.max(35,Math.min(99,Math.round((h*.4+x*.3+s*.3)*100)));
     $("pct").textContent=score10(p);
     $("ring").style.setProperty("--p",p);
-    $("ring").style.setProperty("--c",p>=85?"var(--green)":p>=68?"var(--amber)":"#ff8585");
-    $("bars").innerHTML=[["Навыки",h,"#8d74ff"],["Опыт",x,"var(--blue)"],["Качества",s,"var(--green)"]]
+    $("ring").style.setProperty("--c",p>=85?"#2f8f5f":p>=68?"#e0a43a":"#cf5a45");
+    $("bars").innerHTML=[["Навыки",h,"#8a76cf"],["Опыт",x,"#5b7fd6"],["Качества",s,"#4a9f74"]]
       .map(([n,v,c])=>`<div><span>${n}</span><i style="--w:${Math.round(v*100)};--c:${c}"></i><b>${score10(Math.round(v*100))}</b></div>`).join("");
     const gap=Object.entries({...hard,...soft}).filter(e=>!e[1]).map(e=>e[0]);
     $("tip").textContent=gap.length
