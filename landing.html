@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IzdeMe: поиск работы в Казахстане своими словами</title>
+<meta name="description" content="Опишите работу обычными словами. IzdeMe подберёт вакансии в Казахстане, покажет, насколько вам подходит каждая, и подскажет, что поправить в резюме. Бесплатно." />
+<link rel="canonical" href="https://izdeme.space/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ru_KZ" />
+<meta property="og:site_name" content="IzdeMe" />
+<meta property="og:url" content="https://izdeme.space/" />
+<meta property="og:title" content="Опишите работу мечты своими словами" />
+<meta property="og:description" content="IzdeMe подберёт вакансии в Казахстане и покажет, насколько вам подходит каждая. Бесплатно." />
+<meta property="og:image" content="https://izdeme.space/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#5638e0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Sora has no Cyrillic, so it is used for the wordmark only. -->
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=Sora:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme:dark;
+    --violet:#5638e0; --violet-deep:#4326c4; --ink:#0d0a1f; --ink-2:#181332; --ink-3:#2a2350;
+    --paper:#f4f2ff; --text-dark:#17122e; --muted-dark:#5a5478;
+    --lilac:#cfc5ff; --green:#27d39a; --amber:#ffb44d; --blue:#6aa2ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{font:400 17px/1.55 Onest,system-ui,sans-serif;background:var(--ink);color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-weight:750}
+  h2{font-size:clamp(30px,4.4vw,50px)}
+  h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+  button,input{font:inherit}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+  .band{padding:clamp(64px,8vw,112px) max(5vw,18px)}
+  .in{max-width:1200px;margin:0 auto}
+  .lead{font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin-top:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;border-radius:12px;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .btn.main{background:var(--green);color:#06291d}
+  .btn.main:hover{background:#4be3b1}
+  .btn.white{background:#fff;color:var(--text-dark)}
+  .btn.white:hover{background:var(--paper)}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:10;background:var(--violet);padding:0 max(5vw,18px)}
+  .top .in{display:flex;align-items:center;gap:28px;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font:700 21px Sora,Onest,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+  .top nav{display:flex;gap:26px}
+  .top nav a,.login{font-size:16px;text-decoration:none;padding:10px 0}
+  .top nav a:hover,.login:hover{text-decoration:underline;text-underline-offset:5px}
+  .top .btn{min-height:44px;padding:8px 18px;font-size:16px}
+  [hidden]{display:none!important}
+
+  /* first screen */
+  .hero{background:linear-gradient(180deg,var(--violet),var(--violet-deep));padding-top:clamp(32px,5vw,72px);overflow:hidden}
+  .hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,76px);align-items:center}
+  h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02}
+  .hero .lead{color:#ebe6ff}
+  .ask{display:flex;gap:8px;margin-top:30px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 22px 44px -22px #16084f}
+  .ask:focus-within{outline:3px solid var(--green);outline-offset:3px}
+  .ask input{flex:1;border:0;outline:0;background:none;color:var(--text-dark);padding:12px 14px;font-size:17px}
+  .ask input::placeholder{color:#6b6589;opacity:1}
+  .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .try button{min-height:44px;padding:8px 15px;border:1px solid #9a87f5;border-radius:12px;background:none;color:#fff;font-size:15px;text-align:left;cursor:pointer}
+  .try button:hover{background:#ffffff1f}
+  .free{margin-top:18px;font-size:15px;color:#ebe6ff}
+
+  /* working score card */
+  .stack{position:relative}
+  .stack::before,.stack::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--ink-3);transform:rotate(5deg) translate(16px,8px);opacity:.55}
+  .stack::after{transform:rotate(2.2deg) translate(8px,4px);opacity:1;background:#211a45}
+  .job{position:relative;z-index:1;background:var(--ink);border-radius:26px;padding:clamp(20px,2.4vw,30px);box-shadow:0 34px 60px -30px #0b0330}
+  .job header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+  .job header p{color:#b9b3d6;font-size:15px;margin-top:6px}
+  .job .pay{white-space:nowrap;color:#fff;font-weight:650;font-size:17px}
+  .ring{--p:78;--c:var(--amber);flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--ink) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--ink-3) 0)}
+  .ring b{font-size:27px;font-weight:750;color:var(--c);font-variant-numeric:tabular-nums}
+  .job h4{font-size:16px;font-weight:600;margin:20px 0 10px}
+  .skills{display:flex;flex-wrap:wrap;gap:8px}
+  .skills button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px dashed var(--amber);background:none;color:#ffd59a;font-size:15px;cursor:pointer}
+  .skills button::before{content:"+";font-weight:700}
+  .skills button[aria-pressed=true]{border:1px solid #1d8f6a;background:#0f3a30;color:#a5f3d5}
+  .skills button[aria-pressed=true]::before{content:"✓"}
+  .bars{margin-top:20px;display:grid;gap:9px;font-size:15px}
+  .bars div{display:grid;grid-template-columns:112px minmax(0,1fr) 34px;gap:12px;align-items:center}
+  .bars i{display:block;height:8px;border-radius:4px;background:linear-gradient(var(--c),var(--c)) 0/calc(var(--w)*1%) 100% no-repeat var(--ink-3)}
+  .bars b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  .tip{margin-top:18px;padding-top:16px;border-top:1px solid var(--ink-3);font-size:15px;color:#d8d3ee;min-height:64px}
+  .note{position:relative;z-index:1;margin-top:26px;font-size:14px;color:#dcd5ff}
+
+  /* prompt to filters */
+  .phrase{margin-top:clamp(36px,5vw,60px);font-size:clamp(25px,4.1vw,50px);font-weight:650;letter-spacing:-.02em;line-height:1.15;display:flex;flex-wrap:wrap;gap:26px .32em}
+  .phrase span{display:inline-block;border-bottom:4px solid var(--c);padding-bottom:6px}
+  .phrase small{display:block;margin-top:10px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.3;color:var(--c)}
+  .phrase i{font-style:normal;color:#9d96bf}
+  .dark .lead{color:#c9c3e2}
+
+  /* what each vacancy gets */
+  .light{background:var(--paper);color:var(--text-dark);color-scheme:light}
+  .light .lead,.light p{color:var(--muted-dark)}
+  .weights{display:grid;grid-template-columns:4fr 3fr 3fr;gap:6px;margin-top:clamp(32px,4vw,52px)}
+  .weights div{padding:22px clamp(14px,2vw,26px) 24px;color:#fff;background:var(--c)}
+  .weights div:first-child{border-radius:20px 0 0 20px}.weights div:last-child{border-radius:0 20px 20px 0}
+  .weights strong{display:block;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.04em;font-weight:750;margin-bottom:26px}
+  .weights p{color:inherit;font-size:16px;margin-top:6px}
+  .fix{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,104px)}
+  .fix h2{font-size:clamp(28px,3.4vw,40px)}
+  .cv{position:relative;background:#fff;border-radius:6px;padding:clamp(22px,3vw,38px);box-shadow:0 30px 60px -34px #2b1a80}
+  .cv h3{font-size:18px;margin-bottom:8px}
+  .cv p{font-size:16px}
+  .cv .old{color:#6d6788;text-decoration:line-through;text-decoration-color:#b3adcb}
+  .cv .new{color:var(--text-dark);font-size:18px;margin-top:16px}
+  .cv mark{background:#d8f7ea;color:#0b4a35;padding:1px 4px;border-radius:4px}
+  .cv small{display:block;font-size:14px;color:var(--muted-dark);margin-top:18px}
+
+  /* steps */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,52px)}
+  .steps li{border-top:4px solid var(--violet);padding-top:20px}
+  .steps p{color:#c9c3e2;margin-top:10px}
+
+  /* questions */
+  .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+  details{border-bottom:1px solid #d0c9ee}
+  details:first-child{border-top:1px solid #d0c9ee}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:19px 0;font-size:19px;font-weight:600}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:26px;line-height:1;color:var(--violet)}
+  details[open] summary::after{content:"−"}
+  details p{padding:0 40px 22px 0;max-width:64ch}
+
+  .end{background:var(--violet)}
+  .end .in{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .acts{display:flex;flex-wrap:wrap;gap:12px}
+  .end h2{max-width:15em}
+  .end .btn{min-height:58px;padding:14px 32px;font-size:18px}
+  footer{padding:32px max(5vw,18px) 40px;color:#b9b3d6;font-size:15px}
+  footer .in{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+
+  @media(max-width:900px){
+    .top nav{display:none}
+    .hero .in,.fix,.faq{grid-template-columns:minmax(0,1fr)}
+    .stack{margin-right:14px}
+  }
+  @media(max-width:640px){
+    .top .in{gap:16px;height:64px}
+    .ask{flex-direction:column}
+    .ring{width:78px;height:78px}.ring b{font-size:23px}
+    .job .pay{font-size:15px}
+    .steps{grid-template-columns:minmax(0,1fr)}
+    .weights{grid-template-columns:minmax(0,1fr)}
+    .weights div{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;padding:20px 18px}
+    .weights div strong{grid-row:1/3;margin:0;font-size:42px}
+    .weights div:first-child{border-radius:18px 18px 0 0}.weights div:last-child{border-radius:0 0 18px 18px}
+    .acts,.end .btn{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <a class="brand" href="/" aria-label="IzdeMe, на главную">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="#fff" stroke="none"/><path d="m2 12 10 5 10-5" opacity=".8"/><path d="m2 17 10 5 10-5" opacity=".5"/></svg>
+    IzdeMe
+  </a>
+  <nav aria-label="Разделы">
+    <a href="#how">Как это работает</a>
+    <a href="#score">Оценка</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <a class="login" id="login" href="/app#login" hidden>Войти</a>
+  <a class="btn white" href="/app">Найти работу</a>
+</div></div>
+
+<main>
+<section class="hero band"><div class="in">
+  <div>
+    <h1>Опишите работу мечты своими словами</h1>
+    <p class="lead">IzdeMe подберёт вакансии в Казахстане, покажет, насколько вам подходит каждая, и подскажет, что поправить в резюме.</p>
+    <form class="ask" id="ask" action="/app" method="get">
+      <input id="q" name="q" type="text" maxlength="300" autocomplete="off" enterkeyhint="search" aria-label="Какую работу вы ищете?" placeholder="Какую работу вы ищете?" />
+      <button class="btn main" type="submit">Найти вакансии</button>
+    </form>
+    <div class="try" id="try" aria-label="Примеры запросов">
+      <button type="button">Маркетолог в Алматы от 400 000 ₸</button>
+      <button type="button">Удалённая работа для аналитика</button>
+      <button type="button">Бухгалтер в Астане без опыта</button>
+    </div>
+    <p class="free">Бесплатно. Для первого поиска не нужны ни регистрация, ни резюме.</p>
+  </div>
+
+  <div>
+    <div class="stack"><article class="job" aria-label="Пример оценки вакансии">
+      <header>
+        <div>
+          <h3>Маркетолог-аналитик</h3>
+          <p>Алматы, опыт 1–3 года</p>
+          <p class="pay">400 000–600 000 ₸</p>
+        </div>
+        <div class="ring" id="ring"><b id="pct" aria-live="polite">78%</b></div>
+      </header>
+      <h4>Отметьте, что умеете, и оценка изменится</h4>
+      <div class="skills" id="skills"></div>
+      <div class="bars" id="bars"></div>
+      <p class="tip" id="tip"></p>
+    </article></div>
+    <p class="note">Вакансия для примера. Оценка считается по той же формуле, что и в сервисе.</p>
+  </div>
+</div></section>
+
+<section class="band dark" id="how"><div class="in">
+  <h2>Пишите так, как сказали бы другу</h2>
+  <p class="lead">Не нужно подбирать ключевые слова и расставлять галочки. IzdeMe сам переведёт фразу в точные фильтры поиска.</p>
+  <p class="phrase">
+    <i>Хочу</i>
+    <span style="--c:var(--lilac)">удалённо<small>График: удалённая работа</small></span>
+    <i>работать</i>
+    <span style="--c:var(--green)">дизайнером,<small>Должность: дизайнер</small></span>
+    <span style="--c:var(--amber)">от 500 тысяч,<small>Зарплата: от 500 000 ₸</small></span>
+    <span style="--c:var(--blue)">опыт два года<small>Опыт: 1–3 года</small></span>
+  </p>
+  <ol class="steps" style="margin-top:clamp(64px,8vw,104px)">
+    <li><h3>Опишите работу</h3><p>Должность, город, зарплата, график: всё, что для вас важно, одной фразой.</p></li>
+    <li><h3>Добавьте резюме в PDF</h3><p>IzdeMe найдёт в нём навыки, опыт и образование. Без резюме поиск тоже работает, но оценка будет грубее.</p></li>
+    <li><h3>Откликайтесь на лучшее</h3><p>Выберите вакансии с лучшей оценкой и перейдите к оригиналу, чтобы отправить отклик.</p></li>
+  </ol>
+</div></section>
+
+<section class="band light" id="score"><div class="in">
+  <h2>Видно, почему вакансия вам подходит</h2>
+  <p class="lead">У каждой вакансии есть оценка до 99%. Она складывается из трёх частей, и каждую видно в карточке.</p>
+  <div class="weights">
+    <div style="--c:#5638e0"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
+    <div style="--c:#1f5fc9"><strong>30%</strong><h3>Опыт</h3><p>Проекты, стаж и знакомая вам отрасль.</p></div>
+    <div style="--c:#0c7656"><strong>30%</strong><h3>Личные качества</h3><p>Общение, работа в команде, ответственность.</p></div>
+  </div>
+  <div class="fix">
+    <div>
+      <h2>Резюме под конкретную вакансию</h2>
+      <p class="lead">IzdeMe покажет, каких навыков не хватает, и перепишет блок «О себе» под требования работодателя. Останется скопировать текст и проверить его.</p>
+    </div>
+    <div class="cv">
+      <h3>О себе</h3>
+      <p class="old">Ответственный специалист, быстро учусь, ищу интересную работу в маркетинге.</p>
+      <p class="new">Маркетолог с двумя годами опыта. Веду <mark>SEO</mark>, считаю результат кампаний в <mark>Google Analytics</mark> и готовлю отчёты в <mark>Excel</mark>.</p>
+      <small>Пример. Цветом отмечено то, что просит работодатель.</small>
+    </div>
+  </div>
+</div></section>
+
+<section class="band light" id="faq" style="padding-top:0"><div class="in faq">
+  <h2>Частые вопросы</h2>
+  <div>
+    <details open><summary>Это правда бесплатно?</summary><p>Да. Поиск, оценка вакансий и подсказки по резюме сейчас бесплатны.</p></details>
+    <details><summary>Откуда берутся вакансии?</summary><p>С hh.kz, в момент вашего поиска. У каждой вакансии есть ссылка на оригинал.</p></details>
+    <details><summary>Что происходит с моим резюме?</summary><p>PDF открывается прямо в вашем браузере. Текст из него отправляется в сервис искусственного интеллекта, который находит навыки и опыт. Без регистрации IzdeMe не сохраняет резюме у себя.</p></details>
+    <details><summary>IzdeMe откликается за меня?</summary><p>Нет. Вы сами решаете, куда откликнуться, и отправляете отклик на странице вакансии.</p></details>
+    <details><summary>Можно искать без опыта работы?</summary><p>Да. Напишите об этом прямо в запросе, например: «без опыта, продажи, Шымкент».</p></details>
+  </div>
+</div></section>
+
+<section class="band end"><div class="in">
+  <h2>Какую работу вы хотите найти?</h2>
+  <div class="acts">
+    <a class="btn main" href="/app">Начать поиск</a>
+    <a class="btn white" id="signup" href="/app#signup" hidden>Создать аккаунт</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <span>IzdeMe, поиск работы в Казахстане</span>
+  <span>Независимый сервис. Не связан с hh.kz.</span>
+</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  /* Sign-in is a dialog inside the app. The links appear once accounts are on. */
+  fetch("/api/account/me").then(r=>r.ok?r.json():{}).then(j=>{
+    if(!j.enabled) return;
+    $("login").hidden=$("signup").hidden=false;
+  }).catch(()=>{});
+
+  /* The search goes in the #fragment, so what people type stays out of
+     server logs and analytics. index.html reads it at the end of init(). */
+  const go = q => { location.href = q ? "/app#q="+encodeURIComponent(q) : "/app"; };
+  $("ask").addEventListener("submit",e=>{
+    e.preventDefault();
+    const q=$("q").value.trim();
+    if(q) go(q); else $("q").focus();
+  });
+  $("try").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) go(b.textContent.trim()); });
+
+  /* Example card. Same formula as scoreVacancy() in index.html, for a
+     candidate with the right seniority (1) and industry (1). */
+  const hard={"SEO":1,"Google Analytics":1,"Excel":1,"CRM":0}, soft={"Общение":1,"Презентации":0};
+  const share=o=>{const v=Object.values(o);return v.reduce((a,b)=>a+b,0)/v.length;};
+  const btn=(k,on)=>`<button type="button" data-k="${k}" aria-pressed="${!!on}">${k}</button>`;
+  $("skills").innerHTML=Object.entries({...hard,...soft}).map(([k,on])=>btn(k,on)).join("");
+  const draw=()=>{
+    const h=share(hard), x=h*.55+.3+.15, s=.45+.55*share(soft);
+    const p=Math.max(35,Math.min(99,Math.round((h*.4+x*.3+s*.3)*100)));
+    $("pct").textContent=p+"%";
+    $("ring").style.setProperty("--p",p);
+    $("ring").style.setProperty("--c",p>=85?"var(--green)":p>=68?"var(--amber)":"#ff8585");
+    $("bars").innerHTML=[["Навыки",h,"#8d74ff"],["Опыт",x,"var(--blue)"],["Качества",s,"var(--green)"]]
+      .map(([n,v,c])=>`<div><span>${n}</span><i style="--w:${Math.round(v*100)};--c:${c}"></i><b>${Math.round(v*100)}</b></div>`).join("");
+    const gap=Object.entries({...hard,...soft}).filter(e=>!e[1]).map(e=>e[0]);
+    $("tip").textContent=gap.length
+      ? `В резюме не хватает: ${gap.join(", ")}. Если у вас это есть, допишите.`
+      : "Все требования закрыты. Можно откликаться.";
+  };
+  $("skills").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    const k=b.dataset.k, o=k in hard?hard:soft;
+    o[k]=o[k]?0:1; b.setAttribute("aria-pressed",!!o[k]); draw();
+  });
+  draw();
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

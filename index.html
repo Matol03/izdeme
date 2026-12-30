@@ -1053,6 +1053,9 @@ function resetApp(){document.getElementById("results").classList.remove("show");
   ["dragover","dragenter"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag");}));
   ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag");}));
   dz.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)onFile(f);});
+  // a search typed on the landing page arrives as /app#q=… (or ?q=… without JS)
+  const q=new URLSearchParams(location.hash.slice(1)).get("q")||new URLSearchParams(location.search).get("q");
+  if(q){ history.replaceState(null,"",location.pathname); document.getElementById("prompt").value=q.slice(0,300); runMatch(); }
 })();
 function useChip(el){document.getElementById("prompt").value=el.getAttribute("data-q")||el.textContent.trim();runMatch();}
 </script>

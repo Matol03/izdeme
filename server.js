@@ -101,7 +101,19 @@ function providerStatus() {
 }
 
 const MIME = { ".html":"text/html; charset=utf-8", ".js":"text/javascript", ".css":"text/css",
-  ".svg":"image/svg+xml", ".json":"application/json", ".ico":"image/x-icon", ".png":"image/png" };
+  ".svg":"image/svg+xml", ".json":"application/json", ".ico":"image/x-icon", ".png":"image/png",
+  ".txt":"text/plain; charset=utf-8", ".xml":"application/xml" };
+
+/* Pages and public files. Vercel runs this server and bundles only the files it
+   can trace, so each path here must stay a literal path.join(__dirname, "…"). */
+const PAGES = {
+  "/": path.join(__dirname, "landing.html"),
+  "/app": path.join(__dirname, "index.html"),
+  "/favicon.svg": path.join(__dirname, "favicon.svg"),
+  "/og.png": path.join(__dirname, "og.png"),
+  "/robots.txt": path.join(__dirname, "robots.txt"),
+  "/sitemap.xml": path.join(__dirname, "sitemap.xml"),
+};
 
 /* strip hh <highlighttext> markup */
 const clean = s => (s || "").replace(/<\/?highlighttext>/g, "");
@@ -404,8 +416,8 @@ const server = http.createServer(async (req, res) => {
 
   // --- static files ---
   let p = decodeURIComponent(u.pathname);
-  if (p === "/" || p === "") p = "/index.html";
-  const file = path.join(ROOT, p);
+  if (p.length > 1) p = p.replace(/\/$/, "");
+  const file = PAGES[p] || path.join(ROOT, p);
   if (!file.startsWith(ROOT)) return send(res, 403, "forbidden", "text/plain");
   fs.readFile(file, (err, data) => {
     if (err) return send(res, 404, "not found", "text/plain");

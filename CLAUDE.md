@@ -72,6 +72,14 @@ curated dataset. Never introduce a code path that can leave the user with no res
 `index.html`) is the client-side 3-tier fallback chain (`/api/search` → `/api/vacancies`
 → direct `api.hh.ru` call → curated `FALLBACK_POOL`). Don't conflate them.
 
+**The landing page is `landing.html`** (Russian, self-contained, served at `/`); the app,
+`index.html`, is served at `/app`. Routes and public files are listed in
+`PAGES` in `server.js`, which Vercel also runs in production; a file missing from that list
+returns 404 there even if it works locally. The landing passes a search to the app
+as `/app#q=…`. Its example score card repeats the `scoreVacancy` weights, so update both if
+the formula changes. Sign-in links (`/app#login`, `/app#signup`)
+appear when `/api/account/me` returns `enabled: true`.
+
 ## LLM-optimized search pipeline (`aiSearch`)
 
 `aiSearchPlan` (prompt → structured hh filters) → `fetchVacancies` (filtered) →
