@@ -125,7 +125,7 @@ async function fetchVacancies(query, opts = {}) {
   const items = (data.items || []).map(v => ({
     id: v.id,
     name: v.name,
-    company: v.employer?.name || "Company",
+    company: v.employer?.name || "Компания",
     area: v.area?.name || "—",
     salary: v.salary ? [v.salary.from, v.salary.to, v.salary.currency] : null,
     requirements: clean(v.snippet?.requirement),
@@ -171,27 +171,27 @@ async function aiParseResume(text, provider) {
       "You are an expert resume parser. Extract ONLY information explicitly present in the resume. " +
       "Never invent, assume, or infer skills, employers, or dates that are not stated. Reply with strict JSON only." },
     { role: "user", content:
-`Parse the resume below into JSON with EXACTLY these keys:
+`Parse the resume below (Russian, Kazakh or English) into JSON with EXACTLY these keys:
 - "name": candidate full name, or "".
 - "title": current/most-recent professional title, or "".
-- "skills": array of hard/technical skills, lowercase, normalized to canonical names (e.g. "javascript" not "JS", "postgresql" not "Postgres", "kubernetes" not "k8s"). Deduplicate.
-- "soft": array of soft skills explicitly mentioned, lowercase. Do not repeat anything from "skills".
+- "skills": array of hard/technical skills, lowercase, normalized to canonical names (e.g. "javascript" not "JS", "postgresql" not "Postgres", "kubernetes" not "k8s"). Use the English name when one is standard ("машинное обучение" → "machine learning"), otherwise Russian ("бухгалтерский учёт"). Deduplicate.
+- "soft": array of soft skills explicitly mentioned, lowercase. When one matches a key in this list, output that exact key: communication, leadership, teamwork, collaboration, problem-solving, agile, scrum, stakeholder, cross-functional, adaptability, mentoring, presentation, analytical, creativity, time management, ownership, critical thinking, negotiation, research, attention to detail, decision making, organization, planning, public speaking, fast learner, self-motivated, flexibility, empathy, multitasking, resourcefulness, accountability. Otherwise write it in Russian. Do not repeat anything from "skills".
 - "experience": array of objects { "title": string, "company": string, "start": "YYYY" or "YYYY-MM" or "", "end": "YYYY"/"YYYY-MM"/"present"/"", "highlights": array of short bullet strings }. [] if none.
-- "projects": array of short one-line project descriptions. [] if none.
+- "projects": array of short one-line project descriptions, written in Russian. [] if none.
 - "education": array of objects { "degree": string, "institution": string, "year": string }. [] if none.
-- "domains": array of industry/domain keywords, lowercase (e.g. "fintech","healthcare","ecology").
-- "languages": array of spoken/written human languages.
+- "domains": array of industry/domain keywords, lowercase. When one matches a key in this list, output that exact key: fintech, ecology, climate, sustainability, banking, e-commerce, healthcare, edtech, marketing, saas, b2b, gaming, logistics, cybersecurity, telecom, insurance, retail, energy. Otherwise write it in Russian.
+- "languages": array of spoken/written human languages, named in Russian (e.g. "Английский").
 - "certifications": array of certification names.
 - "years": integer — TOTAL years of professional experience, computed by summing the experience date ranges (treat "present" as the current year). 0 if none.
 - "seniority": one of "intern","junior","middle","senior","lead", inferred from titles/years, or "" if unclear.
 
-Rules: valid JSON only, no commentary or markdown. Use [] for empty arrays and "" for empty strings. Prefer precision over recall — if unsure whether something is a skill, omit it.
+Rules: valid JSON only, no commentary or markdown. Copy names, titles, companies, institutions and degrees as written in the resume; write "highlights" in Russian. Use [] for empty arrays and "" for empty strings. Prefer precision over recall — if unsure whether something is a skill, omit it.
 
 Resume text:
 """
 ${String(text).slice(0, 9000)}
 """` },
-  ], { maxTokens: 1200, temperature: 0, provider });
+  ], { maxTokens: 1800, temperature: 0, provider });
   return JSON.parse(content);
 }
 
@@ -203,10 +203,12 @@ async function aiTailor(resume, vacancy, provider) {
       "matches (array of skills the candidate already has that the job needs), " +
       "gaps (array of important skills the job needs but the candidate lacks), " +
       "suggestions (array of 2-3 concrete, specific actions to improve fit), " +
-      "summary (a 2-3 sentence tailored resume summary for THIS role, weaving in the candidate's real skills and the job's keywords).\n\n" +
+      "summary (a 2-3 sentence tailored resume summary for THIS role, weaving in the candidate's real skills and the job's keywords). " +
+      "Write every value in natural, grammatical Russian, whatever language the input is in. In the summary use the first person and avoid gendered word forms. " +
+      "Keep technology, product and company names in their original spelling (Python, Power BI).\n\n" +
       "Resume: " + JSON.stringify(resume).slice(0, 2500) + "\n\nVacancy: " +
       JSON.stringify({ name: vacancy.name, company: vacancy.company, requirements: vacancy.requirements, responsibilities: vacancy.responsibilities }).slice(0, 2500) },
-  ], { maxTokens: 500, provider });
+  ], { maxTokens: 800, provider });
   return JSON.parse(content);
 }
 
@@ -261,7 +263,7 @@ async function aiRankVacancies(prompt, items, provider) {
 
 Vacancies: ${JSON.stringify(compact)}
 
-Return JSON {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<max 9 words>"}]} sorted best first. Include only vacancies with score >= 45.` },
+Return JSON {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them.` },
   ], { maxTokens: 1400, temperature: 0, provider });
   const j = JSON.parse(content);
   return Array.isArray(j.ranked) ? j.ranked : [];

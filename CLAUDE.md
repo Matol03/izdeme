@@ -72,6 +72,17 @@ curated dataset. Never introduce a code path that can leave the user with no res
 `index.html`) is the client-side 3-tier fallback chain (`/api/search` → `/api/vacancies`
 → direct `api.hh.ru` call → curated `FALLBACK_POOL`). Don't conflate them.
 
+## The interface is in Russian
+
+- Write every user-visible string in Russian, formal "вы". Code, comments and docs stay in English.
+- Skills, domains, languages and seniority keep **English internal keys** (the Fit Score compares
+  keys). `RU_LABEL` in `index.html` is how a key is shown (through `cap()`); `RU_FORMS` holds the word
+  stems that recognise it in Russian résumés and vacancies. Add a new key to both.
+- LLM prompts ask for Russian prose but English keys. The soft-skill and domain key lists in
+  `aiParseResume` (both backends) must match `SOFT_SKILLS` and `DOMAINS`.
+- JavaScript's `\b` does not work next to Cyrillic letters; use `(?![а-яё])` or `\p{L}` with the `u` flag.
+- Fonts: Onest for all text. Sora has no Cyrillic, so it is only for the IzdeMe wordmark.
+
 ## LLM-optimized search pipeline (`aiSearch`)
 
 `aiSearchPlan` (prompt → structured hh filters) → `fetchVacancies` (filtered) →
