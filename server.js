@@ -15,6 +15,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const Account = require("./api/_account");   // shared with production, not mirrored
 
 /* ---------- minimal .env loader (no dotenv dependency) ---------- */
 function loadEnv() {
@@ -402,8 +403,25 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // --- API: accounts, roles, saved data (logic in api/_account.js) ---
+  if (u.pathname.startsWith("/api/account/")) {
+    let body = {};
+    if (req.method === "POST") { try { body = await readJson(req); } catch { return send(res, 400, { error: "bad JSON" }); } }
+    const out = await Account.handle({ action: u.pathname.slice("/api/account/".length), method: req.method,
+      headers: req.headers, body, ip: (process.env.VERCEL && req.headers["x-real-ip"]) || req.socket.remoteAddress });
+    res.writeHead(out.status, { "Content-Type": "application/json", "Cache-Control": "no-store", ...(out.setCookie ? { "Set-Cookie": out.setCookie } : {}) });
+    return res.end(JSON.stringify(out.body));
+  }
+
+  // Vercel runs this file in production and ships only files it sees opened by literal name.
+  if (u.pathname === "/account.js") {
+    return fs.readFile(path.join(__dirname, "account.js"), (err, data) =>
+      err ? send(res, 404, "not found", "text/plain") : send(res, 200, data.toString("utf8"), "text/javascript; charset=utf-8"));
+  }
+
   // --- static files ---
   let p = decodeURIComponent(u.pathname);
+  if (/\/\./.test(p)) return send(res, 404, "not found", "text/plain");   // never serve .env or .git
   if (p === "/" || p === "") p = "/index.html";
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT)) return send(res, 403, "forbidden", "text/plain");
