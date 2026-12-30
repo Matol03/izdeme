@@ -345,10 +345,13 @@ async function aiRankVacancies(prompt, items, provider, used) {
 
 Vacancies: ${JSON.stringify(compact)}
 
-Return JSON {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them. Never write a score, number of points or percentage of match in "reason".` },
+Return a JSON object (not a bare array) {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them. Never write a score, number of points or percentage of match in "reason".` },
   ], { maxTokens: 1400, temperature: 0, provider, personal: false, used });
   const j = JSON.parse(content);
-  return Array.isArray(j.ranked) ? j.ranked : [];
+  // some models return the bare list, or put it under another key
+  const list = Array.isArray(j) ? j : [j.ranked, ...Object.values(j)].find(Array.isArray) || [];
+  if (!list.some(r => items[r?.i])) console.warn(`LLM ranking unusable, keys: ${Object.keys(j).slice(0, 5)}, first item keys: ${Object.keys(list[0] || {})}`);
+  return list.filter(r => items[r?.i]);
 }
 // phone numbers and e-mails have no place in a job search, so they never reach the AI
 const stripContacts = s => String(s).replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, " ").replace(/(?:\+7|\b[78])[\s(-]*7\d\d[\s)-]*\d{3}[\s-]*\d\d[\s-]*\d\d\b/g, " ");
