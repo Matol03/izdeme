@@ -123,7 +123,7 @@ Optional environment variables (Project → Settings → Environment Variables):
 | `HH_ACCESS_TOKEN` | — | hh.ru OAuth token (avoids throttling) |
 | `LLM_API_KEY` | — | enables AI parsing + tailoring (free Groq key: https://console.groq.com/keys) |
 | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | any OpenAI-compatible endpoint |
-| `LLM_MODEL` | `llama-3.3-70b-versatile` | model name for the chosen provider |
+| `LLM_MODEL` | `openai/gpt-oss-120b` | model name for the chosen provider |
 
 > Note: serverless functions run on Vercel's datacenter IPs, which hh.kz's DDoS-Guard
 > blocks, so `/api/vacancies` falls through to the client-side direct call (works from the
@@ -179,7 +179,7 @@ free tiers (no credit card) — set either or both:
 
 | Provider | Free key | Env vars | Default model |
 |---|---|---|---|
-| **Groq** | https://console.groq.com/keys | `GROQ_API_KEY` (+ `GROQ_MODEL`) | `llama-3.3-70b-versatile` |
+| **Groq** | https://console.groq.com/keys | `GROQ_API_KEY` (+ `GROQ_MODEL`) | `openai/gpt-oss-120b` |
 | **Gemini** | https://aistudio.google.com/apikey | `GEMINI_API_KEY` (+ `GEMINI_MODEL`) | `gemini-2.5-flash` |
 
 When **both** keys are set, an **AI-model switch (Groq ⇄ Gemini)** appears in the UI; flipping it

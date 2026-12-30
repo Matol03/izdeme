@@ -46,7 +46,7 @@ const PROVIDERS = {
     label: "Groq",
     baseUrl: (process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/+$/, ""),
     apiKey: process.env.GROQ_API_KEY || process.env.LLM_API_KEY || "",   // LLM_API_KEY = legacy Groq key
-    model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+    model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
   },
   gemini: {
     label: "Gemini",
@@ -144,6 +144,8 @@ async function callLLM(messages, { json = true, maxTokens = 700, temperature = 0
   if (!p || !p.apiKey) { const e = new Error(`${(p && p.label) || id} API key not set`); e.code = "NO_KEY"; throw e; }
   const reqBody = { model: p.model, messages, temperature, max_tokens: maxTokens };
   if (json) reqBody.response_format = { type: "json_object" };
+  // gpt-oss always reasons, and that spends output tokens: keep it short, hidden, and give it headroom
+  if (p.model.startsWith("openai/gpt-oss")) Object.assign(reqBody, { reasoning_effort: "low", include_reasoning: false, max_tokens: maxTokens + 600 });
   if (p.extra) Object.assign(reqBody, p.extra);   // provider-specific tuning (e.g. Gemini thinking off)
   const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + p.apiKey };
   // retry transient 503 (free-tier "high demand") and network blips

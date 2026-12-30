@@ -89,6 +89,14 @@ curated dataset. Never introduce a code path that can leave the user with no res
 `index.html`) is the client-side 3-tier fallback chain (`/api/search` → `/api/vacancies`
 → direct `api.hh.ru` call → curated `FALLBACK_POOL`). Don't conflate them.
 
+**The landing page is `landing.html`** (Russian, self-contained, served at `/`); the app,
+`index.html`, is served at `/app`. Routes and public files are listed in
+`PAGES` in `server.js`, which Vercel also runs in production; a file missing from that list
+returns 404 there even if it works locally. The landing passes a search to the app
+as `/app#q=…`. Its example score card repeats the `scoreVacancy` weights, so update both if
+the formula changes. Sign-in links (`/app#login`, `/app#signup`)
+appear when `/api/account/me` returns `enabled: true`.
+
 ## The interface is in Russian
 
 - Write every user-visible string in Russian, formal "вы". Code, comments and docs stay in English.
@@ -128,7 +136,7 @@ a residential IP when it expires). `HH_AREA=40` / `HH_HOST=hh.kz` = Kazakhstan; 
 Secrets are **Vercel env vars** (not bundled; `.vercelignore` excludes the local-only
 `.env`, which `server.js` loads via a hand-rolled loader — no `dotenv`):
 `HH_ACCESS_TOKEN`, `HH_CLIENT_ID/SECRET`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `LLM_LOCK`.
-Providers are OpenAI-compatible; Groq (`llama-3.3-70b-versatile`) and Gemini
+Providers are OpenAI-compatible; Groq (`openai/gpt-oss-120b`) and Gemini
 (`gemini-2.5-flash`, sent with `reasoning_effort:"none"` so JSON isn't truncated) ship
 configured. A UI model switch appears when ≥2 keys are set; `LLM_LOCK=groq` currently pins
 one. The favicon is an inline data-URI in `<head>` (Vercel didn't serve a static
