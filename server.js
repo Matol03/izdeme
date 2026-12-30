@@ -413,12 +413,17 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify(out.body));
   }
 
+  // Vercel runs this file in production and ships only files it sees opened by literal name.
+  if (u.pathname === "/account.js") {
+    return fs.readFile(path.join(__dirname, "account.js"), (err, data) =>
+      err ? send(res, 404, "not found", "text/plain") : send(res, 200, data.toString("utf8"), "text/javascript; charset=utf-8"));
+  }
+
   // --- static files ---
   let p = decodeURIComponent(u.pathname);
   if (/\/\./.test(p)) return send(res, 404, "not found", "text/plain");   // never serve .env or .git
   if (p === "/" || p === "") p = "/index.html";
-  // Vercel runs this file in production and only ships files it can see here by literal name.
-  const file = p === "/account.js" ? path.join(__dirname, "account.js") : path.join(ROOT, p);
+  const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT)) return send(res, 403, "forbidden", "text/plain");
   fs.readFile(file, (err, data) => {
     if (err) return send(res, 404, "not found", "text/plain");
