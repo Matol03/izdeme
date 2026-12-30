@@ -114,12 +114,16 @@ appear when `/api/account/me` returns `enabled: true`.
 `aiRankVacancies` (re-rank by all metadata). The plan converts natural-language, possibly
 Russian, multi-constraint prompts into a real **hh.kz query-language** `text` string
 (uppercase `AND`/`OR`/`NOT`, parenthesized alternatives, quoted phrases) plus filters:
-`city`→area id, `remote`→`schedule`, `experience`, `employment`, `salary`,
+`city`→area id, `remote`→`work_format`, `experience`, `employment`, `salary`,
 `onlyWithSalary`, `orderBy`, and a plain-keyword `textSimple` fallback. `aiSearch` relaxes
 in two stages so an over-strict boolean query never returns empty (drop filters → fall
 back to `textSimple`). **Validate LLM-provided enum values before passing them to hh**
 (e.g. `orderBy` is whitelisted) — a hallucinated value makes hh 400 and, because the first
 fetch isn't wrapped in try/catch, throws before the relax steps can recover.
+
+**hh retired several fields (seen empty on 2026-12-30).** Pay comes in `salary_range` (not `salary`) and remote/on-site in
+`work_format` (not `schedule`). Search uses `work_format`, `employment_form` and `label=with_salary`, and
+`salary` needs `currency=KZT` or hh reads it as roubles. Current spec: `https://api.hh.ru/openapi/specification/public`.
 
 ## hh.kz access (DDoS-Guard + OAuth)
 

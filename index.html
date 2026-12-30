@@ -723,6 +723,9 @@ function buildExplain(resume, v, a){
 }
 
 /* ---------- vacancy fetch: LLM search → backend hh.kz → client hh.kz → fallback ---------- */
+// same mapping as hhSalary/hhSchedule in the backend
+function hhSalary(v){const s=v.salary_range||v.salary;return s?[s.from,s.to,s.currency,s.mode?.id||"MONTH"]:null;}
+const hhSchedule=v=>(v.work_format||[]).map(f=>f.name).join(", ")||v.schedule?.name||null;
 async function fetchVacancies(query){
   // tier 0: LLM-optimized search — plans hh filters (city/remote/experience/salary)
   // from the prompt, then ranks results by ALL metadata. Falls through if no LLM key.
@@ -743,8 +746,8 @@ async function fetchVacancies(query){
     if(r.ok){ const j=await r.json(); if(j.items&&j.items.length){
       return {source:"hh.kz · direct", items:j.items.map(v=>({
         name:v.name, company:v.employer?.name||"Компания", area:v.area?.name||"—",
-        salary:v.salary?[v.salary.from,v.salary.to,v.salary.currency]:null, url:v.alternate_url,
-        experience:v.experience?.name||null, schedule:v.schedule?.name||null,
+        salary:hhSalary(v), url:v.alternate_url,
+        experience:v.experience?.name||null, schedule:hhSchedule(v),
         requirements:(v.snippet?.requirement||"").replace(/<\/?highlighttext>/g,""),
         responsibilities:(v.snippet?.responsibility||"").replace(/<\/?highlighttext>/g,""),
       }))};
@@ -755,13 +758,14 @@ async function fetchVacancies(query){
 }
 
 /* ---------- formatting ---------- */
+const PAY_PER={SHIFT:"за смену",HOUR:"за час",FLY_IN_FLY_OUT:"за вахту",SERVICE:"за услугу"};
 function fmtSalary(s){
   if(!s) return '<span>Зарплата не указана</span>';
-  const [from,to,cur]=s; const c=(cur||"KZT").replace("KZT","₸").replace("RUR","₽").replace("USD","$").replace("EUR","€");
+  const [from,to,cur,mode]=s; const per=PAY_PER[mode]?" "+PAY_PER[mode]:"/мес."; const c=(cur||"KZT").replace("KZT","₸").replace("RUR","₽").replace("USD","$").replace("EUR","€");
   const f=n=>n?Number(n).toLocaleString("ru-RU"):null;
-  if(from&&to) return `${f(from)}–${f(to)} <span>${c}/мес.</span>`;
-  if(from) return `от ${f(from)} <span>${c}/мес.</span>`;
-  if(to) return `до ${f(to)} <span>${c}/мес.</span>`;
+  if(from&&to) return `${f(from)}–${f(to)} <span>${c}${per}</span>`;
+  if(from) return `от ${f(from)} <span>${c}${per}</span>`;
+  if(to) return `до ${f(to)} <span>${c}${per}</span>`;
   return '<span>Зарплата не указана</span>';
 }
 
