@@ -762,7 +762,7 @@ async function fetchVacancies(query){
     const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),6000);
     const r=await fetch(u,{signal:ctrl.signal,headers:{Accept:"application/json"}}); clearTimeout(t);
     if(r.ok){ const j=await r.json(); if(j.items&&j.items.length){
-      return {source:"hh.kz · direct", items:j.items.map(v=>({ source:"hh.kz",
+      return {source:"hh.kz · direct", items:j.items.map(v=>({
         name:v.name, company:v.employer?.name||"Компания", area:v.area?.name||"—",
         salary:hhSalary(v), url:v.alternate_url,
         experience:v.experience?.name||null, schedule:hhSchedule(v),
@@ -980,8 +980,7 @@ function card(item, idx){
   const initials=item.company.replace(/[^A-Za-zА-Яа-я ]/g,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase()||"·";
   const bd=a.breakdown;
   const bar=(lbl,w,pct,k)=>`<div class="bd-row"><span class="bk">${lbl} <small>${w}</small></span><div class="bar"><i style="width:${pct}%;background:${barCol(k)}"></i></div><span class="pc">${score10(pct)}</span></div>`;
-  const vmeta=[item.experience,item.schedule,item.area].filter(Boolean).map(x=>`<span class="vmeta">${escHtml(x)}</span>`).join("")
-    +(item.source?`<span class="vmeta src">${escHtml(item.source)}</span>`:"");
+  const vmeta=[item.experience,item.schedule,item.area].filter(Boolean).map(x=>`<span class="vmeta">${escHtml(x)}</span>`).join("");
   const matchTags=ex.matches.length?ex.matches.map(s=>`<span class="ex-tag m">${cap(s)}</span>`).join(""):'<span class="ex-tag">смежные навыки</span>';
   const gapTags=ex.gaps.length?ex.gaps.map(s=>`<span class="ex-tag g">${cap(s)}</span>`).join(""):'<span class="ex-tag m">критичных пробелов нет</span>';
   const sug=ex.suggestions.map(s=>`<li><span>${s}</span></li>`).join("");
@@ -1015,7 +1014,7 @@ function card(item, idx){
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9.94 14.06 4 20m0 0h4m-4 0v-4M14.06 9.94 20 4m0 0h-4m4 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Адаптировать резюме
       </button>
-      ${safeUrl(item.url)?`<a class="btn-ghost" href="${safeUrl(item.url)}" target="_blank" rel="noopener" title="Открыть на ${escHtml(item.source||"hh.kz")}" style="flex:0 0 auto;padding:11px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}
+      ${safeUrl(item.url)?`<a class="btn-ghost" href="${safeUrl(item.url)}" target="_blank" rel="noopener" title="Открыть на hh.kz" style="flex:0 0 auto;padding:11px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}
     </div>
     <div class="patch-mount" id="patchMount-${idx}"></div>
   </div>`;

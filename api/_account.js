@@ -196,10 +196,8 @@ function cleanVacancy(v) {
     salary: Array.isArray(v.salary) ? [Number(v.salary[0]) || null, Number(v.salary[1]) || null, str(v.salary[2], 5), str(v.salary[3], 20)] : null,
     score: Math.max(0, Math.min(100, Math.round(Number(v.score) || 0))),
   };
-  // both sites use /vacancy/<id>, so the id alone does not identify a vacancy
-  const [, host, id] = out.url.match(/^https:\/\/([^/]+)\/(?:[a-z]{2}\/)?vacancy\/(\d+)/i) || [];
-  const site = /(^|\.)astanahub\.com$/i.test(host || "") ? "ah:" : "hh:";
-  return { key: id ? site + id : "x:" + sha(out.name + "|" + out.company).slice(0, 24), data: out };
+  const id = (out.url.match(/\/vacancy\/(\d+)/) || [])[1];
+  return { key: id ? "hh:" + id : "x:" + sha(out.name + "|" + out.company).slice(0, 24), data: out };
 }
 
 /* ---------- mail (password reset only) ---------- */
