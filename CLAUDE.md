@@ -107,7 +107,8 @@ appear when `/api/account/me` returns `enabled: true`.
 - LLM prompts ask for Russian prose but English keys. The soft-skill and domain key lists in
   `aiParseResume` (both backends) must match `SOFT_SKILLS` and `DOMAINS`.
 - JavaScript's `\b` does not work next to Cyrillic letters; use `(?![а-яё])` or `\p{L}` with the `u` flag.
-- Fonts: Onest for all text. Sora has no Cyrillic, so it is only for the IzdeMe wordmark.
+- Font: Onest for all text. The logo is a drawn SVG (`.logo-word` in `index.html` and `landing.html`), not type;
+  the short “im” sign is in `favicon.svg` and in the inline favicon of `index.html`. `og.png` shows the logo too.
 
 ## LLM-optimized search pipeline (`aiSearch`)
 
