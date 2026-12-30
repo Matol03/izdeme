@@ -221,3 +221,21 @@ Switch provider by setting `LLM_BASE_URL` + `LLM_MODEL` (e.g. OpenAI `https://ap
 PostgreSQL (Supabase) caching of vacancies, user auth, and a RAG layer for embedding-based
 semantic search. The `Resume Parser` and `Fit Score Engine` are already isolated functions, and
 a provider-agnostic LLM is wired in — moving the full scorer server-side behind RAG is the remaining step.
+
+## User accounts
+
+Accounts are optional. With no `DATABASE_URL` the sign-in buttons are hidden and the app
+works for guests as before. With one set, people can register, keep their parsed résumé,
+save vacancies and see past searches.
+
+- **Roles:** `seeker` (default) and `admin` (sees the user list, changes roles, blocks accounts;
+  cannot see résumés, saved vacancies or searches). To add a role, extend `ROLES` in
+  `api/_account.js` and `ROLE` in `account.js`.
+- **First admin:** register in the app, then run
+  `DATABASE_URL=... node scripts/set-role.js you@example.com admin`.
+- **Stored:** name, e-mail, password hash, city, desired role, parsed résumé, saved vacancies,
+  searches. The PDF and its raw text are not stored. Deleting an account deletes all of it.
+- **Where the database must be:** Kazakhstan's personal data law (Article 12) is reported to
+  require the database to be located in Kazakhstan. A foreign free tier is fine for testing with
+  made-up accounts; get this confirmed by a lawyer before registering real people.
+- **Tests:** `TEST_DATABASE_URL=postgres://... npm test`. Use a scratch database: the tests wipe it.
