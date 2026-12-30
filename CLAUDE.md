@@ -142,10 +142,16 @@ Secrets are **Vercel env vars** (not bundled; `.vercelignore` excludes the local
 `.env`, which `server.js` loads via a hand-rolled loader — no `dotenv`):
 `HH_ACCESS_TOKEN`, `HH_CLIENT_ID/SECRET`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `LLM_LOCK`.
 Providers are OpenAI-compatible; Groq (`openai/gpt-oss-120b`) and Gemini
-(`gemini-2.5-flash`, sent with `reasoning_effort:"none"` so JSON isn't truncated) ship
+(`gemini-3.5-flash-lite`) ship
 configured. A UI model switch appears when ≥2 keys are set; `LLM_LOCK=groq` currently pins
 one. The favicon is an inline data-URI in `<head>` (Vercel didn't serve a static
 `/favicon.svg` with the functions setup).
+
+**Model fallback:** `callLLM` tries Groq, then Gemini, then `backupModel` (Groq counts limits per model);
+`LLM_LOCK` only picks the first. **Never send résumé data to Gemini's free plan:** its terms forbid
+personal data and Google may use the content. `callLLM` assumes `personal: true`; pass
+`personal: false` only when the messages hold no résumé data. `GEMINI_PAID=1` lifts this once billing is on.
+`/api/search` returns `models`, the ones that answered.
 
 For the full algorithm, formulas, and data flow, see **`ARCHITECTURE.md`**; user-facing
 setup and hh/LLM config tables are in **`README.md`**.

@@ -180,12 +180,13 @@ free tiers (no credit card) — set either or both:
 | Provider | Free key | Env vars | Default model |
 |---|---|---|---|
 | **Groq** | https://console.groq.com/keys | `GROQ_API_KEY` (+ `GROQ_MODEL`) | `openai/gpt-oss-120b` |
-| **Gemini** | https://aistudio.google.com/apikey | `GEMINI_API_KEY` (+ `GEMINI_MODEL`) | `gemini-2.5-flash` |
+| **Gemini** | https://aistudio.google.com/apikey | `GEMINI_API_KEY` (+ `GEMINI_MODEL`) | `gemini-3.5-flash-lite` |
 
 When **both** keys are set, an **AI-model switch (Groq ⇄ Gemini)** appears in the UI; flipping it
 re-parses the resume and re-tailors with the chosen model so you can compare. `LLM_PROVIDER` picks
 the default. With no key set, the app falls back to the local heuristic parser/scorer (always runs).
-(Gemini 2.5 "thinking" is disabled via `reasoning_effort:"none"` so JSON output isn't truncated.)
+If a model fails or hits its free limit, the next one answers: Groq → Gemini → Groq's smaller model.
+Résumé text skips Gemini unless `GEMINI_PAID=1`, because its free plan forbids personal data.
 
 | Endpoint | Method | Purpose |
 |---|---|---|

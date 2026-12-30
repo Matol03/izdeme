@@ -14,7 +14,7 @@ const { promisify } = require("util");
 const scrypt = promisify(crypto.scrypt);
 
 const ROLES = ["seeker", "admin"];           // add "employer" here when B2B starts
-const CONSENT_VERSION = "2026-12-30";        // bump whenever the consent text in account.js changes
+const CONSENT_VERSION = "2026-12-30.2";        // bump whenever the consent text in account.js changes
 const COOKIE = "izdeme_session";
 const SESSION_DAYS = 30;
 const RESET_MINUTES = 60;
