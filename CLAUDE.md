@@ -5,8 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 IzdeMe is an AI career agent: it turns a PDF résumé + a plain-language "dream job"
 prompt into a ranked list of real **hh.kz** vacancies with an explainable **Fit Score**
 and a tailored résumé summary. Live at `https://izdeme.vercel.app`. There is no build
-step, no `npm install`, no framework, and no test/lint suite — everything runs directly
-from source.
+step and no framework — everything runs directly from source.
 
 ## Commands
 
@@ -17,8 +16,10 @@ vercel --prod         # production deploy (or just `git push origin master` — 
 ```
 
 - **Local dev needs an `.env`** (gitignored; copy from `.env.example`). AI features need a
-  free `GROQ_API_KEY`; without any LLM key the app still runs on local heuristics.
-- **No tests and no linter exist.** Verify changes by running `node server.js` and
+  free `GROQ_API_KEY`; without any LLM key the app still runs on local heuristics. Run
+  `npm install` only if you use accounts (`pg` is the one runtime dependency, loaded lazily).
+- **Only accounts have tests** (`TEST_DATABASE_URL=postgres://... npm test`, scratch database: it is
+  wiped). There is no linter. Verify other changes by running `node server.js` and
   exercising the flow in a browser (upload a résumé or click "Try the sample", run a
   search). The backend endpoints (`/api/search`, `/api/ai/*`) can be probed with `curl`.
 - `git push origin master` deploys to production — treat the default branch as a deploy trigger.
@@ -39,7 +40,23 @@ character-identical apart from wiring (`server.js` uses Node's `http`; `api/*.js
 files and diff the changed function across them to confirm they stayed in sync.
 
 Routes: `/api/health`, `/api/vacancies`, `/api/search`, `/api/ai/status`,
-`/api/ai/parse-resume`, `/api/ai/tailor`.
+`/api/ai/parse-resume`, `/api/ai/tailor`, `/api/account/*`.
+
+**What production actually runs:** on 2026-12-30 the live site was being served by `server.js`, not
+`api/*.js` (its `/api/health` lacks `platform:"vercel"`). Vercel then ships only files it can trace
+from `server.js`, so a new static file must be opened there by literal name, as `/account.js` is,
+or it returns 404 in production while working locally.
+
+**Exception to mirroring:** accounts live once, in `api/_account.js`. `server.js` and
+`api/account/[action].js` both call its `handle()`.
+
+## Accounts
+
+`api/_account.js` (server) + `account.js` (browser): e-mail and password sign-in, roles
+`seeker`/`admin`, profile, saved vacancies, search history. Plain PostgreSQL via `DATABASE_URL`;
+unset means accounts are off. `index.html` only has `#accountMount`, the script tag and two events
+(`izdeme:resume`, `izdeme:search`). Rules: check permissions on the server, never return résumés
+to admins, and bump `CONSENT_VERSION` when the consent text changes.
 
 ## Architecture big picture
 
