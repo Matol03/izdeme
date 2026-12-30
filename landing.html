@@ -25,6 +25,7 @@
 <style>
   :root{
     color-scheme:light;
+    --side:clamp(20px,10vw,200px);
     --page:#f5f5f7; --card:#fff; --ink:#1d1d1f; --soft:#5f5f66; --line:#e3e3e8;
     --blue:#4249ea; --blue-dark:#343bcb;
     --t-blue:#e6ecfd; --t-green:#e3f3e9; --t-lilac:#ece7fa; --t-sand:#faefd9;
@@ -42,9 +43,9 @@
   button,input{font:inherit}
   :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   [hidden]{display:none!important}
-  .band{padding:clamp(56px,7vw,96px) max(4vw,16px)}
+  .band{padding:clamp(56px,7vw,96px) var(--side)}
   .white{background:var(--card)}
-  .in{max-width:1220px;margin:0 auto}
+  .in{max-width:1120px;margin:0 auto}
   .lead{font-size:18px;max-width:54ch;margin-top:18px}
   .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,3.4vw,44px)}
   .head .lead{margin:0}
@@ -55,8 +56,8 @@
   .btn.plain:hover{background:#fafafc}
 
   /* header */
-  .top{position:sticky;top:0;z-index:10;padding:12px max(1.6vw,10px) 0}
-  .top .in{display:flex;align-items:center;gap:20px;max-width:1320px;padding:9px 10px 9px 20px;background:var(--card);border-radius:16px;box-shadow:0 4px 18px #1d1d1f12}
+  .top{position:sticky;top:0;z-index:10;padding:12px calc(var(--side) - 12px) 0}
+  .top .in{display:flex;align-items:center;gap:20px;max-width:1144px;padding:9px 10px 9px 20px;background:var(--card);border-radius:16px;box-shadow:0 4px 18px #1d1d1f12}
   .brand{display:flex;align-items:center;gap:9px;font:700 20px Sora,Onest,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
   .top nav{display:flex;gap:4px;margin-right:auto}
   .top nav a,.login{font-size:15px;font-weight:500;text-decoration:none;padding:10px 13px;border-radius:12px}
@@ -66,9 +67,10 @@
   /* first screen */
   .hero{padding-top:clamp(28px,3.6vw,52px)}
   .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,68px);align-items:center}
-  .ask{display:flex;gap:8px;margin-top:30px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+  .ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:18px}
   .ask:focus-within{border-color:var(--blue);outline:2px solid var(--blue)}
-  .ask input{flex:1;border:0;outline:0;background:none;color:var(--ink);padding:12px 14px}
+  .ask .btn{flex:1 0 auto}
+  .ask input{flex:999 1 230px;border:0;outline:0;background:none;color:var(--ink);padding:12px 14px}
   .ask input::placeholder{color:#6e6e73;opacity:1}
   .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .try button{min-height:44px;padding:8px 15px;border:0;border-radius:12px;background:#e9e9ee;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
@@ -98,7 +100,7 @@
   .note{margin-top:14px;font-size:14px}
 
   /* prompt to filters */
-  .phrase{background:var(--page);border-radius:20px;padding:clamp(22px,3.6vw,48px);font-size:clamp(22px,2.1vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.15;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 10px;color:var(--ink)}
+  .phrase{background:var(--page);border-radius:20px;padding:clamp(20px,2.4vw,32px);font-size:clamp(22px,1.8vw,25px);font-weight:600;letter-spacing:-.03em;line-height:1.15;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 10px;color:var(--ink)}
   .phrase span{background:var(--b);color:var(--c);border-radius:14px;padding:10px 14px 12px}
   .phrase small{display:block;margin-top:7px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.3}
   .phrase i{font-style:normal;color:#76767e;padding:10px 4px}
@@ -136,7 +138,7 @@
   .acts{display:flex;flex-wrap:wrap;gap:10px}
   .end h2{max-width:13em}
   .end .btn{min-height:56px;padding:14px 30px;font-size:18px;border-radius:16px}
-  footer{padding:0 max(4vw,16px) 36px;color:var(--soft);font-size:15px}
+  footer{padding:0 var(--side) 36px;color:var(--soft);font-size:15px}
   footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 
   @media(max-width:900px){
@@ -146,8 +148,8 @@
     .fix>div:first-child{padding:0 10px}
   }
   @media(max-width:640px){
+    :root{--side:24px}
     .top .in{gap:12px;padding-left:14px}
-    .ask{flex-direction:column}
     .ring{width:78px;height:78px}.ring b{font-size:23px}
     .job .pay{font-size:15px}
     .steps,.weights{grid-template-columns:minmax(0,1fr)}
