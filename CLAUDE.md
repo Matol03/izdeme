@@ -158,7 +158,8 @@ personal data and Google may use the content. `callLLM` assumes `personal: true`
 
 **AI text is checked in code**, because models break prompt rules: `cleanReason` removes "skill X is missing"
 from card comments (the ranking model sees only 130 characters of a vacancy), and `cleanSummary` drops
-sentences with facts absent from the résumé or with guessed gender. When nothing is left, the page keeps its
+sentences with facts absent from the résumé or with guessed gender: every Russian word must share a root with
+a résumé word (`inRussian` carries the labels of English keys) or be in `NEUTRAL`. When nothing is left, the page keeps its
 own text from `renderResume`, which must also state only résumé facts.
 
 For the full algorithm, formulas, and data flow, see **`ARCHITECTURE.md`**; user-facing

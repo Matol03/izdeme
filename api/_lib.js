@@ -256,11 +256,21 @@ function cleanReason(reason) {
 const GENDERED = /(?<!\p{L})(?:готова?|уверена?|заинтересована?|мотивирована?|нацелена?|ориентирована?|способ(?:ен|на)|должн?[ае]н?|рада?|\p{L}+(?:ывал|ивал|овал)а?(?:с[ья])?|(?:работал|создал|создавал|делал|сделал|писал|написал|строил|построил|внедрил|внедрял|настроил|запустил|готовил|подготовил|собрал|собирал|улучшил|увеличил|сократил|снизил|повысил|получил|изучил|изучал|освоил|обучил|обучал|выполнял|выполнил|применял|управлял|занимал|окончил|закончил|проводил|в[её]л|пров[её]л|помогал)а?(?:с[ья])?|вела|провела|помог(?:ла)?|достиг(?:ла)?)(?!\p{L})/iu;
 const LEARNING = /(?<!\p{L})(?:осво(?:ить|ю|ени)|осваива|изуч(?:ить|аю|ени)|развива|развить|учусь|научиться|обучаюсь|расшир|совершенств)/iu;
 
+// Russian words of 4+ letters, and whether two of them share a root: "отчётность" and "отчёты", "банк" and "банковский"
+const ruWords = s => String(s ?? "").toLowerCase().replace(/ё/g, "е").match(/[а-я]{4,}/g) || [];
+const sameRoot = (a, b) => {
+  const need = Math.max(4, Math.min(6, a.length - 1, b.length - 1));
+  return a.slice(0, need) === b.slice(0, need);
+};
+// Words that state no fact by themselves; any other word of the tailored text must come from the resume
+const NEUTRAL = /^(?:опыт|работа[юе]|работы|работе$|стро[юи]|постро|созда|разраб|веду$|ведени|выполня|занима|дела[юе]|готовлю|подготов|использ|примен|владе|умею|умени|знаю|знани|навык|облада|имею|имеет|явля|специалист|интерес|ваканс|роль$|роли$|компани|года$|годы$|годам|месяц|сфер|област|отрасл|направлени|хочу$|ключев|основн|сильн|сторон|качеств|также$|включая|задач|уделя|пишу$|запрос|уверенн|помощь|основ[еу]$|данны|инструмент|практическ|профессиональн|различн|регулярн|котор|этом$|числе$|через$|более$|чтобы$|свои|своей|своих|моей$|мной$|между$|после$|перед$)/;
+
 // Drops every sentence of the tailored text that states what the resume does not: a tool, a number,
-// one of the vacancy's gaps, plans to learn. Also drops wording that reveals a guessed gender.
+// a duty, one of the vacancy's gaps, plans to learn. Also drops wording that reveals a guessed gender.
 function cleanSummary(summary, gaps, resume, vacancy) {
   const own = JSON.stringify(resume).toLowerCase();
   const inResume = new Set(terms(own));
+  const ownWords = [...new Set(ruWords(own))];
   const missing = (Array.isArray(gaps) ? gaps : []).map(String);
   const missingTerms = new Set(missing.flatMap(terms).filter(t => !inResume.has(t)));
   const allowed = new Set([...inResume, "it", ...terms(vacancy.company).filter(t => !missingTerms.has(t))]);
@@ -275,7 +285,8 @@ function cleanSummary(summary, gaps, resume, vacancy) {
     for (const r of roles) s = s.split(r).join(" ");
     const low = s.toLowerCase(), learning = low.match(LEARNING);
     return s.trim() && !GENDERED.test(s) && !(learning && !own.includes(learning[0]))
-      && terms(s).every(t => allowed.has(t)) && !gapStems.some(st => st.every(w => low.includes(w)));
+      && terms(s).every(t => allowed.has(t))
+      && ruWords(s).every(w => NEUTRAL.test(w) || ownWords.some(o => sameRoot(w, o))) && !gapStems.some(st => st.every(w => low.includes(w)));
   }).join(" ").trim();
 }
 
@@ -289,6 +300,7 @@ async function aiTailor(resume, vacancy, provider) {
       "suggestions (array of 2-3 concrete, specific actions to improve fit), " +
       "summary (a 2-3 sentence tailored resume summary for THIS role, built only from facts in the resume, starting with those the job needs most). " +
       "In the summary never mention a skill, tool, language, duty or number that is absent from the resume, not even as something the candidate is learning, plans to learn or is ready to learn: those belong in gaps and suggestions. " +
+      "Every duty, result, audience and purpose in the summary must be stated in the resume: reuse the resume's own words, do not borrow duties from the vacancy, and do not add what the work was for or whom it served. If the resume says little, write less. " +
       "Write every value in natural, grammatical Russian, whatever language the input is in. The candidate's gender is unknown, so in the summary use nouns and present-tense verbs of the first person («Опыт в аналитике: 3 года. Работаю с SQL, строю отчёты»), never past-tense verbs («создал», «работала») or short adjectives («готов», «уверена»). " +
       "Keep technology, product and company names in their original spelling (Python, Power BI).\n\n" +
       "Resume: " + JSON.stringify(resume).slice(0, 2500) + "\n\nVacancy: " +
