@@ -192,7 +192,7 @@ responsibilities, url, schedule, experience`.
 
 ## 6. Stage 4 — Fit Score (`scoreVacancy`)
 
-> **In simple terms:** Score how well your CV fits each job from 0–100 using a fixed
+> **In simple terms:** Score how well your CV fits each job (shown as 0–10) using a fixed
 > recipe: hard skills 40%, experience 30%, soft skills 30%. It's plain code (no AI),
 > so the number is always reproducible and explainable.
 
@@ -229,8 +229,12 @@ softScore = 0.45 + 0.55 · (|resumeSoft ∩ vacancySoft| / |vacancySoft|)
 **Combine & normalize:**
 ```
 overall = hardScore·0.40 + expScore·0.30 + softScore·0.30
-Fit%    = clamp( round(overall·100), 35, 99 )
+Fit     = clamp( round(overall·100), 35, 99 )
 ```
+
+**Display:** scores stay 0–100 in code, so ranking, colour thresholds and saved vacancies
+are unaffected. `score10()` in `index.html` turns every score a user sees into 0–10 with
+one decimal (78 → "7,8"). `landing.html` has its own copy.
 
 The per-vacancy result also carries the 3 sub-scores (shown as the Hard/Experience/
 Soft bars) and the `matches` / `gaps` skill sets.
@@ -252,7 +256,7 @@ asked for?) and **résumé-fit** (how well does *your CV* fit it?).
 - **Fallback path** (no LLM) — a lightweight **query-relevance** score (how many prompt
   words/skills appear in the vacancy text; skills ×2) blended with fit:
   ```
-  rankScore = queryRelevance · 8 + Fit%
+  rankScore = queryRelevance · 8 + Fit
   ```
 
 Either way, the **top 10** are shown.
@@ -271,7 +275,7 @@ Every card decodes the score into plain language (spec requirement):
 - **Gaps** — required skills the résumé lacks (`gaps`).
 - **Suggestions** — concrete next steps, generated from the gaps and sub-scores, e.g.
   *"Add PostgreSQL — required here but missing from your résumé,"* or *"Highlight a
-  hands-on project to lift your experience score (56%)."*
+  hands-on project to lift your experience score (5.6 of 10)."*
 
 ---
 

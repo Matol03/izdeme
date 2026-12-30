@@ -1,7 +1,7 @@
 /* ============================================================
    IzdeMe — sign-in, profile, saved vacancies, history, admin (browser side).
    Loaded after the main script in index.html and uses its globals:
-   RESUME, CURRENT, renderProfile(), runMatch().
+   RESUME, CURRENT, renderProfile(), runMatch(), score10().
    index.html tells it what happened through two events:
      izdeme:resume  a résumé was parsed      izdeme:search  results are on screen
    If accounts are off (no database), nothing is shown and the app stays guest-only.
@@ -146,7 +146,7 @@ function profileTab() {
 function savedTab() {
   if (!saved.length) return '<p class="acc-note">Пока пусто. Нажмите «Сохранить» на карточке вакансии, и она появится здесь.</p>';
   return saved.map(v => `<div class="acc-item"><div><b>${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.name)}</a>` : esc(v.name)}</b>
-    <small>${[v.company, v.area, v.score ? "совпадение " + v.score + "%" : ""].filter(Boolean).map(esc).join(", ")}</small></div>
+    <small>${[v.company, v.area, v.score ? "совпадение " + score10(v.score) + " из 10" : ""].filter(Boolean).map(esc).join(", ")}</small></div>
     <div class="acc-side"><button class="acc-btn" data-do="unsave" data-key="${esc(v.key)}">Убрать</button></div></div>`).join("");
 }
 function historyTab() {

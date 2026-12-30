@@ -58,11 +58,11 @@ The prompt drives an **LLM search pipeline** (`/api/search`, free Groq by defaul
 3. **Rank by metadata** — the LLM scores every candidate 0–100 against the request,
    weighing **all** metadata (role/skills, **city**, **remote vs on-site**, seniority,
    salary) and returns a one-line reason per match. Results are ordered by this score;
-   each card shows the reason + `% match`.
+   each card shows the reason + the match on a 0–10 scale.
 
 If no LLM key is set (or a call fails), it **falls back** to a plain HeadHunter search
 (3-tier: authenticated proxy → direct client call → curated set) ranked locally by
-`queryRelevance · 8 + FitScore%`. Either way the **top 10** are shown.
+`queryRelevance · 8 + FitScore` (0–100). Either way the **top 10** are shown.
 
 ### How the match (Fit Score) is calculated
 
@@ -81,7 +81,7 @@ is a weighted, explainable **Fit Score = Hard skills 40% · Experience 30% · So
 | **Soft skills** | 30% | overlap of soft skills (communication, leadership, …) |
 
 ```
-FitScore% = clamp( round( 0.40·hard + 0.30·experience + 0.30·soft ) , 35 , 99 )
+FitScore = clamp( round( 0.40·hard + 0.30·experience + 0.30·soft ) , 35 , 99 )   → shown ÷10: 78 → "7,8 из 10"
 ```
 
 The three sub-scores are shown as the Hard/Experience/Soft bars on each card, and the
