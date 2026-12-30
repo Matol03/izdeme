@@ -169,6 +169,7 @@ async function fetchVacancies(query, opts = {}) {
   const data = await r.json();
   const items = (data.items || []).map(v => ({
     id: v.id,
+    source: "hh.kz",
     name: v.name,
     company: v.employer?.name || "Компания",
     area: v.area?.name || "—",
