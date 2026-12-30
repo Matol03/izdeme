@@ -73,9 +73,10 @@ and the `HARD_SKILLS`/`SOFT_SKILLS`/`DOMAINS`/`SKILL_ALIASES`/`ACR` lexicons the
 - The **LLM** (Groq default, Gemini switchable — any OpenAI-compatible endpoint) does:
   résumé parsing (`/api/ai/parse-resume`), tailored summaries (`/api/ai/tailor`), search
   planning + re-ranking (`/api/search`). It does **not** pick vacancies or compute the
-  match %.
+  match score.
 - **Deterministic code** does vacancy retrieval and the **Fit Score** (Hard 40% /
-  Experience 30% / Soft 30%), so results are reproducible and explainable.
+  Experience 30% / Soft 30%), so results are reproducible and explainable. Scores are 0–100
+  in code and shown as 0–10 with one decimal: print them only through `score10()`.
 - The frontend runs the **local parser first (instant)**, then overlays the LLM result
   when it returns — the UI never blocks and still works with no key. Same JSON shape from
   both parsers.
@@ -94,7 +95,7 @@ curated dataset. Never introduce a code path that can leave the user with no res
 `PAGES` in `server.js`, which Vercel also runs in production; a file missing from that list
 returns 404 there even if it works locally. The landing passes a search to the app
 as `/app#q=…`. Its example score card repeats the `scoreVacancy` weights, so update both if
-the formula changes. Sign-in links (`/app#login`, `/app#signup`)
+the formula changes. `og.png` pictures that card too. Sign-in links (`/app#login`, `/app#signup`)
 appear when `/api/account/me` returns `enabled: true`.
 
 ## The interface is in Russian

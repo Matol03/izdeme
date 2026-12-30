@@ -135,8 +135,8 @@
   .company .logo{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#2a2a44,#1a1a2e);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0}
   .fit-ring{--p:0;width:60px;height:60px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;align-content:center;background:conic-gradient(var(--ring-col) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
   .fit-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--panel-solid)}
-  .fit-ring .num{position:relative;font-family:'Onest';font-weight:700;font-size:16px;line-height:1}
-  .fit-ring .lbl{position:relative;font-size:7.5px;color:var(--muted);letter-spacing:0;margin-top:1px}
+  .fit-ring .num{position:relative;font-family:'Onest';font-weight:700;font-size:18px;line-height:1}
+  .fit-ring .lbl{position:relative;font-size:10px;color:var(--muted);letter-spacing:0;margin-top:1px}
 
   /* 40/30/30 breakdown */
   .breakdown{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
@@ -716,7 +716,7 @@ function buildExplain(resume, v, a){
   const gaps = a.gaps.slice(0,5);
   const suggestions = [];
   for(const g of gaps.slice(0,3)) suggestions.push(`Добавьте <b>${cap(g)}</b>: это требуется в вакансии, но не указано в вашем резюме.`);
-  if(a.breakdown.exp < 60 && resume.years<3) suggestions.push(`Расскажите о практическом проекте, чтобы повысить оценку опыта (сейчас ${a.breakdown.exp}%).`);
+  if(a.breakdown.exp < 60 && resume.years<3) suggestions.push(`Расскажите о практическом проекте, чтобы повысить оценку опыта (сейчас ${score10(a.breakdown.exp)} из 10).`);
   if(a.softGaps.length && a.breakdown.soft<70) suggestions.push(`Укажите в резюме: <b>${cap(a.softGaps[0])}</b>. Это усилит оценку личных качеств.`);
   if(!suggestions.length) suggestions.push(`Отличное совпадение. Сделайте акцент на главном: <b>${cap(matches[0]||resume.skills[0]||"ваш ключевой навык")}</b>, и откликайтесь.`);
   return { matches, gaps, suggestions: suggestions.slice(0,3) };
@@ -947,6 +947,8 @@ function loadSampleResume(){
 }
 
 /* ---------- card rendering ---------- */
+// scores are kept as 0-100 (ranking, colours, saved vacancies) and shown on a 0-10 scale: 78 → "7,8"
+function score10(p){const n=Math.max(0,Math.min(100,Number(p)||0))/10;return n%10===0?String(n):n.toFixed(1).replace(".",",");}
 function ringCol(p){return p>=85?"var(--green)":p>=68?"var(--amber)":"var(--red)";}
 function ringHex(p){return p>=85?"#27d39a":p>=68?"#ffb44d":"#ff6b6b";}
 function barCol(k){return k==="hard"?"var(--hard)":k==="exp"?"var(--exp)":"var(--soft)";}
@@ -955,7 +957,7 @@ function card(item, idx){
   const a=item._a, ex=item._ex, top=idx<3;
   const initials=item.company.replace(/[^A-Za-zА-Яа-я ]/g,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase()||"·";
   const bd=a.breakdown;
-  const bar=(lbl,w,pct,k)=>`<div class="bd-row"><span class="bk">${lbl} <small>${w}</small></span><div class="bar"><i style="width:${pct}%;background:${barCol(k)}"></i></div><span class="pc">${pct}</span></div>`;
+  const bar=(lbl,w,pct,k)=>`<div class="bd-row"><span class="bk">${lbl} <small>${w}</small></span><div class="bar"><i style="width:${pct}%;background:${barCol(k)}"></i></div><span class="pc">${score10(pct)}</span></div>`;
   const vmeta=[item.experience,item.schedule,item.area].filter(Boolean).map(x=>`<span class="vmeta">${x}</span>`).join("");
   const matchTags=ex.matches.length?ex.matches.map(s=>`<span class="ex-tag m">${cap(s)}</span>`).join(""):'<span class="ex-tag">смежные навыки</span>';
   const gapTags=ex.gaps.length?ex.gaps.map(s=>`<span class="ex-tag g">${cap(s)}</span>`).join(""):'<span class="ex-tag m">критичных пробелов нет</span>';
@@ -969,12 +971,12 @@ function card(item, idx){
         <div class="company"><span class="logo">${initials}</span>${item.company} · ${item.area}</div>
       </div>
       <div class="fit-ring" style="--p:${a.score};--ring-col:${ringCol(a.score)}">
-        <span class="num" style="color:${ringHex(a.score)}">${a.score}%</span><span class="lbl">подходит</span>
+        <span class="num" style="color:${ringHex(a.score)}">${score10(a.score)}</span><span class="lbl">из 10</span>
       </div>
     </div>
     <div class="salary">${fmtSalary(item.salary)}</div>
     ${vmeta?`<div class="vac-meta">${vmeta}</div>`:""}
-    ${item._reason?`<div class="match-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/></svg><span>${String(item._reason).replace(/</g,"&lt;")}${typeof item._match==="number"?` · <b>совпадение ${item._match}%</b>`:""}</span></div>`:""}
+    ${item._reason?`<div class="match-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/></svg><span>${String(item._reason).replace(/</g,"&lt;")}${typeof item._match==="number"?` · <b>совпадение ${score10(item._match)} из 10</b>`:""}</span></div>`:""}
     <div class="breakdown">
       ${bar("Навыки","40%",bd.hard,"hard")}
       ${bar("Опыт","30%",bd.exp,"exp")}

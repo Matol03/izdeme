@@ -80,7 +80,8 @@
   .job header p{color:#b9b3d6;font-size:15px;margin-top:6px}
   .job .pay{white-space:nowrap;color:#fff;font-weight:650;font-size:17px}
   .ring{--p:78;--c:var(--amber);flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--ink) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--ink-3) 0)}
-  .ring b{font-size:27px;font-weight:750;color:var(--c);font-variant-numeric:tabular-nums}
+  .ring span{text-align:center;color:#b9b3d6;font-size:13px;line-height:1.1}
+  .ring b{display:block;font-size:28px;font-weight:750;color:var(--c);font-variant-numeric:tabular-nums}
   .job h4{font-size:16px;font-weight:600;margin:20px 0 10px}
   .skills{display:flex;flex-wrap:wrap;gap:8px}
   .skills button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px dashed var(--amber);background:none;color:#ffd59a;font-size:15px;cursor:pointer}
@@ -203,7 +204,7 @@
           <p>Алматы, опыт 1–3 года</p>
           <p class="pay">400 000–600 000 ₸</p>
         </div>
-        <div class="ring" id="ring"><b id="pct" aria-live="polite">78%</b></div>
+        <div class="ring" id="ring"><span aria-live="polite" aria-atomic="true"><b id="pct">7,8</b> из 10</span></div>
       </header>
       <h4>Отметьте, что умеете, и оценка изменится</h4>
       <div class="skills" id="skills"></div>
@@ -234,7 +235,7 @@
 
 <section class="band light" id="score"><div class="in">
   <h2>Видно, почему вакансия вам подходит</h2>
-  <p class="lead">У каждой вакансии есть оценка до 99%. Она складывается из трёх частей, и каждую видно в карточке.</p>
+  <p class="lead">У каждой вакансии есть оценка по шкале от 0 до 10. Она складывается из трёх частей, и каждую видно в карточке.</p>
   <div class="weights">
     <div style="--c:#5638e0"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
     <div style="--c:#1f5fc9"><strong>30%</strong><h3>Опыт</h3><p>Проекты, стаж и знакомая вам отрасль.</p></div>
@@ -304,14 +305,15 @@
   const share=o=>{const v=Object.values(o);return v.reduce((a,b)=>a+b,0)/v.length;};
   const btn=(k,on)=>`<button type="button" data-k="${k}" aria-pressed="${!!on}">${k}</button>`;
   $("skills").innerHTML=Object.entries({...hard,...soft}).map(([k,on])=>btn(k,on)).join("");
+  const score10=p=>p%100===0?String(p/10):(p/10).toFixed(1).replace(".",",");   // same as in index.html
   const draw=()=>{
     const h=share(hard), x=h*.55+.3+.15, s=.45+.55*share(soft);
     const p=Math.max(35,Math.min(99,Math.round((h*.4+x*.3+s*.3)*100)));
-    $("pct").textContent=p+"%";
+    $("pct").textContent=score10(p);
     $("ring").style.setProperty("--p",p);
     $("ring").style.setProperty("--c",p>=85?"var(--green)":p>=68?"var(--amber)":"#ff8585");
     $("bars").innerHTML=[["Навыки",h,"#8d74ff"],["Опыт",x,"var(--blue)"],["Качества",s,"var(--green)"]]
-      .map(([n,v,c])=>`<div><span>${n}</span><i style="--w:${Math.round(v*100)};--c:${c}"></i><b>${Math.round(v*100)}</b></div>`).join("");
+      .map(([n,v,c])=>`<div><span>${n}</span><i style="--w:${Math.round(v*100)};--c:${c}"></i><b>${score10(Math.round(v*100))}</b></div>`).join("");
     const gap=Object.entries({...hard,...soft}).filter(e=>!e[1]).map(e=>e[0]);
     $("tip").textContent=gap.length
       ? `В резюме не хватает: ${gap.join(", ")}. Если у вас это есть, допишите.`

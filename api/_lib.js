@@ -275,7 +275,7 @@ async function aiRankVacancies(prompt, items, provider) {
 
 Vacancies: ${JSON.stringify(compact)}
 
-Return JSON {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them.` },
+Return JSON {"ranked":[{"i":<index>,"score":<0-100>,"reason":"<in Russian, max 9 words>"}]} sorted best first. Include only vacancies with score >= 45, at most 15 of them. Never write a score, number of points or percentage of match in "reason".` },
   ], { maxTokens: 1400, temperature: 0, provider });
   const j = JSON.parse(content);
   return Array.isArray(j.ranked) ? j.ranked : [];
