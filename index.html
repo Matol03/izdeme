@@ -822,8 +822,8 @@ async function aiParseResume(text){
   }catch(e){return null;}
 }
 function markKeywords(text,words){
-  const uniq=[...new Set(words.map(w=>cap(w)).filter(Boolean))].sort((a,b)=>b.length-a.length);
-  let out=String(text);
+  const uniq=[...new Set(words.map(w=>escHtml(cap(w))).filter(Boolean))].sort((a,b)=>b.length-a.length);
+  let out=escHtml(text);
   for(const w of uniq){
     const re=new RegExp("(?![^<]*>)(?<![\\p{L}\\d])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\p{L}\\d])","giu");
     out=out.replace(re,"<mark>$1</mark>");
@@ -971,12 +971,16 @@ function ringCol(p){return p>=85?"var(--green)":p>=68?"var(--accent)":"var(--red
 function ringHex(p){return p>=85?"#58c4c4":p>=68?"#7db4ff":"#f08a78";}
 function barCol(k){return k==="hard"?"var(--hard)":k==="exp"?"var(--exp)":"var(--soft)";}
 
+// vacancy text is written by strangers: escape it before it goes into HTML
+const escHtml=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?escHtml(u):"";
+
 function card(item, idx){
   const a=item._a, ex=item._ex, top=idx<3;
   const initials=item.company.replace(/[^A-Za-zА-Яа-я ]/g,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase()||"·";
   const bd=a.breakdown;
   const bar=(lbl,w,pct,k)=>`<div class="bd-row"><span class="bk">${lbl} <small>${w}</small></span><div class="bar"><i style="width:${pct}%;background:${barCol(k)}"></i></div><span class="pc">${score10(pct)}</span></div>`;
-  const vmeta=[item.experience,item.schedule,item.area].filter(Boolean).map(x=>`<span class="vmeta">${x}</span>`).join("");
+  const vmeta=[item.experience,item.schedule,item.area].filter(Boolean).map(x=>`<span class="vmeta">${escHtml(x)}</span>`).join("");
   const matchTags=ex.matches.length?ex.matches.map(s=>`<span class="ex-tag m">${cap(s)}</span>`).join(""):'<span class="ex-tag">смежные навыки</span>';
   const gapTags=ex.gaps.length?ex.gaps.map(s=>`<span class="ex-tag g">${cap(s)}</span>`).join(""):'<span class="ex-tag m">критичных пробелов нет</span>';
   const sug=ex.suggestions.map(s=>`<li><span>${s}</span></li>`).join("");
@@ -985,8 +989,8 @@ function card(item, idx){
     <span class="rank">#${idx+1}</span>
     <div class="card-top">
       <div style="flex:1">
-        <h3>${item.name}</h3>
-        <div class="company"><span class="logo">${initials}</span>${item.company} · ${item.area}</div>
+        <h3>${escHtml(item.name)}</h3>
+        <div class="company"><span class="logo">${initials}</span>${escHtml(item.company)} · ${escHtml(item.area)}</div>
       </div>
       <div class="fit-ring" style="--p:${a.score};--ring-col:${ringCol(a.score)}">
         <span class="num" style="color:${ringHex(a.score)}">${score10(a.score)}</span><span class="lbl">из 10</span>
@@ -1010,7 +1014,7 @@ function card(item, idx){
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9.94 14.06 4 20m0 0h4m-4 0v-4M14.06 9.94 20 4m0 0h-4m4 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Адаптировать резюме
       </button>
-      ${item.url?`<a class="btn-ghost" href="${item.url}" target="_blank" rel="noopener" title="Открыть на hh.kz" style="flex:0 0 auto;padding:11px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}
+      ${safeUrl(item.url)?`<a class="btn-ghost" href="${safeUrl(item.url)}" target="_blank" rel="noopener" title="Открыть на hh.kz" style="flex:0 0 auto;padding:11px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}
     </div>
     <div class="patch-mount" id="patchMount-${idx}"></div>
   </div>`;
@@ -1024,9 +1028,9 @@ function renderResume(idx){
   const gap=ex.gaps[0];
   // skills are listed after a colon so that their names never need Russian case endings
   let txt=`Специалист, ориентированный на результат. Сильные стороны: ${matched.slice(0,2).map(cap).map(mk).join(", ")||"аналитика"}. `;
-  txt+=`Практический опыт по направлению «${mk(item.name)}»`;
+  txt+=`Практический опыт по направлению «${mk(escHtml(item.name))}»`;
   if(RESUME&&RESUME.domains[0]) txt+=` (сфера: ${mk(cap(RESUME.domains[0]))})`;
-  txt+=` соответствует требованиям компании ${mk(item.company)}. `;
+  txt+=` соответствует требованиям компании ${mk(escHtml(item.company))}. `;
   if(matched.length>2) txt+=`Также применяю в работе: ${matched.slice(2,4).map(cap).map(mk).join(", ")}. `;
   if(gap) txt+=`Сейчас развиваю навык: ${mk(cap(gap))}, чтобы полностью соответствовать роли. `;
   txt+=`Отличаюсь структурным мышлением, быстрой работой и ясной коммуникацией.`;
@@ -1036,7 +1040,7 @@ function renderResume(idx){
   <div class="patch">
     <div class="patch-head">
       <div class="patch-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div style="flex:1"><h3>Резюме под вакансию</h3><p>Описание для вакансии <b>${item.name}</b>, ${item.company}</p></div>
+      <div style="flex:1"><h3>Резюме под вакансию</h3><p>Описание для вакансии <b>${escHtml(item.name)}</b>, ${escHtml(item.company)}</p></div>
       <button class="patch-close" title="Закрыть" onclick="closeResume(${idx})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
     <div class="patch-body">
