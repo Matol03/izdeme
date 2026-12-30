@@ -20,16 +20,15 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- Sora has no Cyrillic, so it is used for the wordmark only. -->
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=Sora:wght@700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme:dark;
     --side:clamp(20px,10vw,200px);
     --page:#0f1a2b; --card:#1a2a43; --ink:#eaf1fb; --soft:#a6b7cf; --line:#2c4060; --track:#2c4060;
     --blue:#2768dc; --blue-dark:#1f5bc6; --focus:#8fc0ff;
-    --t-blue:#1d4079; --t-green:#17474f; --t-lilac:#2b3870; --t-sand:#2d4560;
-    --d-blue:#c2dbff; --d-green:#a5e3e6; --d-lilac:#ccd3ff; --d-sand:#cfe0f3;
+    --t-blue:#1d4079; --t-green:#17474f; --t-main:#2559b5; --t-sand:#2d4560;
+    --d-blue:#c2dbff; --d-green:#a5e3e6; --d-main:#e3eeff; --d-sand:#cfe0f3;
   }
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
@@ -58,7 +57,8 @@
   /* header */
   .top{position:sticky;top:0;z-index:10;padding:12px calc(var(--side) - 12px) 0}
   .top .in{display:flex;align-items:center;gap:20px;max-width:1144px;padding:9px 10px 9px 20px;background:var(--card);border-radius:16px;box-shadow:0 4px 18px #0006}
-  .brand{display:flex;align-items:center;gap:9px;font:700 20px Sora,Onest,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+  .brand{display:flex;align-items:center;min-height:44px;margin-right:auto}
+  .logo-word{display:block;height:29px;width:auto}
   .top nav{display:flex;gap:4px;margin-right:auto}
   .top nav a,.login{font-size:15px;font-weight:500;text-decoration:none;padding:10px 13px;border-radius:12px}
   .top nav a:hover,.login:hover{background:var(--page)}
@@ -83,7 +83,7 @@
   .job header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
   .job header p{font-size:15px;margin-top:5px}
   .job .pay{white-space:nowrap;color:var(--ink);font-weight:600;font-size:17px}
-  .ring{--p:78;--c:#6fb0ff;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0)}
+  .ring{--p:78;--c:#7db4ff;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81%),conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0)}
   .ring span{text-align:center;color:var(--soft);font-size:13px;line-height:1.1}
   .ring b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
   .job h4{font-size:16px;margin:20px 0 10px}
@@ -164,8 +164,7 @@
 
 <div class="top"><div class="in">
   <a class="brand" href="/" aria-label="IzdeMe, на главную">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7db4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="#7db4ff" stroke="none"/><path d="m2 12 10 5 10-5" opacity=".8"/><path d="m2 17 10 5 10-5" opacity=".5"/></svg>
-    IzdeMe
+    <svg class="logo-word" viewBox="3 2 381 89" aria-hidden="true"><path d="M10 36V84M34 36H66L34 84H67M112.00 36.00A24 24 0 1 1 111.96 36.00M136 9V84M159 60H207A24 24 0 1 0 198.43 78.39M230 84V55A19 19 0 0 1 268 55V84M268 55A19 19 0 0 1 306 55V84M329 60H377A24 24 0 1 0 368.43 78.39" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="12.5" r="9.2" fill="#7db4ff"/></svg>
   </a>
   <nav aria-label="Разделы">
     <a href="#how">Как это работает</a>
@@ -217,7 +216,7 @@
   <p class="lead">Не нужно подбирать ключевые слова и расставлять галочки. IzdeMe сам переведёт фразу в точные фильтры поиска.</p></div>
   <p class="phrase">
     <i>Хочу</i>
-    <span style="--b:var(--t-lilac);--c:var(--d-lilac)">удалённо<small>График: удалённая работа</small></span>
+    <span style="--b:var(--t-main);--c:var(--d-main)">удалённо<small>График: удалённая работа</small></span>
     <i>работать</i>
     <span style="--b:var(--t-green);--c:var(--d-green)">дизайнером,<small>Должность: дизайнер</small></span>
     <span style="--b:var(--t-sand);--c:var(--d-sand)">от 500 тысяч,<small>Зарплата: от 500 000 ₸</small></span>
@@ -234,7 +233,7 @@
   <div class="head"><h2>Видно, почему вакансия вам подходит</h2>
   <p class="lead">У каждой вакансии есть оценка по шкале от 0 до 10. Она складывается из трёх частей, и каждую видно в карточке.</p></div>
   <div class="weights">
-    <div style="--b:var(--t-lilac);--c:var(--d-lilac)"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
+    <div style="--b:var(--t-main);--c:var(--d-main)"><strong>40%</strong><h3>Навыки</h3><p>Сколько требований вакансии есть в вашем резюме.</p></div>
     <div style="--b:var(--t-blue);--c:var(--d-blue)"><strong>30%</strong><h3>Опыт</h3><p>Проекты, стаж и знакомая вам отрасль.</p></div>
     <div style="--b:var(--t-green);--c:var(--d-green)"><strong>30%</strong><h3>Личные качества</h3><p>Общение, работа в команде, ответственность.</p></div>
   </div>
@@ -309,8 +308,8 @@
     const p=Math.max(35,Math.min(99,Math.round((h*.4+x*.3+s*.3)*100)));
     $("pct").textContent=score10(p);
     $("ring").style.setProperty("--p",p);
-    $("ring").style.setProperty("--c",p>=85?"#58c4c4":p>=68?"#6fb0ff":"#cf5a45");
-    $("bars").innerHTML=[["Навыки",h,"#93a4f5"],["Опыт",x,"#6fb0ff"],["Качества",s,"#58c4c4"]]
+    $("ring").style.setProperty("--c",p>=85?"#58c4c4":p>=68?"#7db4ff":"#cf5a45");
+    $("bars").innerHTML=[["Навыки",h,"#4f8ff0"],["Опыт",x,"#a3ccff"],["Качества",s,"#58c4c4"]]
       .map(([n,v,c])=>`<div><span>${n}</span><i style="--w:${Math.round(v*100)};--c:${c}"></i><b>${score10(Math.round(v*100))}</b></div>`).join("");
     const gap=Object.entries({...hard,...soft}).filter(e=>!e[1]).map(e=>e[0]);
     $("tip").textContent=gap.length
